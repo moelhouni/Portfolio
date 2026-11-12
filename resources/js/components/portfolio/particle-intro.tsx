@@ -92,10 +92,18 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
                 } else {
                     p.x += p.vx; p.y += p.vy; p.vx *= 1.02; p.vy *= 1.02;
                 }
-                ctx.globalAlpha = burstInit ? Math.max(0, 1 - burstT) : Math.min(1, t / 400);
-                ctx.fillStyle = p.c;
+            }
+            // draw in one batch per color (much cheaper than one path per dot)
+            ctx.globalAlpha = burstInit ? Math.max(0, 1 - burstT) : Math.min(1, t / 400);
+            for (const col of COLORS) {
+                ctx.fillStyle = col;
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
+                for (const p of ps) {
+                    if (p.c !== col) continue;
+                    const r = p.r * pulse;
+                    ctx.moveTo(p.x + r, p.y);
+                    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                }
                 ctx.fill();
             }
 

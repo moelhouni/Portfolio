@@ -309,3 +309,23 @@ html.lenis, html.lenis body { height: auto; }
 .sphere.dragging { cursor: grabbing; }
 /* avatar ring: one blended color (mix of the purple and teal) */
 .pf-avatar::before { background: color-mix(in srgb, var(--acc) 50%, var(--acc2)); animation: none; box-shadow: 0 0 14px color-mix(in srgb, var(--acc) 50%, var(--acc2)); }
+
+/* ===== performance ===== */
+/* dot field: move with transform (GPU) instead of repainting background-position */
+.pf::before, .pf::after { inset: -52px; animation: driftT 40s linear infinite; will-change: transform; }
+@keyframes driftT { to { transform: translate3d(26px, 52px, 0); } }
+/* spotlight follows the mouse via a separate GPU layer */
+.pf::after { -webkit-mask-image: none; mask-image: none; display: none; }
+.pf-spot { position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; z-index: 0; pointer-events: none; will-change: transform;
+    background-image: radial-gradient(rgba(139,124,255,.9) 1.2px, transparent 1.8px); background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(circle, #000, transparent 65%); mask-image: radial-gradient(circle, #000, transparent 65%); }
+/* no live blur while scrolling */
+.pf-nav { backdrop-filter: none; background: linear-gradient(rgba(10,10,12,.92), rgba(10,10,12,0)); }
+.sphere-tags span { backdrop-filter: none; background: rgba(17,17,20,.92); filter: none !important; }
+.sphere-glow { filter: none; background: radial-gradient(circle, rgba(124,108,255,.22), transparent 65%); }
+.pf-orb { box-shadow: none; animation: orb 6s ease-in-out infinite; will-change: transform; }
+.hz-track { will-change: transform; }
+.cs-blob { filter: blur(100px); will-change: transform; }
+.pf::before { inset: 0; animation: none; will-change: auto; }
+.pf > .pf-spot { position: fixed; z-index: 0; }
+.pf-spot { transform: translate3d(-999px,-999px,0); }

@@ -25,7 +25,10 @@ export default function Home({ projects }: { projects: Project[] }) {
     useEffect(() => {
         history.scrollRestoration = 'manual';
         window.scrollTo(0, 0);
-        const move = (e: PointerEvent) => { root.current?.style.setProperty('--mx', `${e.clientX}px`); root.current?.style.setProperty('--my', `${e.clientY}px`); };
+        const spot = document.querySelector<HTMLElement>('.pf-spot');
+        let mf = 0, mx = 0, my = 0;
+        const paint = () => { mf = 0; if (!spot) return; spot.style.transform = `translate3d(${mx}px,${my}px,0)`; spot.style.backgroundPosition = `${-((mx - 260) % 26)}px ${-((my - 260) % 26)}px`; };
+        const move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; if (!mf) mf = requestAnimationFrame(paint); };
         window.addEventListener('pointermove', move);
 
         const ctx = gsap.context(() => {
@@ -48,7 +51,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                 const dist = () => track.scrollWidth - window.innerWidth;
                 const hz = gsap.to(track, {
                     x: () => -dist(), ease: 'none',
-                    scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true },
+                    scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true },
                 });
                 gsap.to('.hz-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist()}`, scrub: true } });
                 gsap.utils.toArray<HTMLElement>('.hz-card').forEach((card) => {
@@ -88,6 +91,7 @@ export default function Home({ projects }: { projects: Project[] }) {
             <ParticleIntro onDone={() => heroTl.current?.play()} />
         </div>
         <div ref={root} className="pf">
+            <div className="pf-spot" aria-hidden />
             <Head title="Software Engineer">
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />

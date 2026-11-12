@@ -89,10 +89,17 @@ export default function SkillSphere() {
                 t.style.transform = `translate(-50%,-50%) translate(${x * R * 1.08}px, ${y * R * 1.08}px) scale(${s})`;
                 t.style.opacity = String(0.15 + (z + 1) * 0.42);
                 t.style.zIndex = String(Math.round(z * 100) + 100);
-                t.style.filter = z < -0.3 ? 'blur(1px)' : 'none';
             });
-            if (!reduce) raf = requestAnimationFrame(frame);
+            raf = !reduce && visible ? requestAnimationFrame(frame) : 0;
         };
+
+        // only animate while the sphere is on screen
+        let visible = true;
+        const io = new IntersectionObserver(([e]) => {
+            visible = e.isIntersecting;
+            if (visible && !raf && !reduce) raf = requestAnimationFrame(frame);
+        });
+        io.observe(el);
 
         resize();
         frame();
@@ -107,6 +114,7 @@ export default function SkillSphere() {
             el.removeEventListener('pointerup', onUp);
             el.removeEventListener('pointercancel', onUp);
             cancelAnimationFrame(raf);
+            io.disconnect();
             window.removeEventListener('resize', resize);
             el.removeEventListener('pointermove', onMove);
             el.removeEventListener('pointerleave', onLeave);

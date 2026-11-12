@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function useSmoothScroll() {
     useEffect(() => {
-        const lenis = new Lenis({ lerp: 0.09 });
+        const lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1.1 });
         lenis.on('scroll', ScrollTrigger.update);
         const tick = (t: number) => lenis.raf(t * 1000);
         gsap.ticker.add(tick);
