@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useOverscrollAdvance } from '@/components/portfolio/use-overscroll-advance';
 import { useEffect, useRef } from 'react';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
@@ -9,6 +10,7 @@ type Props = { project: Project; next: Pick<Project, 'title' | 'slug'> };
 export default function ProjectPage({ project: p, next }: Props) {
     useSmoothScroll();
     const root = useRef<HTMLDivElement>(null);
+    const progress = useOverscrollAdvance(() => null, () => router.visit(`/projects/${next.slug}`), true, [p.id]);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -62,8 +64,9 @@ export default function ProjectPage({ project: p, next }: Props) {
             </section>
 
             <Link href={`/projects/${next.slug}`} className="cs-next">
-                <span>Next project</span>
+                <span>Keep scrolling for next project</span>
                 <strong>{next.title} →</strong>
+                <span className="pm-next-bar"><i style={{ transform: `scaleX(${progress})` }} /></span>
             </Link>
         </div>
     );

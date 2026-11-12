@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
-import { useEffect, useRef } from 'react';
+import { Head } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
+import ProjectModal from '@/components/portfolio/project-modal';
 import ParticleIntro from '@/components/portfolio/particle-intro';
 import SkillSphere from '@/components/portfolio/skill-sphere';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
@@ -21,6 +22,7 @@ export default function Home({ projects }: { projects: Project[] }) {
     const root = useRef<HTMLDivElement>(null);
     const glow = useRef<HTMLDivElement>(null);
     const heroTl = useRef<gsap.core.Timeline | null>(null);
+    const [open, setOpen] = useState<number | null>(null);
 
     useEffect(() => {
         history.scrollRestoration = 'manual';
@@ -51,11 +53,22 @@ export default function Home({ projects }: { projects: Project[] }) {
                 const dist = () => track.scrollWidth - window.innerWidth;
                 const hz = gsap.to(track, {
                     x: () => -dist(), ease: 'none',
-                    scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true },
+                    scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist() * 3}`, pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true },
                 });
-                gsap.to('.hz-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist()}`, scrub: true } });
+                gsap.to('.hz-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist() * 3}`, scrub: true } });
                 gsap.utils.toArray<HTMLElement>('.hz-card').forEach((card) => {
                     gsap.from(card.querySelector('.pf-sc-visual'), { scale: 0.7, rotate: -6, opacity: 0, scrollTrigger: { trigger: card, containerAnimation: hz, start: 'left 90%', end: 'left 40%', scrub: true } });
+
+                    // brief pops up while the card is centered, then leaves as you keep scrolling
+                    const brief = card.querySelector('.hz-brief');
+                    const rows = card.querySelectorAll('.hz-brief-head, .hz-brief-row');
+                    gsap.timeline({ scrollTrigger: { trigger: card, containerAnimation: hz, start: 'left 55%', end: 'right 45%', scrub: 0.5 } })
+                        .fromTo(brief, { autoAlpha: 0, scale: 0.85, y: 80, rotateX: 12 }, { autoAlpha: 1, scale: 1, y: 0, rotateX: 0, duration: 1, ease: 'back.out(1.4)' })
+                        .from(rows, { y: 30, opacity: 0, stagger: 0.15, duration: 0.6 }, 0.3)
+                        .to(card.querySelector('.pf-sc-text'), { opacity: 0.25, filter: 'blur(2px)', duration: 0.6 }, 0)
+                        .to({}, { duration: 2 })
+                        .to(brief, { autoAlpha: 0, scale: 0.9, y: -60, duration: 0.8, ease: 'power2.in' })
+                        .to(card.querySelector('.pf-sc-text'), { opacity: 1, filter: 'blur(0px)', duration: 0.6 }, '<');
                 });
             }
 
@@ -163,10 +176,24 @@ export default function Home({ projects }: { projects: Project[] }) {
                                 <h3>{p.title}</h3>
                                 <p>{p.summary}</p>
                                 <div className="pf-chips">{p.stack?.map((s) => <span key={s}>{s}</span>)}</div>
-                                <Link href={`/projects/${p.slug}`} className="pf-btn pf-btn-fill">Read case study →</Link>
+                                <button type="button" onClick={() => setOpen(i)} className="pf-btn pf-btn-fill">Read case study →</button>
                             </div>
                             <div className="pf-sc-visual">
                                 {p.image ? <img src={p.image} alt={p.title} /> : <div className="pf-orb"><span>{p.title.split(' ').map((w) => w[0]).join('').slice(0, 3)}</span></div>}
+                            </div>
+                            <div className="hz-brief" aria-hidden>
+                                <div className="hz-brief-head">
+                                    <span className="pf-num">0{i + 1} · Brief</span>
+                                    <h4>{p.title}</h4>
+                                </div>
+                                {([['The problem', p.problem], ['My role', p.role], ['Hardest challenge', p.challenge], ['Result', p.result]] as [string, string | null][])
+                                    .filter(([, v]) => v)
+                                    .map(([h, v]) => (
+                                        <div key={h} className="hz-brief-row">
+                                            <b>{h}</b>
+                                            <p>{v}</p>
+                                        </div>
+                                    ))}
                             </div>
                         </article>
                     ))}
@@ -204,6 +231,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                 <span>© {new Date().getFullYear()} Mohamed Elhouni</span>
             </footer>
         </div>
+        {open !== null && <ProjectModal projects={projects} index={open} onChange={setOpen} onClose={() => setOpen(null)} />}
         </>
     );
 }
