@@ -182,3 +182,40 @@ html.lenis, html.lenis body { height: auto; }
 .ld-badge.done { background: color-mix(in srgb, var(--acc2) 18%, transparent); color: var(--acc2); }
 .ld-avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 9.5px; font-weight: 600; background: color-mix(in srgb, var(--acc) 20%, transparent); color: var(--acc); }
 @media (max-width: 520px) { .ld-kpis b { font-size: 18px; } .ld-row { grid-template-columns: 1fr auto; } .ld-id, .ld-avatar { display: none; } }
+
+/* dashboard motion */
+.ld-stage { position: relative; }
+.ld { transition: transform .25s ease-out; transform-style: preserve-3d; will-change: transform; animation: ldFloat 7s ease-in-out infinite; }
+@keyframes ldFloat { 50% { translate: 0 -10px; } }
+.ld-kpis div { position: relative; overflow: hidden; }
+.ld-spark { position: absolute; right: 8px; bottom: 8px; width: 45%; height: 26px; }
+.ld-spark polyline { fill: none; stroke: var(--acc2); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: all .6s; }
+.ld-chart span { transition: height .9s cubic-bezier(.3,1.5,.5,1); }
+.ld-listwrap { position: relative; }
+.ld-row { position: relative; overflow: hidden; transition: background .4s, border-color .4s; }
+.ld-row.progress::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 40%; background: #f0a020; animation: load 1.2s linear infinite; }
+@keyframes load { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.ld-row.done { border-color: color-mix(in srgb, var(--acc2) 35%, var(--line)); }
+.ld-badge.done { animation: pop .5s ease; }
+.ld-cursor { position: absolute; right: 70px; z-index: 5; color: var(--fg); pointer-events: none; animation: cursorIn 1s cubic-bezier(.5,0,.2,1); }
+.ld-cursor i { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--acc); opacity: 0; animation: ripple .6s .9s ease-out; }
+@keyframes cursorIn { from { transform: translate(-120px, 60px); opacity: 0; } 30% { opacity: 1; } }
+@keyframes ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+.ld-toast { position: absolute; left: -36px; bottom: 40px; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--fg); color: var(--bg); box-shadow: 0 20px 40px -10px rgba(0,0,0,.4); font-size: 12px; animation: toastIn .6s cubic-bezier(.2,1.2,.3,1); }
+.ld-toast b { display: block; font-weight: 600; }
+.ld-toast small { opacity: .6; font-size: 10.5px; }
+.ld-toast-icon { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--acc2); color: #fff; font-size: 11px; }
+@keyframes toastIn { from { transform: translateY(20px) scale(.9); opacity: 0; } }
+.ld-float { position: absolute; z-index: 6; padding: 8px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 500; background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 30px -12px rgba(0,0,0,.35); display: flex; align-items: center; gap: 7px; }
+.ld-float-a { top: -18px; right: 30px; animation: bob 4s ease-in-out infinite; }
+.ld-float-b { top: 120px; right: -28px; color: var(--acc2); animation: bob 5s 1s ease-in-out infinite; }
+.ld-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); animation: pulse 1.2s infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@media (max-width: 720px) { .ld-float, .ld-toast { display: none; } }
+
+/* light mode: dark nav pill */
+:root[data-pf-theme='light'] .pf-links { background: #141416; padding: 6px 6px 6px 22px; border-radius: 99px; color: #a8a8b0; box-shadow: 0 10px 30px -12px rgba(0,0,0,.4); }
+:root[data-pf-theme='light'] .pf-links a:hover { color: #fff; }
+:root[data-pf-theme='light'] .pf-links .pf-pill { color: #141416 !important; background: #fff; border-color: #fff; }
+:root[data-pf-theme='light'] .pf-links .pf-theme { background: #26262b; border-color: #33333a; }
+:root[data-pf-theme='light'] .pf-links .pf-theme-knob { background: #fff; color: #141416; }
