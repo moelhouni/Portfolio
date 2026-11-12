@@ -307,3 +307,5 @@ html.lenis, html.lenis body { height: auto; }
 .pf-marquee, .pf-footer { background: transparent; }
 .sphere { touch-action: none; user-select: none; }
 .sphere.dragging { cursor: grabbing; }
+/* avatar ring: one blended color (mix of the purple and teal) */
+.pf-avatar::before { background: color-mix(in srgb, var(--acc) 50%, var(--acc2)); animation: none; box-shadow: 0 0 14px color-mix(in srgb, var(--acc) 50%, var(--acc2)); }
