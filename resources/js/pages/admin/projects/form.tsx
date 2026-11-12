@@ -57,7 +57,7 @@ export default function ProjectForm({ project }: { project: Project | null }) {
                     <div className="grid gap-2">
                         <Label htmlFor="type">Type</Label>
                         <select id="type" className="h-9 rounded-md border bg-transparent px-2 text-sm" value={data.type} onChange={(e) => setData('type', e.target.value as Project['type'])}>
-                            <option>Work</option><option>Personal</option><option>Academic</option>
+                            <option>Work</option><option>Personal</option><option>Freelance</option><option>Academic</option>
                         </select>
                     </div>
                     <div className="grid gap-2">

@@ -2,7 +2,7 @@ export type Project = {
     id: number;
     title: string;
     slug: string;
-    type: 'Work' | 'Personal' | 'Academic';
+    type: 'Work' | 'Personal' | 'Freelance' | 'Academic';
     summary: string;
     problem: string | null;
     role: string | null;

@@ -53,7 +53,7 @@ class ProjectController extends Controller
     {
         $data = $request->validate([
             'title' => ['required', 'string', 'max:120'],
-            'type' => ['required', 'in:Work,Personal,Academic'],
+            'type' => ['required', 'in:Work,Personal,Freelance,Academic'],
             'summary' => ['required', 'string', 'max:255'],
             'problem' => ['nullable', 'string'],
             'role' => ['nullable', 'string'],
