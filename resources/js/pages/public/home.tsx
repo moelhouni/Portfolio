@@ -1,7 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
-import LiveDashboard from '@/components/portfolio/live-dashboard';
-import { ThemeToggle, usePfTheme } from '@/components/portfolio/theme-toggle';
+import ParticleIntro from '@/components/portfolio/particle-intro';
+import SkillSphere from '@/components/portfolio/skill-sphere';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
@@ -18,20 +18,24 @@ const EMAIL = 'moelhouni020@gmail.com';
 
 export default function Home({ projects }: { projects: Project[] }) {
     useSmoothScroll();
-    const { theme, toggle } = usePfTheme();
     const root = useRef<HTMLDivElement>(null);
     const glow = useRef<HTMLDivElement>(null);
-    const featured = projects.filter((p) => p.featured);
-    const others = projects.filter((p) => !p.featured);
+    const heroTl = useRef<gsap.core.Timeline | null>(null);
 
     useEffect(() => {
-        const move = (e: PointerEvent) => glow.current && gsap.to(glow.current, { x: e.clientX, y: e.clientY, duration: 0.6, ease: 'power3' });
+        history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        const move = (e: PointerEvent) => { root.current?.style.setProperty('--mx', `${e.clientX}px`); root.current?.style.setProperty('--my', `${e.clientY}px`); };
         window.addEventListener('pointermove', move);
 
         const ctx = gsap.context(() => {
-            gsap.timeline()
-                .from('.hero-char', { yPercent: 120, rotate: 8, stagger: 0.03, duration: 1.1, ease: 'expo.out' })
-                .from('.hero-fade', { y: 24, opacity: 0, stagger: 0.12, duration: 0.8 }, '-=0.7');
+            heroTl.current = gsap.timeline({ paused: true })
+                .to('.pf-intro-bg', { opacity: 0, duration: 0.9, ease: 'power2.out' })
+                .set('.pf-intro', { pointerEvents: 'none' })
+                .from('.hero-char', { yPercent: 120, rotate: 8, stagger: 0.03, duration: 1.1, ease: 'expo.out' }, 0.2)
+                .from('.sphere', { scale: 0.3, opacity: 0, rotate: -40, duration: 1.6, ease: 'expo.out' }, '<')
+                .from('.hero-fade', { scale: 0.85, y: 24, opacity: 0, transformOrigin: '50% 50%', stagger: 0.1, duration: 0.8, ease: 'back.out(1.4)' }, '-=0.8')
+                .from('.pf-nav', { y: -80, opacity: 0, duration: 0.7, ease: 'power3.out' }, '-=0.9');
 
             gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) =>
                 gsap.from(el, { y: 70, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }),
@@ -39,13 +43,18 @@ export default function Home({ projects }: { projects: Project[] }) {
 
             gsap.to('.about-word', { opacity: 1, stagger: 0.04, scrollTrigger: { trigger: '.about-text', start: 'top 75%', end: 'bottom 40%', scrub: true } });
 
-            gsap.utils.toArray<HTMLElement>('.stack-card').forEach((card, i, all) => {
-                if (i === all.length - 1) return;
-                gsap.to(card, {
-                    scale: 0.9, opacity: 0.35, filter: 'blur(3px)',
-                    scrollTrigger: { trigger: card, start: 'top 12%', end: 'bottom 12%', scrub: true },
+            const track = document.querySelector<HTMLElement>('.hz-track');
+            if (track) {
+                const dist = () => track.scrollWidth - window.innerWidth;
+                const hz = gsap.to(track, {
+                    x: () => -dist(), ease: 'none',
+                    scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true },
                 });
-            });
+                gsap.to('.hz-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.hz', start: 'top top', end: () => `+=${dist()}`, scrub: true } });
+                gsap.utils.toArray<HTMLElement>('.hz-card').forEach((card) => {
+                    gsap.from(card.querySelector('.pf-sc-visual'), { scale: 0.7, rotate: -6, opacity: 0, scrollTrigger: { trigger: card, containerAnimation: hz, start: 'left 90%', end: 'left 40%', scrub: true } });
+                });
+            }
 
             gsap.to('.journey-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.journey', start: 'top 70%', end: 'bottom 60%', scrub: true } });
 
@@ -53,7 +62,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                 const o = { v: 0 };
                 gsap.to(o, { v: Number(el.dataset.n), duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => { el.textContent = `${Math.round(o.v)}+`; } });
             });
-        }, root);
+        });
 
         return () => {
             window.removeEventListener('pointermove', move);
@@ -73,6 +82,11 @@ export default function Home({ projects }: { projects: Project[] }) {
     };
 
     return (
+        <>
+        <div className="pf-intro" aria-hidden>
+            <div className="pf-intro-bg" />
+            <ParticleIntro onDone={() => heroTl.current?.play()} />
+        </div>
         <div ref={root} className="pf">
             <Head title="Software Engineer">
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,13 +94,12 @@ export default function Home({ projects }: { projects: Project[] }) {
             </Head>
 
             <nav className="pf-nav">
-                <a href="#top" onClick={go('#top')} className="pf-logo">ME<span>.</span></a>
+                <a href="#top" onClick={go('#top')} className="pf-logo"><span className="pf-avatar"><span>ME</span><i /></span></a>
                 <div className="pf-links">
                     <a href="#about" onClick={go('#about')}>About</a>
                     <a href="#work" onClick={go('#work')}>Work</a>
                     <a href="#journey" onClick={go('#journey')}>Journey</a>
                     <a href="#contact" onClick={go('#contact')} className="pf-pill">Contact</a>
-                    <ThemeToggle theme={theme} onToggle={toggle} />
                 </div>
             </nav>
 
@@ -97,7 +110,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                     <h1 className="pf-title">
                         {['Mohamed', 'Elhouni'].map((line) => (
                             <span key={line} className="pf-line">
-                                {line.split('').map((c, i) => <span key={i} className="hero-char">{c === ' ' ? ' ' : c}</span>)}
+                                {line === 'Elhouni' ? <span className="hero-char hero-grad">{line}</span> : line.split('').map((c, i) => <span key={i} className="hero-char">{c}</span>)}
                             </span>
                         ))}
                     </h1>
@@ -108,7 +121,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                         <a href="/cv.pdf" download className="pf-btn">Download CV</a>
                     </div>
                 </div>
-                <div className="hero-fade pf-hero-code"><LiveDashboard /></div>
+                <div className="pf-hero-code"><SkillSphere /></div>
             </header>
 
             <div className="pf-marquee">
@@ -121,7 +134,7 @@ export default function Home({ projects }: { projects: Project[] }) {
             <section id="about" className="pf-section">
                 <p className="reveal pf-kicker">01 — About</p>
                 <p className="about-text">
-                    {'Software Engineering graduate who turns everyday company workflows — support tickets, IT assets, ID cards, HR requests — into clean, fast web systems. I care most about the front-end: the details that make a tool feel effortless to the people who use it.'
+                    {'Full-stack software engineer building internal business platforms with Laravel and React. I turn complex operational workflows — service requests, asset tracking, identity management and HR processes — into reliable, intuitive web applications, with a strong focus on interface design and the details that make software effortless to use.'
                         .split(' ').map((w, i) => <span key={i} className="about-word">{w} </span>)}
                 </p>
                 <div className="pf-stats">
@@ -132,12 +145,15 @@ export default function Home({ projects }: { projects: Project[] }) {
             </section>
 
             {/* FEATURED — stacking cards */}
-            <section id="work" className="pf-section">
-                <p className="reveal pf-kicker">02 — Selected work</p>
-                <h2 className="reveal pf-h2">Systems in <em>daily use</em></h2>
-                <div className="pf-stack">
-                    {featured.map((p, i) => (
-                        <article key={p.id} className="stack-card" style={{ '--c': p.color, top: `${12 + i * 2}vh` } as React.CSSProperties}>
+            <section id="work" className="hz">
+                <div className="hz-track">
+                <div className="hz-intro">
+                    <p className="pf-kicker">02 — Selected work</p>
+                    <h2 className="pf-h2">Systems in <em>daily use</em></h2>
+                    <p className="pf-lead">Scroll to explore {projects.length} projects →</p>
+                </div>
+                    {projects.map((p, i) => (
+                        <article key={p.id} className="stack-card hz-card" style={{ '--c': p.color } as React.CSSProperties}>
                             <div className="pf-sc-text">
                                 <span className="pf-num">0{i + 1} · {p.type}</span>
                                 <h3>{p.title}</h3>
@@ -151,19 +167,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                         </article>
                     ))}
                 </div>
-
-                <h2 className="reveal pf-h2 pf-mt">More <em>projects</em></h2>
-                <div className="pf-grid">
-                    {others.map((p) => (
-                        <Link key={p.id} href={`/projects/${p.slug}`} onPointerMove={spotlight} className="reveal pf-card" style={{ '--c': p.color } as React.CSSProperties}>
-                            <span className="pf-badge">{p.type}</span>
-                            <h3>{p.title}</h3>
-                            <p>{p.summary}</p>
-                            <div className="pf-chips">{p.stack?.map((s) => <span key={s}>{s}</span>)}</div>
-                            <span className="pf-arrow">↗</span>
-                        </Link>
-                    ))}
-                </div>
+                <div className="hz-progress"><i /></div>
             </section>
 
             {/* JOURNEY */}
@@ -185,7 +189,6 @@ export default function Home({ projects }: { projects: Project[] }) {
             <section id="contact" className="pf-contact">
                 <p className="reveal pf-kicker">04 — Contact</p>
                 <h2 className="reveal pf-big">Let’s build<br /><em>something.</em></h2>
-                <a href={`mailto:${EMAIL}`} className="reveal pf-mail">{EMAIL}</a>
                 <div className="reveal pf-btns pf-center">
                     <a href="https://github.com/moelhouni" target="_blank" rel="noreferrer" className="pf-btn">GitHub</a>
                     <a href="https://www.linkedin.com/in/moelhouni" target="_blank" rel="noreferrer" className="pf-btn">LinkedIn</a>
@@ -195,8 +198,8 @@ export default function Home({ projects }: { projects: Project[] }) {
 
             <footer className="pf-footer">
                 <span>© {new Date().getFullYear()} Mohamed Elhouni</span>
-                <span>Laravel · React · Three.js</span>
             </footer>
         </div>
+        </>
     );
 }

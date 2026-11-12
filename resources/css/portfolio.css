@@ -219,3 +219,91 @@ html.lenis, html.lenis body { height: auto; }
 :root[data-pf-theme='light'] .pf-links .pf-pill { color: #141416 !important; background: #fff; border-color: #fff; }
 :root[data-pf-theme='light'] .pf-links .pf-theme { background: #26262b; border-color: #33333a; }
 :root[data-pf-theme='light'] .pf-links .pf-theme-knob { background: #fff; color: #141416; }
+
+/* gradient last name */
+.pf-line:last-child { background: linear-gradient(90deg, var(--acc) 0%, #e14eca 35%, var(--acc2) 70%, var(--acc) 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+.pf-line:last-child .hero-char { color: transparent; }
+@keyframes shine { to { background-position: 200% center; } }
+
+/* avatar logo */
+.pf-logo { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; }
+.pf-avatar { position: relative; width: 42px; height: 42px; border-radius: 50%; padding: 2px; background: conic-gradient(from 0deg, var(--acc), #e14eca, var(--acc2), var(--acc)); animation: spin 5s linear infinite; }
+.pf-avatar > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--card); color: var(--fg); font: 700 14px 'Space Grotesk'; animation: spin 5s linear infinite reverse; }
+.pf-avatar > i { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid var(--bg); animation: spin 5s linear infinite reverse; transform-origin: -15px -15px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pf-logo:hover .pf-avatar { animation-duration: 1.5s; }
+@media (max-width: 520px) { .pf-logo-name { display: none; } }
+.pf-avatar { background: none; animation: none; }
+.pf-avatar::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--acc), #e14eca, var(--acc2), var(--acc)); animation: spin 5s linear infinite; }
+.pf-avatar > span { position: relative; animation: none; }
+.pf-avatar > i { animation: none; transform: none; }
+.pf-logo:hover .pf-avatar::before { animation-duration: 1.2s; }
+
+/* fix gradient name: per-char fixed background keeps one continuous gradient */
+.pf-line:last-child { background: none; animation: none; color: inherit; }
+.pf-line:last-child .hero-char { background: linear-gradient(90deg, var(--acc), #e14eca, var(--acc2), var(--acc)); background-size: 100vw 100%; background-attachment: fixed; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf-logo-name { color: var(--fg) !important; }
+
+/* intro */
+.pf { z-index: 10; }
+.pf-intro { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; align-content: center; gap: 22px; background: #0a0a0c; }
+.pf-intro-ring { position: relative; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; }
+.pf-intro-ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; padding: 4px; background: conic-gradient(from 0deg, #7c6cff, #e14eca, #2fd3a8, #7c6cff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 1.4s linear infinite; box-shadow: 0 0 60px rgba(124,108,255,.35); }
+.pf-intro-ring span { font: 700 40px 'Space Grotesk', sans-serif; color: #ededf0; }
+.pf-intro-num { font: 500 14px 'Space Grotesk', sans-serif; color: #8b8b94; letter-spacing: .2em; }
+
+/* horizontal projects */
+.hz { position: relative; z-index: 3; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.hz-track { display: flex; align-items: center; gap: 3vw; padding: 0 5vw; width: max-content; }
+.hz-intro { width: min(520px, 80vw); flex: none; }
+.hz-intro .pf-h2 { margin-bottom: 20px; }
+.hz-card { position: relative !important; top: auto !important; flex: none; width: min(1000px, 84vw); height: min(72vh, 620px); min-height: 0; }
+.hz-progress { position: absolute; left: 5vw; right: 5vw; bottom: 5vh; height: 2px; background: var(--line); }
+.hz-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--acc), var(--acc2)); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 860px) { .hz-card { height: auto; } }
+.pf-line:last-child .hero-char.hero-grad { background: linear-gradient(90deg, var(--acc), var(--acc2)); background-attachment: scroll; background-size: 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ===== dark only ===== */
+:root[data-pf-theme='light'] .pf { --bg: #0a0a0c; }
+
+/* ===== intro ===== */
+.pf-intro { background: none !important; display: block !important; gap: 0; }
+.ix-top, .ix-bottom { position: absolute; left: 0; right: 0; height: 50.5%; background: #08080a; }
+.ix-top { top: 0; } .ix-bottom { bottom: 0; }
+.ix-line { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #7c6cff, #2fd3a8, transparent); transform: scaleX(0); z-index: 2; }
+.ix-center { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; z-index: 3; }
+.ix-word { grid-area: 1 / 1; opacity: 0; font: 700 clamp(40px, 7vw, 96px) 'Space Grotesk', sans-serif; color: #ededf0; letter-spacing: -.03em; white-space: nowrap; }
+.ix-word:last-child { background: linear-gradient(90deg, #7c6cff, #2fd3a8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ix-meta { position: absolute; left: 5vw; right: 5vw; bottom: 6vh; z-index: 3; display: flex; align-items: center; gap: 24px; color: #6b6b74; font: 500 12px 'Space Grotesk', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.ix-bar { flex: 1; height: 1px; background: #222228; }
+.ix-bar i { display: block; height: 100%; background: #ededf0; transform: scaleX(0); transform-origin: left; }
+.ix-num { font: 700 clamp(40px, 6vw, 80px) 'Space Grotesk', sans-serif; color: #ededf0; letter-spacing: -.04em; }
+
+/* ===== skill sphere ===== */
+.pf-hero-code { max-width: 600px; }
+.sphere { position: relative; width: 100%; aspect-ratio: 1; cursor: grab; }
+.sphere canvas { position: absolute; inset: 0; }
+.sphere-glow { position: absolute; inset: 20%; border-radius: 50%; background: radial-gradient(circle, rgba(124,108,255,.28), transparent 70%); filter: blur(30px); }
+.sphere-tags { position: absolute; inset: 0; }
+.sphere-tags span { position: absolute; left: 50%; top: 50%; padding: 6px 12px; border-radius: 99px; font: 500 14px 'Space Grotesk', sans-serif; color: var(--fg); background: rgba(17,17,20,.75); border: 1px solid var(--line); white-space: nowrap; will-change: transform, opacity; backdrop-filter: blur(4px); }
+.sphere-tags span.hot { border-color: rgba(124,108,255,.6); color: #c9c0ff; box-shadow: 0 0 20px rgba(124,108,255,.25); }
+.pf-intro { z-index: 100 !important; }
+
+/* ===== particle intro ===== */
+.pf-intro { position: fixed; inset: 0; }
+.pf-intro-bg { position: absolute; inset: 0; background: #08080a; }
+.pi-canvas { position: absolute; inset: 0; }
+
+/* ===== global dot field (no empty black areas) ===== */
+.pf::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.4px); background-size: 26px 26px; animation: drift 40s linear infinite; }
+.pf::after { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(139,124,255,.9) 1.2px, transparent 1.8px); background-size: 26px 26px; animation: drift 40s linear infinite;
+    -webkit-mask-image: radial-gradient(260px circle at var(--mx, -500px) var(--my, -500px), #000, transparent 70%); mask-image: radial-gradient(260px circle at var(--mx, -500px) var(--my, -500px), #000, transparent 70%); }
+@keyframes drift { to { background-position: 26px 52px; } }
+.pf-hero::before { display: none; }
+.pf > * { position: relative; z-index: 1; }
+.pf > .pf-nav { position: fixed; z-index: 40; }
+.pf-marquee, .pf-footer { background: transparent; }
+.sphere { touch-action: none; user-select: none; }
+.sphere.dragging { cursor: grabbing; }

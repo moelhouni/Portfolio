@@ -1,6 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
-import { ThemeToggle, usePfTheme } from '@/components/portfolio/theme-toggle';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
@@ -9,7 +8,6 @@ type Props = { project: Project; next: Pick<Project, 'title' | 'slug'> };
 
 export default function ProjectPage({ project: p, next }: Props) {
     useSmoothScroll();
-    const { theme, toggle } = usePfTheme();
     const root = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -36,10 +34,9 @@ export default function ProjectPage({ project: p, next }: Props) {
                 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
             </Head>
             <nav className="pf-nav">
-                <Link href="/" className="pf-logo">ME<span>.</span></Link>
+                <Link href="/" className="pf-logo"><span className="pf-avatar"><span>ME</span><i /></span></Link>
                 <div className="pf-links">
                     <Link href="/#work" className="pf-pill">← All work</Link>
-                    <ThemeToggle theme={theme} onToggle={toggle} />
                 </div>
             </nav>
 
