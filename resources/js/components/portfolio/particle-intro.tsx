@@ -33,23 +33,31 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         o.font = `700 ${fs}px "Space Grotesk", sans-serif`;
         o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff';
         const top = H / 2 - fs * 0.35;
-        lines.forEach((l, i) => o.fillText(l, W / 2, top + (i - (lines.length - 1) / 2) * fs * 1.05));
-        const sub = Math.max(18, fs * 0.3);
-        o.font = `500 ${sub}px "Space Grotesk", sans-serif`;
-        if ('letterSpacing' in o) (o as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${sub * 0.35}px`;
-        o.fillText('SOFTWARE ENGINEER', W / 2, top + ((lines.length - 1) / 2) * fs * 1.05 + fs * 0.85);
-        const data = o.getImageData(0, 0, W, H).data;
-        const gap = Math.max(4, Math.round(fs / 22));
         const ps: P[] = [];
-        for (let y = 0; y < H; y += gap) {
-            for (let x = 0; x < W; x += gap) {
-                if (data[(y * W + x) * 4 + 3] > 128) {
-                    const a = Math.random() * Math.PI * 2, dist = Math.max(W, H) * (0.4 + Math.random() * 0.6);
-                    const sx = W / 2 + Math.cos(a) * dist, sy = H / 2 + Math.sin(a) * dist;
-                    ps.push({ x: sx, y: sy, sx, sy, tx: x, ty: y, vx: 0, vy: 0, c: COLORS[Math.floor((x / W) * 4.99)], r: gap * 0.32, d: Math.random() * 0.35 });
+        const sample = (gap: number) => {
+            const data = o.getImageData(0, 0, W, H).data;
+            for (let y = 0; y < H; y += gap) {
+                for (let x = 0; x < W; x += gap) {
+                    if (data[(y * W + x) * 4 + 3] > 128) {
+                        const a = Math.random() * Math.PI * 2, dist = Math.max(W, H) * (0.4 + Math.random() * 0.6);
+                        const sx = W / 2 + Math.cos(a) * dist, sy = H / 2 + Math.sin(a) * dist;
+                        ps.push({ x: sx, y: sy, sx, sy, tx: x, ty: y, vx: 0, vy: 0, c: COLORS[Math.floor((x / W) * 4.99)], r: gap * 0.34, d: Math.random() * 0.35 });
+                    }
                 }
             }
-        }
+        };
+
+        // name: big dots
+        lines.forEach((l, i) => o.fillText(l, W / 2, top + (i - (lines.length - 1) / 2) * fs * 1.05));
+        sample(Math.max(4, Math.round(fs / 22)));
+
+        // subtitle: smaller font, finer dots so letters stay readable
+        o.clearRect(0, 0, W, H);
+        const sub = Math.max(22, fs * 0.32);
+        o.font = `700 ${sub}px "Space Grotesk", sans-serif`;
+        if ('letterSpacing' in o) (o as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${sub * 0.3}px`;
+        o.fillText('SOFTWARE ENGINEER', W / 2, top + ((lines.length - 1) / 2) * fs * 1.05 + fs * 0.9);
+        sample(Math.max(2, Math.round(sub / 12)));
 
         const GATHER = 1600, HOLD = 700, BURST = 900;
         let start = 0, raf = 0, mx = -999, my = -999, burstInit = false;
