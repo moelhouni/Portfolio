@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
     {
         // Local admin account (factory password is "password") — change it after first login.
         User::firstOrCreate(['email' => 'admin@portfolio.test'], [
-            'name' => 'Mohamed H. Elhouni',
+            'name' => 'Mohamed Elhouni',
             'password' => 'password',
             'email_verified_at' => now(),
         ]);

@@ -1,10 +1,10 @@
 import { Head, Link } from '@inertiajs/react';
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import CodeWindow from '@/components/portfolio/code-window';
+import { ThemeToggle, usePfTheme } from '@/components/portfolio/theme-toggle';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
-
-const HeroScene = lazy(() => import('@/components/portfolio/hero-scene'));
 
 const STACK = ['Laravel', 'PHP', 'React', 'TypeScript', 'Angular', 'Inertia.js', 'Node.js', 'Blade', 'MySQL', 'PostgreSQL', 'SQLite', 'Figma', 'Git'];
 
@@ -18,6 +18,7 @@ const EMAIL = 'moelhouni020@gmail.com';
 
 export default function Home({ projects }: { projects: Project[] }) {
     useSmoothScroll();
+    const { theme, toggle } = usePfTheme();
     const root = useRef<HTMLDivElement>(null);
     const glow = useRef<HTMLDivElement>(null);
     const featured = projects.filter((p) => p.featured);
@@ -77,8 +78,6 @@ export default function Home({ projects }: { projects: Project[] }) {
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
             </Head>
-            <div ref={glow} className="pf-glow" />
-            <div className="pf-noise" />
 
             <nav className="pf-nav">
                 <a href="#top" onClick={go('#top')} className="pf-logo">ME<span>.</span></a>
@@ -87,18 +86,16 @@ export default function Home({ projects }: { projects: Project[] }) {
                     <a href="#work" onClick={go('#work')}>Work</a>
                     <a href="#journey" onClick={go('#journey')}>Journey</a>
                     <a href="#contact" onClick={go('#contact')} className="pf-pill">Contact</a>
+                    <ThemeToggle theme={theme} onToggle={toggle} />
                 </div>
             </nav>
 
             {/* HERO */}
             <header id="top" className="pf-hero">
-                <div className="pf-canvas">
-                    <Suspense fallback={null}><HeroScene /></Suspense>
-                </div>
                 <div className="pf-hero-inner">
                     <p className="hero-fade pf-eyebrow"><span className="pf-dot" /> Available for opportunities · Benghazi, Libya</p>
                     <h1 className="pf-title">
-                        {['Mohamed H.', 'Elhouni'].map((line) => (
+                        {['Mohamed', 'Elhouni'].map((line) => (
                             <span key={line} className="pf-line">
                                 {line.split('').map((c, i) => <span key={i} className="hero-char">{c === ' ' ? ' ' : c}</span>)}
                             </span>
@@ -111,7 +108,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                         <a href="/cv.pdf" download className="pf-btn">Download CV</a>
                     </div>
                 </div>
-                <div className="pf-scroll"><span /></div>
+                <div className="hero-fade pf-hero-code"><CodeWindow /></div>
             </header>
 
             <div className="pf-marquee">
@@ -191,12 +188,13 @@ export default function Home({ projects }: { projects: Project[] }) {
                 <a href={`mailto:${EMAIL}`} className="reveal pf-mail">{EMAIL}</a>
                 <div className="reveal pf-btns pf-center">
                     <a href="https://github.com/moelhouni" target="_blank" rel="noreferrer" className="pf-btn">GitHub</a>
+                    <a href="https://www.linkedin.com/in/moelhouni" target="_blank" rel="noreferrer" className="pf-btn">LinkedIn</a>
                     <a href={`mailto:${EMAIL}`} className="pf-btn pf-btn-fill">Email me</a>
                 </div>
             </section>
 
             <footer className="pf-footer">
-                <span>© {new Date().getFullYear()} Mohamed H. Elhouni</span>
+                <span>© {new Date().getFullYear()} Mohamed Elhouni</span>
                 <span>Laravel · React · Three.js</span>
             </footer>
         </div>
