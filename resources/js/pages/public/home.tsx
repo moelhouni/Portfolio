@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
-import CodeWindow from '@/components/portfolio/code-window';
+import LiveDashboard from '@/components/portfolio/live-dashboard';
 import { ThemeToggle, usePfTheme } from '@/components/portfolio/theme-toggle';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
@@ -101,14 +101,14 @@ export default function Home({ projects }: { projects: Project[] }) {
                             </span>
                         ))}
                     </h1>
-                    <p className="hero-fade pf-role">Software Engineer <span>/</span> Front-End &amp; UI/UX</p>
+                    <p className="hero-fade pf-role">Full-Stack Developer <span>/</span> UI/UX</p>
                     <p className="hero-fade pf-lead">I build internal platforms that real teams use every day — clean interfaces on top of solid Laravel back-ends.</p>
                     <div className="hero-fade pf-btns">
                         <a href="#work" onClick={go('#work')} className="pf-btn pf-btn-fill">View my work</a>
                         <a href="/cv.pdf" download className="pf-btn">Download CV</a>
                     </div>
                 </div>
-                <div className="hero-fade pf-hero-code"><CodeWindow /></div>
+                <div className="hero-fade pf-hero-code"><LiveDashboard /></div>
             </header>
 
             <div className="pf-marquee">
