@@ -62,7 +62,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                     // brief pops up while the card is centered, then leaves as you keep scrolling
                     const brief = card.querySelector('.hz-brief');
                     const rows = card.querySelectorAll('.hz-brief-head, .hz-brief-row');
-                    gsap.timeline({ scrollTrigger: { trigger: card, containerAnimation: hz, start: 'left 55%', end: 'right 45%', scrub: 0.5 } })
+                    gsap.timeline({ scrollTrigger: { trigger: card, containerAnimation: hz, start: 'center 45%', end: 'center -5%', scrub: 0.5 } })
                         .fromTo(brief, { autoAlpha: 0, scale: 0.85, y: 80, rotateX: 12 }, { autoAlpha: 1, scale: 1, y: 0, rotateX: 0, duration: 1, ease: 'back.out(1.4)' })
                         .from(rows, { y: 30, opacity: 0, stagger: 0.15, duration: 0.6 }, 0.3)
                         .to(card.querySelector('.pf-sc-text'), { opacity: 0.25, filter: 'blur(2px)', duration: 0.6 }, 0)
