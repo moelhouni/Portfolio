@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const SKILLS = ['Laravel', 'PHP', 'React', 'TypeScript', 'Angular', 'Inertia', 'Node.js', 'Blade', 'MySQL', 'PostgreSQL', 'SQLite', 'Figma', 'Git', 'Tailwind', 'REST API', 'UI/UX', 'JavaScript', 'HTML', 'CSS', 'GSAP'];
+const SKILLS = ['Laravel', 'PHP', 'React', 'TypeScript', 'Angular', 'Inertia', 'Filament', 'Reverb', 'Blade', 'MySQL', 'PostgreSQL', 'Figma', 'Git', 'Tailwind', 'PWA', 'UI/UX', 'JavaScript', 'HTML', 'CSS', 'Entra ID'];
 const DOTS = 220;
 
 // Evenly spread points on a sphere (Fibonacci lattice)

@@ -8,12 +8,12 @@ import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll'
 import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
 
-const STACK = ['Laravel', 'PHP', 'React', 'TypeScript', 'Angular', 'Inertia.js', 'Node.js', 'Blade', 'MySQL', 'PostgreSQL', 'SQLite', 'Figma', 'Git'];
+const STACK = ['Laravel', 'PHP', 'React', 'TypeScript', 'Angular', 'Inertia.js', 'Tailwind', 'Filament', 'Reverb', 'Blade', 'MySQL', 'PWA', 'Figma', 'Git'];
 
 const JOURNEY = [
     { d: 'Feb 2026', t: 'B.Sc. Software Engineering', p: 'Libyan International University. Graduation project MAHARAT — UI design and core features of a web application.' },
-    { d: 'Apr 2026', t: 'Joined O3 Group', p: 'Started building internal web systems — ticketing, asset management and ID cards — with Laravel, React and Inertia.' },
-    { d: 'Now', t: 'Software Engineer — O3 Group', p: 'Building and improving the company’s internal platforms, with a focus on front-end and UI/UX.' },
+    { d: 'Apr 2026', t: 'IT Support — O3 Group', p: 'Joined as a trainee, then full-time IT Support: device setup, Microsoft Entra ID, Zabbix monitoring on Proxmox — while starting to contribute to internal web systems.' },
+    { d: 'Oct 2026 — Now', t: 'Software Engineer — O3 Group', p: 'Building full-stack internal systems with Laravel, React, Inertia and TypeScript — including the O3 Employee Portal with Microsoft SSO and the HR Management System.' },
 ];
 
 const EMAIL = 'moelhouni020@gmail.com';
