@@ -1,7 +1,21 @@
 import { useEffect, useRef } from 'react';
 import { MARK_PATHS } from '@/components/portfolio/brand';
 
-type P = { x: number; y: number; sx: number; sy: number; lx: number; ly: number; tx: number; ty: number; vx: number; vy: number; c: string; r: number; d: number };
+type P = {
+    x: number;
+    y: number;
+    sx: number;
+    sy: number;
+    lx: number;
+    ly: number;
+    tx: number;
+    ty: number;
+    vx: number;
+    vy: number;
+    c: string;
+    r: number;
+    d: number;
+};
 
 const COLORS = ['#7c6cff', '#9a8cff', '#5fb8e8', '#2fd3a8', '#ededf0'];
 const ease = (t: number) => 1 - Math.pow(1 - t, 4);
@@ -15,9 +29,13 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
     useEffect(() => {
         const canvas = cv.current!;
         const ctx = canvas.getContext('2d')!;
-        const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio, 2);
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
+        const W = window.innerWidth,
+            H = window.innerHeight,
+            dpr = Math.min(window.devicePixelRatio, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = `${W}px`;
+        canvas.style.height = `${H}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -27,12 +45,15 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
 
         // sample the name into target points
         const off = document.createElement('canvas');
-        off.width = W; off.height = H;
+        off.width = W;
+        off.height = H;
         const o = off.getContext('2d')!;
         const lines = W < 700 ? ['MOHAMED', 'ELHOUNI'] : ['MOHAMED ELHOUNI'];
         const fs = Math.min(W / (lines[0].length * 0.68), 150);
         o.font = `700 ${fs}px "Space Grotesk", sans-serif`;
-        o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff';
+        o.textAlign = 'center';
+        o.textBaseline = 'middle';
+        o.fillStyle = '#fff';
         const top = H / 2 - fs * 0.35;
         const ps: P[] = [];
         const sample = (gap: number) => {
@@ -40,24 +61,53 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
             for (let y = 0; y < H; y += gap) {
                 for (let x = 0; x < W; x += gap) {
                     if (data[(y * W + x) * 4 + 3] > 128) {
-                        const a = Math.random() * Math.PI * 2, dist = Math.max(W, H) * (0.4 + Math.random() * 0.6);
-                        const sx = W / 2 + Math.cos(a) * dist, sy = H / 2 + Math.sin(a) * dist;
-                        ps.push({ x: sx, y: sy, sx, sy, lx: 0, ly: 0, tx: x, ty: y, vx: 0, vy: 0, c: COLORS[Math.floor((x / W) * 4.99)], r: gap * 0.34, d: Math.random() * 0.35 });
+                        const a = Math.random() * Math.PI * 2,
+                            dist = Math.max(W, H) * (0.4 + Math.random() * 0.6);
+                        const sx = W / 2 + Math.cos(a) * dist,
+                            sy = H / 2 + Math.sin(a) * dist;
+                        ps.push({
+                            x: sx,
+                            y: sy,
+                            sx,
+                            sy,
+                            lx: 0,
+                            ly: 0,
+                            tx: x,
+                            ty: y,
+                            vx: 0,
+                            vy: 0,
+                            c: COLORS[Math.floor((x / W) * 4.99)],
+                            r: gap * 0.34,
+                            d: Math.random() * 0.35,
+                        });
                     }
                 }
             }
         };
 
         // name: big dots
-        lines.forEach((l, i) => o.fillText(l, W / 2, top + (i - (lines.length - 1) / 2) * fs * 1.05));
+        lines.forEach((l, i) =>
+            o.fillText(
+                l,
+                W / 2,
+                top + (i - (lines.length - 1) / 2) * fs * 1.05,
+            ),
+        );
         sample(Math.max(4, Math.round(fs / 22)));
 
         // subtitle: smaller font, finer dots so letters stay readable
         o.clearRect(0, 0, W, H);
         const sub = Math.max(22, fs * 0.32);
         o.font = `700 ${sub}px "Space Grotesk", sans-serif`;
-        if ('letterSpacing' in o) (o as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${sub * 0.3}px`;
-        o.fillText('SOFTWARE ENGINEER', W / 2, top + ((lines.length - 1) / 2) * fs * 1.05 + fs * 0.9);
+        if ('letterSpacing' in o)
+            (
+                o as CanvasRenderingContext2D & { letterSpacing: string }
+            ).letterSpacing = `${sub * 0.3}px`;
+        o.fillText(
+            'SOFTWARE ENGINEER',
+            W / 2,
+            top + ((lines.length - 1) / 2) * fs * 1.05 + fs * 0.9,
+        );
         sample(Math.max(2, Math.round(sub / 12)));
 
         // DETCHO mark targets
@@ -70,14 +120,33 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         o.restore();
         const logo: [number, number][] = [];
         {
-            const data = o.getImageData(0, 0, W, H).data, g = Math.max(4, Math.round(L / 70));
-            for (let y = 0; y < H; y += g) for (let x = 0; x < W; x += g) if (data[(y * W + x) * 4 + 3] > 128) logo.push([x, y]);
+            const data = o.getImageData(0, 0, W, H).data,
+                g = Math.max(4, Math.round(L / 70));
+            for (let y = 0; y < H; y += g)
+                for (let x = 0; x < W; x += g)
+                    if (data[(y * W + x) * 4 + 3] > 128) logo.push([x, y]);
         }
-        ps.forEach((p, i) => { const [x, y] = logo[i % logo.length]; p.lx = x + (Math.random() - 0.5) * 3; p.ly = y + (Math.random() - 0.5) * 3; });
+        ps.forEach((p, i) => {
+            const [x, y] = logo[i % logo.length];
+            p.lx = x + (Math.random() - 0.5) * 3;
+            p.ly = y + (Math.random() - 0.5) * 3;
+        });
 
-        const FORM = 1300, SHOW = 600, MORPH = 1000, GATHER = FORM + SHOW + MORPH, HOLD = 800, BURST = 900;
-        let start = 0, raf = 0, mx = -999, my = -999, burstInit = false;
-        const move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; };
+        const FORM = 1300,
+            SHOW = 600,
+            MORPH = 1000,
+            GATHER = FORM + SHOW + MORPH,
+            HOLD = 800,
+            BURST = 900;
+        let start = 0,
+            raf = 0,
+            mx = -999,
+            my = -999,
+            burstInit = false;
+        const move = (e: PointerEvent) => {
+            mx = e.clientX;
+            my = e.clientY;
+        };
         window.addEventListener('pointermove', move);
 
         const frame = (now: number) => {
@@ -89,38 +158,67 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
                 burstInit = true;
                 done.current();
                 for (const p of ps) {
-                    const a = Math.atan2(p.y - H / 2, p.x - W / 2) + (Math.random() - 0.5) * 0.6;
+                    const a =
+                        Math.atan2(p.y - H / 2, p.x - W / 2) +
+                        (Math.random() - 0.5) * 0.6;
                     const s = 8 + Math.random() * 22;
-                    p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s;
+                    p.vx = Math.cos(a) * s;
+                    p.vy = Math.sin(a) * s;
                 }
             }
 
             const burstT = Math.max(0, t - GATHER - HOLD) / BURST;
-            const pulse = t > GATHER ? 1 + Math.sin((t - GATHER) / 90) * 0.15 : 1;
+            const pulse =
+                t > GATHER ? 1 + Math.sin((t - GATHER) / 90) * 0.15 : 1;
 
             for (const p of ps) {
                 if (!burstInit) {
                     let k: number;
                     if (t < FORM + SHOW) {
                         // 1) scattered dots form the DETCHO mark
-                        k = ease(Math.min(1, Math.max(0, (t / FORM - p.d) / (1 - p.d))));
+                        k = ease(
+                            Math.min(
+                                1,
+                                Math.max(0, (t / FORM - p.d) / (1 - p.d)),
+                            ),
+                        );
                         p.x = p.sx + (p.lx - p.sx) * k;
                         p.y = p.sy + (p.ly - p.sy) * k;
                         k = 0;
                     } else {
                         // 2) the mark morphs into the name
-                        k = ease(Math.min(1, Math.max(0, ((t - FORM - SHOW) / MORPH - p.d * 0.5) / (1 - p.d * 0.5))));
+                        k = ease(
+                            Math.min(
+                                1,
+                                Math.max(
+                                    0,
+                                    ((t - FORM - SHOW) / MORPH - p.d * 0.5) /
+                                        (1 - p.d * 0.5),
+                                ),
+                            ),
+                        );
                         p.x = p.lx + (p.tx - p.lx) * k;
                         p.y = p.ly + (p.ty - p.ly) * k;
                     }
-                    const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-                    if (d2 < 6400 && k > 0.95) { const f = (80 - Math.sqrt(d2)) / 80 * 10; p.x += (dx / Math.sqrt(d2 || 1)) * f; p.y += (dy / Math.sqrt(d2 || 1)) * f; }
+                    const dx = p.x - mx,
+                        dy = p.y - my,
+                        d2 = dx * dx + dy * dy;
+                    if (d2 < 6400 && k > 0.95) {
+                        const f = ((80 - Math.sqrt(d2)) / 80) * 10;
+                        p.x += (dx / Math.sqrt(d2 || 1)) * f;
+                        p.y += (dy / Math.sqrt(d2 || 1)) * f;
+                    }
                 } else {
-                    p.x += p.vx; p.y += p.vy; p.vx *= 1.02; p.vy *= 1.02;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 1.02;
+                    p.vy *= 1.02;
                 }
             }
             // draw in one batch per color (much cheaper than one path per dot)
-            ctx.globalAlpha = burstInit ? Math.max(0, 1 - burstT) : Math.min(1, t / 400);
+            ctx.globalAlpha = burstInit
+                ? Math.max(0, 1 - burstT)
+                : Math.min(1, t / 400);
             for (const col of COLORS) {
                 ctx.fillStyle = col;
                 ctx.beginPath();
@@ -136,7 +234,9 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
             if (burstT < 1) raf = requestAnimationFrame(frame);
         };
 
-        document.fonts.ready.then(() => { raf = requestAnimationFrame(frame); });
+        void document.fonts.ready.then(() => {
+            raf = requestAnimationFrame(frame);
+        });
         return () => {
             cancelAnimationFrame(raf);
             window.removeEventListener('pointermove', move);

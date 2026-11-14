@@ -5,10 +5,25 @@ export const MARK_PATHS = [
     'M30 38 H48 L26 70 H8 Z',
 ];
 
-export function Mark({ size = 36, className = '' }: { size?: number; className?: string }) {
+export function Mark({
+    size = 36,
+    className = '',
+}: {
+    size?: number;
+    className?: string;
+}) {
     return (
-        <svg className={className} width={size} height={size} viewBox="0 0 100 100" fill="currentColor" aria-label="DETCHO">
-            {MARK_PATHS.map((d) => <path key={d} d={d} />)}
+        <svg
+            className={className}
+            width={size}
+            height={size}
+            viewBox="0 0 100 100"
+            fill="currentColor"
+            aria-label="DETCHO"
+        >
+            {MARK_PATHS.map((d) => (
+                <path key={d} d={d} />
+            ))}
         </svg>
     );
 }

@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -49,6 +51,9 @@ class ProjectController extends Controller
         return back();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function validated(Request $request, ?Project $project = null): array
     {
         $data = $request->validate([
@@ -71,7 +76,11 @@ class ProjectController extends Controller
 
         if ($request->hasFile('image')) {
             $disk = config('portfolio.images_disk');
-            $data['image'] = Storage::disk($disk)->url($request->file('image')->store('projects', $disk));
+            $path = $request->file('image')->store('projects', $disk);
+            if ($path === false) {
+                throw ValidationException::withMessages(['image' => 'The screenshot could not be saved. Please try again.']);
+            }
+            $data['image'] = Storage::disk($disk)->url($path);
         } else {
             unset($data['image']);
         }

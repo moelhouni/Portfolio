@@ -1,6 +1,27 @@
 import { useEffect, useRef } from 'react';
 
-const SKILLS = ['Laravel', 'PHP', 'React', 'TypeScript', 'Angular', 'Inertia', 'Filament', 'Reverb', 'Blade', 'MySQL', 'PostgreSQL', 'Figma', 'Git', 'Tailwind', 'PWA', 'UI/UX', 'JavaScript', 'HTML', 'CSS', 'Entra ID'];
+const SKILLS = [
+    'Laravel',
+    'PHP',
+    'React',
+    'TypeScript',
+    'Angular',
+    'Inertia',
+    'Filament',
+    'Reverb',
+    'Blade',
+    'MySQL',
+    'PostgreSQL',
+    'Figma',
+    'Git',
+    'Tailwind',
+    'PWA',
+    'UI/UX',
+    'JavaScript',
+    'HTML',
+    'CSS',
+    'Entra ID',
+];
 const DOTS = 220;
 
 // Evenly spread points on a sphere (Fibonacci lattice)
@@ -26,8 +47,17 @@ export default function SkillSphere() {
         const ctx = cv.getContext('2d')!;
         const dots = lattice(DOTS);
         const words = lattice(SKILLS.length);
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let rx = 0.3, ry = 0, vx = 0.0018, vy = 0.004, tx = vx, ty = vy, raf = 0, size = 0;
+        const reduce = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
+        let rx = 0.3,
+            ry = 0,
+            vx = 0.0018,
+            vy = 0.004,
+            tx = vx,
+            ty = vy,
+            raf = 0,
+            size = 0;
 
         const resize = () => {
             size = el.clientWidth;
@@ -36,21 +66,28 @@ export default function SkillSphere() {
             cv.style.width = cv.style.height = `${size}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
-        let drag = false, lx = 0, ly = 0;
+        let drag = false,
+            lx = 0,
+            ly = 0;
         const onDown = (e: PointerEvent) => {
-            drag = true; lx = e.clientX; ly = e.clientY;
+            drag = true;
+            lx = e.clientX;
+            ly = e.clientY;
             el.setPointerCapture(e.pointerId);
             el.classList.add('dragging');
         };
         const onUp = () => {
             drag = false;
             el.classList.remove('dragging');
-            tx = 0.0018; ty = 0.004;
+            tx = 0.0018;
+            ty = 0.004;
         };
         const onMove = (e: PointerEvent) => {
             if (drag) {
-                const dx = e.clientX - lx, dy = e.clientY - ly;
-                lx = e.clientX; ly = e.clientY;
+                const dx = e.clientX - lx,
+                    dy = e.clientY - ly;
+                lx = e.clientX;
+                ly = e.clientY;
                 vy = ty = dx * 0.006;
                 vx = tx = -dy * 0.006;
                 return;
@@ -59,19 +96,32 @@ export default function SkillSphere() {
             ty = ((e.clientX - r.left) / r.width - 0.5) * 0.03;
             tx = -((e.clientY - r.top) / r.height - 0.5) * 0.03;
         };
-        const onLeave = () => { if (!drag) { tx = 0.0018; ty = 0.004; } };
+        const onLeave = () => {
+            if (!drag) {
+                tx = 0.0018;
+                ty = 0.004;
+            }
+        };
 
         const rotate = ([x, y, z]: [number, number, number]) => {
-            const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-            const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
-            const y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+            const cy = Math.cos(ry),
+                sy = Math.sin(ry),
+                cx = Math.cos(rx),
+                sx = Math.sin(rx);
+            const x1 = x * cy + z * sy,
+                z1 = -x * sy + z * cy;
+            const y1 = y * cx - z1 * sx,
+                z2 = y * sx + z1 * cx;
             return [x1, y1, z2] as const;
         };
 
         const frame = () => {
-            vx += (tx - vx) * 0.05; vy += (ty - vy) * 0.05;
-            rx += vx; ry += vy;
-            const R = size * 0.4, c = size / 2;
+            vx += (tx - vx) * 0.05;
+            vy += (ty - vy) * 0.05;
+            rx += vx;
+            ry += vy;
+            const R = size * 0.4,
+                c = size / 2;
             ctx.clearRect(0, 0, size, size);
             for (const p of dots) {
                 const [x, y, z] = rotate(p);
@@ -126,7 +176,17 @@ export default function SkillSphere() {
             <div className="sphere-glow" />
             <canvas ref={canvas} />
             <div className="sphere-tags">
-                {SKILLS.map((s, i) => <span key={s} ref={(n) => { tags.current[i] = n; }} className={i % 3 === 0 ? 'hot' : ''}>{s}</span>)}
+                {SKILLS.map((s, i) => (
+                    <span
+                        key={s}
+                        ref={(n) => {
+                            tags.current[i] = n;
+                        }}
+                        className={i % 3 === 0 ? 'hot' : ''}
+                    >
+                        {s}
+                    </span>
+                ))}
             </div>
         </div>
     );

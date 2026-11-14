@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
@@ -58,6 +60,24 @@ class PortfolioTest extends TestCase
         $this->assertSame(8, Project::count());
         $this->assertDatabaseHas('projects', ['summary' => 'Edited by admin']);
         $this->assertSame(1, User::count());
+    }
+
+    public function test_admin_can_upload_a_screenshot(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->create());
+
+        $this->post('/admin/projects', [
+            'title' => 'With Image',
+            'type' => 'Work',
+            'summary' => 'Has a screenshot',
+            'color' => '#123456',
+            'image' => UploadedFile::fake()->image('shot.png'),
+        ])->assertRedirect('/admin/projects');
+
+        $project = Project::firstWhere('slug', 'with-image');
+        $this->assertNotNull($project->image);
+        Storage::disk('public')->assertExists('projects/'.basename($project->image));
     }
 
     public function test_registration_is_disabled(): void

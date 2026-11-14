@@ -5,7 +5,12 @@ import { useEffect, useRef, useState } from 'react';
  * and keeps scrolling down, fill a 0→1 progress value; at 1 call onAdvance.
  * Progress drains back to 0 when the user stops pushing.
  */
-export function useOverscrollAdvance(getTarget: () => HTMLElement | null, onAdvance: () => void, enabled = true, deps: unknown[] = []) {
+export function useOverscrollAdvance(
+    getTarget: () => HTMLElement | null,
+    onAdvance: () => void,
+    enabled = true,
+    deps: unknown[] = [],
+) {
     const [progress, setProgress] = useState(0);
     const p = useRef(0);
     const cb = useRef(onAdvance);
@@ -15,12 +20,18 @@ export function useOverscrollAdvance(getTarget: () => HTMLElement | null, onAdva
         if (!enabled) return;
         p.current = 0;
         setProgress(0);
-        let fired = false, drain = 0, touchY = 0;
+        let fired = false,
+            drain = 0,
+            touchY = 0;
 
         const atBottom = () => {
             const el = getTarget();
-            if (el) return el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
-            return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            if (el)
+                return el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
+            return (
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 4
+            );
         };
         const push = (amount: number) => {
             if (fired || !atBottom() || amount <= 0) return;
@@ -39,18 +50,36 @@ export function useOverscrollAdvance(getTarget: () => HTMLElement | null, onAdva
             }, 260);
         };
 
-        const onWheel = (e: WheelEvent) => push(Math.min(Math.abs(e.deltaY), 120) / 900 * Math.sign(e.deltaY));
-        const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
-        const onTouchMove = (e: TouchEvent) => { const dy = touchY - e.touches[0].clientY; touchY = e.touches[0].clientY; push(dy / 500); };
+        const onWheel = (e: WheelEvent) =>
+            push(
+                (Math.min(Math.abs(e.deltaY), 120) / 900) * Math.sign(e.deltaY),
+            );
+        const onTouchStart = (e: TouchEvent) => {
+            touchY = e.touches[0].clientY;
+        };
+        const onTouchMove = (e: TouchEvent) => {
+            const dy = touchY - e.touches[0].clientY;
+            touchY = e.touches[0].clientY;
+            push(dy / 500);
+        };
 
         const host = getTarget() ?? window;
-        host.addEventListener('wheel', onWheel as EventListener, { passive: true });
-        host.addEventListener('touchstart', onTouchStart as EventListener, { passive: true });
-        host.addEventListener('touchmove', onTouchMove as EventListener, { passive: true });
+        host.addEventListener('wheel', onWheel as EventListener, {
+            passive: true,
+        });
+        host.addEventListener('touchstart', onTouchStart as EventListener, {
+            passive: true,
+        });
+        host.addEventListener('touchmove', onTouchMove as EventListener, {
+            passive: true,
+        });
         return () => {
             window.clearTimeout(drain);
             host.removeEventListener('wheel', onWheel as EventListener);
-            host.removeEventListener('touchstart', onTouchStart as EventListener);
+            host.removeEventListener(
+                'touchstart',
+                onTouchStart as EventListener,
+            );
             host.removeEventListener('touchmove', onTouchMove as EventListener);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
