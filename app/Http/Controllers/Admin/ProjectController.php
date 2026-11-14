@@ -70,7 +70,8 @@ class ProjectController extends Controller
         $data['stack'] = array_values(array_filter(array_map('trim', explode(',', $data['stack'] ?? ''))));
 
         if ($request->hasFile('image')) {
-            $data['image'] = '/storage/'.$request->file('image')->store('projects', 'public');
+            $disk = config('portfolio.images_disk');
+            $data['image'] = Storage::disk($disk)->url($request->file('image')->store('projects', $disk));
         } else {
             unset($data['image']);
         }
