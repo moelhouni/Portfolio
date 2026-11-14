@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" fill="#ffffff">
+  <g>
+    <path d="M14 12 H52 L40 30 H2 Z"/>
+    <path d="M44 12 H58 C78 12 92 28 92 50 C92 72 78 88 58 88 H20 L32 70 H56 C67 70 74 61 74 50 C74 41 70 35 63 32 Z"/>
+    <path d="M30 38 H48 L26 70 H8 Z"/>
+  </g>
+  <text x="112" y="66" font-family="'Space Grotesk', 'Montserrat', sans-serif" font-weight="700" font-size="40" letter-spacing="8">DETCHO</text>
+</svg>

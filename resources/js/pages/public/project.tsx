@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useOverscrollAdvance } from '@/components/portfolio/use-overscroll-advance';
 import { useEffect, useRef } from 'react';
+import { Mark } from '@/components/portfolio/brand';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
@@ -36,7 +37,7 @@ export default function ProjectPage({ project: p, next }: Props) {
                 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
             </Head>
             <nav className="pf-nav">
-                <Link href="/" className="pf-logo"><span className="pf-avatar"><span>ME</span><i /></span></Link>
+                <Link href="/" className="pf-logo"><Mark size={34} className="pf-mark" /></Link>
                 <div className="pf-links">
                     <Link href="/#work" className="pf-pill">← All work</Link>
                 </div>

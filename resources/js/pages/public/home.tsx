@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import ProjectModal from '@/components/portfolio/project-modal';
 import ParticleIntro from '@/components/portfolio/particle-intro';
 import SkillSphere from '@/components/portfolio/skill-sphere';
+import { Mark, Wordmark } from '@/components/portfolio/brand';
 import { gsap, useSmoothScroll } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
@@ -111,7 +112,7 @@ export default function Home({ projects }: { projects: Project[] }) {
             </Head>
 
             <nav className="pf-nav">
-                <a href="#top" onClick={go('#top')} className="pf-logo"><span className="pf-avatar"><span>ME</span><i /></span></a>
+                <a href="#top" onClick={go('#top')} className="pf-logo"><Mark size={34} className="pf-mark" /></a>
                 <div className="pf-links">
                     <a href="#about" onClick={go('#about')}>About</a>
                     <a href="#work" onClick={go('#work')}>Work</a>
@@ -227,6 +228,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                 </div>
             </section>
 
+            <div className="pf-brand-end reveal"><Wordmark /></div>
             <footer className="pf-footer">
                 <span>© {new Date().getFullYear()} Mohamed Elhouni</span>
             </footer>

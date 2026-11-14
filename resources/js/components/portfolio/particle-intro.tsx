@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { MARK_PATHS } from '@/components/portfolio/brand';
 
-type P = { x: number; y: number; sx: number; sy: number; tx: number; ty: number; vx: number; vy: number; c: string; r: number; d: number };
+type P = { x: number; y: number; sx: number; sy: number; lx: number; ly: number; tx: number; ty: number; vx: number; vy: number; c: string; r: number; d: number };
 
 const COLORS = ['#7c6cff', '#9a8cff', '#5fb8e8', '#2fd3a8', '#ededf0'];
 const ease = (t: number) => 1 - Math.pow(1 - t, 4);
 
-// Dots gather from all over the screen into the name, pulse, then burst outward.
+// Dots gather into the DETCHO mark, morph into the name, pulse, then burst outward.
 export default function ParticleIntro({ onDone }: { onDone: () => void }) {
     const cv = useRef<HTMLCanvasElement>(null);
     const done = useRef(onDone);
@@ -41,7 +42,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
                     if (data[(y * W + x) * 4 + 3] > 128) {
                         const a = Math.random() * Math.PI * 2, dist = Math.max(W, H) * (0.4 + Math.random() * 0.6);
                         const sx = W / 2 + Math.cos(a) * dist, sy = H / 2 + Math.sin(a) * dist;
-                        ps.push({ x: sx, y: sy, sx, sy, tx: x, ty: y, vx: 0, vy: 0, c: COLORS[Math.floor((x / W) * 4.99)], r: gap * 0.34, d: Math.random() * 0.35 });
+                        ps.push({ x: sx, y: sy, sx, sy, lx: 0, ly: 0, tx: x, ty: y, vx: 0, vy: 0, c: COLORS[Math.floor((x / W) * 4.99)], r: gap * 0.34, d: Math.random() * 0.35 });
                     }
                 }
             }
@@ -59,7 +60,22 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         o.fillText('SOFTWARE ENGINEER', W / 2, top + ((lines.length - 1) / 2) * fs * 1.05 + fs * 0.9);
         sample(Math.max(2, Math.round(sub / 12)));
 
-        const GATHER = 1600, HOLD = 700, BURST = 900;
+        // DETCHO mark targets
+        o.clearRect(0, 0, W, H);
+        const L = Math.min(W, H) * 0.42;
+        o.save();
+        o.translate(W / 2 - L / 2, H / 2 - L / 2);
+        o.scale(L / 100, L / 100);
+        MARK_PATHS.forEach((d) => o.fill(new Path2D(d)));
+        o.restore();
+        const logo: [number, number][] = [];
+        {
+            const data = o.getImageData(0, 0, W, H).data, g = Math.max(4, Math.round(L / 70));
+            for (let y = 0; y < H; y += g) for (let x = 0; x < W; x += g) if (data[(y * W + x) * 4 + 3] > 128) logo.push([x, y]);
+        }
+        ps.forEach((p, i) => { const [x, y] = logo[i % logo.length]; p.lx = x + (Math.random() - 0.5) * 3; p.ly = y + (Math.random() - 0.5) * 3; });
+
+        const FORM = 1300, SHOW = 600, MORPH = 1000, GATHER = FORM + SHOW + MORPH, HOLD = 800, BURST = 900;
         let start = 0, raf = 0, mx = -999, my = -999, burstInit = false;
         const move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; };
         window.addEventListener('pointermove', move);
@@ -84,9 +100,19 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
 
             for (const p of ps) {
                 if (!burstInit) {
-                    const k = ease(Math.min(1, Math.max(0, (t / GATHER - p.d) / (1 - p.d))));
-                    p.x = p.sx + (p.tx - p.sx) * k;
-                    p.y = p.sy + (p.ty - p.sy) * k;
+                    let k: number;
+                    if (t < FORM + SHOW) {
+                        // 1) scattered dots form the DETCHO mark
+                        k = ease(Math.min(1, Math.max(0, (t / FORM - p.d) / (1 - p.d))));
+                        p.x = p.sx + (p.lx - p.sx) * k;
+                        p.y = p.sy + (p.ly - p.sy) * k;
+                        k = 0;
+                    } else {
+                        // 2) the mark morphs into the name
+                        k = ease(Math.min(1, Math.max(0, ((t - FORM - SHOW) / MORPH - p.d * 0.5) / (1 - p.d * 0.5))));
+                        p.x = p.lx + (p.tx - p.lx) * k;
+                        p.y = p.ly + (p.ty - p.ly) * k;
+                    }
                     const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
                     if (d2 < 6400 && k > 0.95) { const f = (80 - Math.sqrt(d2)) / 80 * 10; p.x += (dx / Math.sqrt(d2 || 1)) * f; p.y += (dy / Math.sqrt(d2 || 1)) * f; }
                 } else {
