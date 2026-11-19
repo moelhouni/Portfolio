@@ -2169,3 +2169,88 @@ a.pm-block {
     padding: 60px 5vw 70px;
     opacity: 0.9;
 }
+
+/* skip intro */
+.pf-skip {
+    position: absolute;
+    right: 5vw;
+    bottom: 5vh;
+    z-index: 2;
+    padding: 10px 18px;
+    border-radius: 99px;
+    border: 1px solid #2a2a31;
+    background: rgba(17, 17, 20, 0.8);
+    color: #a9a9b3;
+    font:
+        500 13px 'Space Grotesk',
+        sans-serif;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: skipIn 0.6s 0.8s both;
+    transition:
+        color 0.3s,
+        border-color 0.3s;
+}
+.pf-skip:hover {
+    color: #fff;
+    border-color: #7c6cff;
+}
+@keyframes skipIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* ===== mobile: projects ===== */
+@media (max-width: 860px) {
+    .hz-card {
+        height: min(76vh, 620px);
+        padding: 24px;
+        gap: 18px;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: 86vw;
+    }
+    .hz-card h3 {
+        font-size: 28px;
+    }
+    .hz-card p {
+        font-size: 15px;
+    }
+    .hz-card .pf-sc-text {
+        gap: 12px;
+    }
+    .hz-card .pf-sc-visual {
+        min-height: 0;
+    }
+    .hz-card .pf-orb {
+        width: auto;
+        height: 80%;
+        max-height: 180px;
+    }
+    .hz-card .pf-orb span {
+        font-size: 36px;
+    }
+    .hz-intro {
+        width: 78vw;
+    }
+    .hz-brief {
+        inset: 12px;
+        width: auto;
+        padding: 20px;
+        gap: 10px;
+    }
+    .hz-brief-head h4 {
+        font-size: 20px;
+    }
+    .hz-brief-row p {
+        font-size: 13px;
+        -webkit-line-clamp: 4;
+    }
+    .pf-skip {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 4vh;
+    }
+}

@@ -54,9 +54,38 @@ export default function Home({ projects }: { projects: Project[] }) {
     const heroTl = useRef<gsap.core.Timeline | null>(null);
     const [open, setOpen] = useState<number | null>(null);
 
+    // The intro plays once per browser session; returning visitors go straight to the page.
+    const [showIntro, setShowIntro] = useState(() => {
+        try {
+            return !sessionStorage.getItem('pf-intro-seen');
+        } catch {
+            return true;
+        }
+    });
+    const introPlayed = useRef(false);
+    const finishIntro = () => {
+        if (introPlayed.current) return;
+        introPlayed.current = true;
+        try {
+            sessionStorage.setItem('pf-intro-seen', '1');
+        } catch {
+            /* storage unavailable */
+        }
+        heroTl.current?.play();
+    };
+    const skipIntro = () => {
+        finishIntro();
+        setShowIntro(false);
+    };
+
     useEffect(() => {
         history.scrollRestoration = 'manual';
         window.scrollTo(0, 0);
+        (
+            window as unknown as {
+                lenis?: { scrollTo: (y: number, o: object) => void };
+            }
+        ).lenis?.scrollTo(0, { immediate: true });
         const spot = document.querySelector<HTMLElement>('.pf-spot');
         let mf = 0,
             mx = 0,
@@ -124,6 +153,9 @@ export default function Home({ projects }: { projects: Project[] }) {
                     '-=0.9',
                 );
 
+            // returning visitor: no intro, animate the hero straight away
+            if (!document.querySelector('.pf-intro')) heroTl.current.play(0.9);
+
             gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) =>
                 gsap.from(el, {
                     y: 70,
@@ -154,7 +186,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                     scrollTrigger: {
                         trigger: '.hz',
                         start: 'top top',
-                        end: () => `+=${dist() * 3}`,
+                        end: () => `+=${dist()}`,
                         pin: true,
                         scrub: 0.4,
                         anticipatePin: 1,
@@ -167,7 +199,7 @@ export default function Home({ projects }: { projects: Project[] }) {
                     scrollTrigger: {
                         trigger: '.hz',
                         start: 'top top',
-                        end: () => `+=${dist() * 3}`,
+                        end: () => `+=${dist()}`,
                         scrub: true,
                     },
                 });
@@ -194,8 +226,14 @@ export default function Home({ projects }: { projects: Project[] }) {
                         scrollTrigger: {
                             trigger: card,
                             containerAnimation: hz,
-                            start: 'center 45%',
-                            end: 'center -5%',
+                            start:
+                                window.innerWidth < 860
+                                    ? 'center 80%'
+                                    : 'center 45%',
+                            end:
+                                window.innerWidth < 860
+                                    ? 'center 10%'
+                                    : 'center -5%',
                             scrub: 0.5,
                         },
                     })
@@ -281,10 +319,19 @@ export default function Home({ projects }: { projects: Project[] }) {
 
     return (
         <>
-            <div className="pf-intro" aria-hidden>
-                <div className="pf-intro-bg" />
-                <ParticleIntro onDone={() => heroTl.current?.play()} />
-            </div>
+            {showIntro && (
+                <div className="pf-intro" aria-hidden>
+                    <div className="pf-intro-bg" />
+                    <ParticleIntro onDone={finishIntro} />
+                    <button
+                        type="button"
+                        className="pf-skip"
+                        onClick={skipIntro}
+                    >
+                        Skip intro →
+                    </button>
+                </div>
+            )}
             <div ref={root} className="pf">
                 <div className="pf-spot" aria-hidden />
                 <Head title="Software Engineer">
