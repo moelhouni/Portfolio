@@ -1,5 +1,6 @@
+import '../../../css/palette.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import BentoHome from '@/components/portfolio/bento-home';
+import OsDesktop from '@/components/portfolio/os-desktop';
 import CinematicHome, { EMAIL } from '@/components/portfolio/cinematic-home';
 import CommandPalette from '@/components/portfolio/command-palette';
 import type { Design } from '@/components/portfolio/command-palette';
@@ -11,7 +12,7 @@ const KEY = 'pf-design';
 function savedDesign(): Design {
     try {
         const v = localStorage.getItem(KEY);
-        if (v === 'bento' || v === 'cinematic') return v;
+        if (v === 'os' || v === 'cinematic') return v;
     } catch {
         /* storage unavailable */
     }
@@ -70,8 +71,8 @@ export default function Home({ projects }: { projects: Project[] }) {
 
     return (
         <>
-            {design === 'bento' ? (
-                <BentoHome key="bento" projects={projects} />
+            {design === 'os' ? (
+                <OsDesktop key="os" projects={projects} />
             ) : (
                 <CinematicHome key="cinematic" projects={projects} />
             )}
@@ -91,10 +92,10 @@ export default function Home({ projects }: { projects: Project[] }) {
                 </button>
                 <button
                     type="button"
-                    className={design === 'bento' ? 'on' : ''}
-                    onClick={() => switchTo('bento')}
+                    className={design === 'os' ? 'on' : ''}
+                    onClick={() => switchTo('os')}
                 >
-                    Bento
+                    Desktop OS
                 </button>
             </div>
 

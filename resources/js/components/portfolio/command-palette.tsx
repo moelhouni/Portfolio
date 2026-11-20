@@ -2,7 +2,13 @@ import { router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Project } from '@/types/project';
 
-export type Design = 'cinematic' | 'bento';
+export type Design = 'cinematic' | 'os';
+
+// ask the Desktop OS design to open one of its windows
+const osOpen = (kind: string, project?: number) =>
+    window.dispatchEvent(
+        new CustomEvent('os-open', { detail: { kind, project } }),
+    );
 
 type Item = {
     id: string;
@@ -89,30 +95,22 @@ export default function CommandPalette({
                           run: () => scrollToId('#contact'),
                       },
                   ]
-                : [
-                      {
-                          id: 'top',
-                          group: 'Go to',
-                          label: 'Top',
-                          icon: '⌂',
-                          run: () =>
-                              window.scrollTo({ top: 0, behavior: 'smooth' }),
-                      },
-                      {
-                          id: 'work',
-                          group: 'Go to',
-                          label: 'Projects',
-                          icon: '▦',
-                          run: () => scrollToId('#bento-work'),
-                      },
-                      {
-                          id: 'contact',
-                          group: 'Go to',
-                          label: 'Contact',
-                          icon: '✉',
-                          run: () => scrollToId('#bento-contact'),
-                      },
-                  ];
+                : (
+                      [
+                          ['about', 'About.txt', '◎'],
+                          ['projects', 'Projects folder', '▦'],
+                          ['terminal', 'Terminal', '>_'],
+                          ['skills', 'Skills', '◍'],
+                          ['resume', 'Resume.pdf', '⎙'],
+                          ['contact', 'Contact', '✉'],
+                      ] as const
+                  ).map(([kind, label, icon]) => ({
+                      id: `os-${kind}`,
+                      group: 'Open',
+                      label,
+                      icon,
+                      run: () => osOpen(kind),
+                  }));
 
         const work: Item[] = projects.map((p, i) => ({
             id: `p-${p.id}`,
@@ -121,10 +119,11 @@ export default function CommandPalette({
             hint: p.type,
             icon: '◆',
             keywords: `${p.summary} ${(p.stack ?? []).join(' ')}`,
-            run: () =>
-                onOpenProject
-                    ? onOpenProject(i)
-                    : router.visit(`/projects/${p.slug}`),
+            run: () => {
+                if (design === 'os') osOpen('project', i);
+                else if (onOpenProject) onOpenProject(i);
+                else router.visit(`/projects/${p.slug}`);
+            },
         }));
 
         const actions: Item[] = [
@@ -133,12 +132,12 @@ export default function CommandPalette({
                 group: 'Actions',
                 label:
                     design === 'cinematic'
-                        ? 'Switch to Bento design'
+                        ? 'Switch to Desktop OS design'
                         : 'Switch to Cinematic design',
                 icon: '◐',
-                keywords: 'theme layout style design switch',
+                keywords: 'theme layout style design switch desktop os',
                 run: () =>
-                    onDesign(design === 'cinematic' ? 'bento' : 'cinematic'),
+                    onDesign(design === 'cinematic' ? 'os' : 'cinematic'),
             },
             {
                 id: 'cv',
@@ -218,9 +217,9 @@ export default function CommandPalette({
     // global shortcut: Ctrl/⌘ + K, or "/" when not typing
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            const typing = (e.target as HTMLElement)?.closest(
-                'input, textarea, [contenteditable]',
-            );
+            const typing =
+                e.target instanceof Element &&
+                e.target.closest('input, textarea, [contenteditable]');
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
                 setOpen((o) => !o);
