@@ -2,14 +2,6 @@ import { router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Project } from '@/types/project';
 
-export type Design = 'cinematic' | 'os';
-
-// ask the Desktop OS design to open one of its windows
-const osOpen = (kind: string, project?: number) =>
-    window.dispatchEvent(
-        new CustomEvent('os-open', { detail: { kind, project } }),
-    );
-
 type Item = {
     id: string;
     group: string;
@@ -22,8 +14,6 @@ type Item = {
 
 type Props = {
     projects: Project[];
-    design: Design;
-    onDesign: (d: Design) => void;
     onOpenProject?: (index: number) => void;
     email: string;
 };
@@ -38,8 +28,6 @@ const scrollToId = (id: string) => {
 
 export default function CommandPalette({
     projects,
-    design,
-    onDesign,
     onOpenProject,
     email,
 }: Props) {
@@ -56,61 +44,43 @@ export default function CommandPalette({
     };
 
     const items = useMemo<Item[]>(() => {
-        const nav: Item[] =
-            design === 'cinematic'
-                ? [
-                      {
-                          id: 'top',
-                          group: 'Go to',
-                          label: 'Home',
-                          icon: '⌂',
-                          run: () => scrollToId('#top'),
-                      },
-                      {
-                          id: 'about',
-                          group: 'Go to',
-                          label: 'About',
-                          icon: '◎',
-                          run: () => scrollToId('#about'),
-                      },
-                      {
-                          id: 'work',
-                          group: 'Go to',
-                          label: 'Work',
-                          icon: '▦',
-                          run: () => scrollToId('#work'),
-                      },
-                      {
-                          id: 'journey',
-                          group: 'Go to',
-                          label: 'Journey',
-                          icon: '↗',
-                          run: () => scrollToId('#journey'),
-                      },
-                      {
-                          id: 'contact',
-                          group: 'Go to',
-                          label: 'Contact',
-                          icon: '✉',
-                          run: () => scrollToId('#contact'),
-                      },
-                  ]
-                : (
-                      [
-                          ['about', 'About.txt', '◎'],
-                          ['projects', 'Projects folder', '▦'],
-                          ['terminal', 'Terminal', '>_'],
-                          ['skills', 'Skills', '◍'],
-                          ['resume', 'Resume.pdf', '⎙'],
-                          ['contact', 'Contact', '✉'],
-                      ] as const
-                  ).map(([kind, label, icon]) => ({
-                      id: `os-${kind}`,
-                      group: 'Open',
-                      label,
-                      icon,
-                      run: () => osOpen(kind),
-                  }));
+        const nav: Item[] = [
+            {
+                id: 'top',
+                group: 'Go to',
+                label: 'Home',
+                icon: '⌂',
+                run: () => scrollToId('#top'),
+            },
+            {
+                id: 'about',
+                group: 'Go to',
+                label: 'About',
+                icon: '◎',
+                run: () => scrollToId('#about'),
+            },
+            {
+                id: 'work',
+                group: 'Go to',
+                label: 'Work',
+                icon: '▦',
+                run: () => scrollToId('#work'),
+            },
+            {
+                id: 'journey',
+                group: 'Go to',
+                label: 'Journey',
+                icon: '↗',
+                run: () => scrollToId('#journey'),
+            },
+            {
+                id: 'contact',
+                group: 'Go to',
+                label: 'Contact',
+                icon: '✉',
+                run: () => scrollToId('#contact'),
+            },
+        ];
 
         const work: Item[] = projects.map((p, i) => ({
             id: `p-${p.id}`,
@@ -120,25 +90,12 @@ export default function CommandPalette({
             icon: '◆',
             keywords: `${p.summary} ${(p.stack ?? []).join(' ')}`,
             run: () => {
-                if (design === 'os') osOpen('project', i);
-                else if (onOpenProject) onOpenProject(i);
+                if (onOpenProject) onOpenProject(i);
                 else router.visit(`/projects/${p.slug}`);
             },
         }));
 
         const actions: Item[] = [
-            {
-                id: 'design',
-                group: 'Actions',
-                label:
-                    design === 'cinematic'
-                        ? 'Switch to Desktop OS design'
-                        : 'Switch to Cinematic design',
-                icon: '◐',
-                keywords: 'theme layout style design switch desktop os',
-                run: () =>
-                    onDesign(design === 'cinematic' ? 'os' : 'cinematic'),
-            },
             {
                 id: 'cv',
                 group: 'Actions',
@@ -202,7 +159,7 @@ export default function CommandPalette({
         ];
 
         return [...nav, ...work, ...actions];
-    }, [projects, design, onDesign, onOpenProject, email]);
+    }, [projects, onOpenProject, email]);
 
     const filtered = useMemo(() => {
         const q = query.trim().toLowerCase();

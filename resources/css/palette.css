@@ -197,66 +197,6 @@
     }
 }
 
-/* ===== design switcher ===== */
-.ds-switch {
-    position: fixed;
-    left: 18px;
-    bottom: 18px;
-    z-index: 70;
-    display: flex;
-    padding: 4px;
-    border-radius: 99px;
-    border: 1px solid #2a2a31;
-    background: rgba(14, 14, 18, 0.92);
-    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
-}
-.ds-switch button {
-    position: relative;
-    z-index: 1;
-    border: 0;
-    background: none;
-    color: #8b8b94;
-    font:
-        500 12px Inter,
-        sans-serif;
-    padding: 8px 14px;
-    border-radius: 99px;
-    cursor: pointer;
-    transition: color 0.3s;
-}
-.ds-switch button.on {
-    color: #09090b;
-}
-.ds-switch .ds-pill {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc(50% - 4px);
-    border-radius: 99px;
-    background: #ededf0;
-    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-.ds-switch.is-os .ds-pill {
-    transform: translateX(100%);
-}
-.ds-wipe {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    pointer-events: none;
-    background: #09090b;
-    clip-path: circle(0% at 60px calc(100% - 40px));
-}
-@media (max-width: 600px) {
-    .ds-switch {
-        left: 12px;
-        bottom: 14px;
-    }
-    .ds-switch button {
-        padding: 8px 10px;
-    }
-}
 @media (max-width: 600px) {
     .cp-trigger {
         left: auto;
@@ -264,9 +204,6 @@
         transform: none;
         bottom: 14px;
     }
-}
-.bt-name {
-    font-weight: 700;
 }
 
 .cp kbd,
@@ -280,35 +217,4 @@
     background: #1a1a20;
     color: #c4c4cc;
     box-shadow: 0 2px 0 #000;
-}
-.ds-switch button {
-    white-space: nowrap;
-}
-/* on the Desktop OS the dock sits at the bottom, so move palette + switcher up to the menu bar */
-.os ~ .ds-switch {
-    top: 3px !important;
-    bottom: auto;
-    left: auto;
-    right: 330px;
-    padding: 2px;
-    transform: scale(0.9);
-    transform-origin: top right;
-}
-.os ~ .cp-trigger {
-    display: none;
-}
-@media (max-width: 760px) {
-    .os ~ .ds-switch {
-        right: 90px;
-    }
-}
-@media (max-width: 760px) {
-    .os ~ .ds-switch {
-        right: 6px !important;
-        top: 2px !important;
-        transform: scale(0.82);
-    }
-    .os-bar-right > span:last-child {
-        display: none;
-    }
 }
