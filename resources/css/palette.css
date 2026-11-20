@@ -1,0 +1,314 @@
+/* ===== command palette (shared by both designs) ===== */
+.cp-trigger {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px 9px 16px;
+    border-radius: 99px;
+    border: 1px solid #2a2a31;
+    background: rgba(14, 14, 18, 0.92);
+    color: #a9a9b3;
+    font:
+        500 13px Inter,
+        sans-serif;
+    cursor: pointer;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+    transition:
+        border-color 0.3s,
+        color 0.3s;
+}
+.cp-trigger:hover {
+    border-color: #7c6cff;
+    color: #fff;
+}
+.cp-trigger kbd {
+    font-size: 11px;
+}
+.cp {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 12vh 16px 16px;
+}
+.cp-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 4, 6, 0.7);
+    backdrop-filter: blur(4px);
+    animation: cpFade 0.2s;
+}
+.cp-box {
+    position: relative;
+    width: min(640px, 100%);
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    border: 1px solid #2a2a31;
+    background: #111115;
+    box-shadow:
+        0 40px 100px -20px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(124, 108, 255, 0.08);
+    overflow: hidden;
+    animation: cpIn 0.28s cubic-bezier(0.2, 1.2, 0.3, 1);
+    font-family: Inter, sans-serif;
+    color: #ededf0;
+}
+@keyframes cpIn {
+    from {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.97);
+    }
+}
+@keyframes cpFade {
+    from {
+        opacity: 0;
+    }
+}
+.cp-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #23232a;
+}
+.cp-glass {
+    color: #7c6cff;
+    font-size: 20px;
+}
+.cp-search input {
+    flex: 1;
+    background: none;
+    border: 0;
+    outline: none;
+    color: #ededf0;
+    font-size: 17px;
+}
+.cp-search input::placeholder {
+    color: #6b6b74;
+}
+.cp-list {
+    overflow-y: auto;
+    padding: 8px;
+    overscroll-behavior: contain;
+}
+.cp-group {
+    padding: 10px 10px 6px;
+    color: #6b6b74;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.cp-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 0;
+    background: none;
+    color: #d4d4dc;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+}
+.cp-item.active {
+    background: rgba(124, 108, 255, 0.14);
+    color: #fff;
+}
+.cp-icon {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #1b1b21;
+    color: #a99dff;
+    font-size: 13px;
+}
+.cp-label {
+    flex: 1;
+}
+.cp-hint {
+    color: #6b6b74;
+    font-size: 12px;
+}
+.cp-enter {
+    color: #6b6b74;
+    opacity: 0;
+}
+.cp-item.active .cp-enter {
+    opacity: 1;
+}
+.cp-empty {
+    padding: 30px;
+    text-align: center;
+    color: #6b6b74;
+}
+.cp-foot {
+    display: flex;
+    gap: 18px;
+    padding: 10px 16px;
+    border-top: 1px solid #23232a;
+    color: #6b6b74;
+    font-size: 12px;
+}
+.cp-foot kbd {
+    font-size: 10px;
+    padding: 2px 6px;
+    margin-right: 4px;
+}
+.cp-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 70px;
+    transform: translateX(-50%);
+    z-index: 130;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #ededf0;
+    color: #09090b;
+    font:
+        600 13px Inter,
+        sans-serif;
+    animation: cpIn 0.25s;
+}
+@media (max-width: 600px) {
+    .cp-trigger {
+        font-size: 0;
+        gap: 0;
+        padding: 12px 14px;
+    }
+    .cp-trigger span {
+        font-size: 16px;
+    }
+    .cp-trigger kbd {
+        display: none;
+    }
+}
+
+/* ===== design switcher ===== */
+.ds-switch {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 70;
+    display: flex;
+    padding: 4px;
+    border-radius: 99px;
+    border: 1px solid #2a2a31;
+    background: rgba(14, 14, 18, 0.92);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+.ds-switch button {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: none;
+    color: #8b8b94;
+    font:
+        500 12px Inter,
+        sans-serif;
+    padding: 8px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.ds-switch button.on {
+    color: #09090b;
+}
+.ds-switch .ds-pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 99px;
+    background: #ededf0;
+    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ds-switch.is-os .ds-pill {
+    transform: translateX(100%);
+}
+.ds-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    background: #09090b;
+    clip-path: circle(0% at 60px calc(100% - 40px));
+}
+@media (max-width: 600px) {
+    .ds-switch {
+        left: 12px;
+        bottom: 14px;
+    }
+    .ds-switch button {
+        padding: 8px 10px;
+    }
+}
+@media (max-width: 600px) {
+    .cp-trigger {
+        left: auto;
+        right: 12px;
+        transform: none;
+        bottom: 14px;
+    }
+}
+.bt-name {
+    font-weight: 700;
+}
+
+.cp kbd,
+.cp-trigger kbd {
+    font:
+        600 12px 'Space Grotesk',
+        monospace;
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid #2a2a31;
+    background: #1a1a20;
+    color: #c4c4cc;
+    box-shadow: 0 2px 0 #000;
+}
+.ds-switch button {
+    white-space: nowrap;
+}
+/* on the Desktop OS the dock sits at the bottom, so move palette + switcher up to the menu bar */
+.os ~ .ds-switch {
+    top: 3px !important;
+    bottom: auto;
+    left: auto;
+    right: 330px;
+    padding: 2px;
+    transform: scale(0.9);
+    transform-origin: top right;
+}
+.os ~ .cp-trigger {
+    display: none;
+}
+@media (max-width: 760px) {
+    .os ~ .ds-switch {
+        right: 90px;
+    }
+}
+@media (max-width: 760px) {
+    .os ~ .ds-switch {
+        right: 6px !important;
+        top: 2px !important;
+        transform: scale(0.82);
+    }
+    .os-bar-right > span:last-child {
+        display: none;
+    }
+}
