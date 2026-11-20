@@ -12,6 +12,27 @@ import {
 import type { Project } from '@/types/project';
 import '../../../css/editorial.css';
 
+// official brand colours for the tech marquee
+const BRAND: Record<string, string> = {
+    Laravel: '#FF2D20',
+    PHP: '#777BB4',
+    React: '#149ECA',
+    TypeScript: '#3178C6',
+    Angular: '#DD0031',
+    'Inertia.js': '#9553E9',
+    Tailwind: '#06B6D4',
+    Filament: '#F59E0B',
+    Reverb: '#E11D48',
+    Blade: '#F05340',
+    MySQL: '#00758F',
+    PWA: '#5A0FC8',
+    Figma: '#A259FF',
+    Git: '#F05032',
+    'Node.js': '#5FA04E',
+    PostgreSQL: '#4169E1',
+    SQLite: '#0F80CC',
+};
+
 const PRINCIPLES = [
     {
         t: 'Clarity first',
@@ -188,9 +209,10 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             gsap.utils.toArray<HTMLElement>('.ed-side').forEach((el) =>
                 gsap.fromTo(
                     el,
-                    { yPercent: 30 },
+                    { yPercent: 20, rotation: 180 },
                     {
-                        yPercent: -30,
+                        yPercent: -20,
+                        rotation: 180,
                         ease: 'none',
                         scrollTrigger: {
                             trigger: el.parentElement,
@@ -361,9 +383,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         <Mark size={22} /> MOHAMED ELHOUNI
                     </a>
                     <ul className="ed-roles">
-                        <li>Software Engineer</li>
                         <li>Full-Stack Developer</li>
-                        <li>UI / UX</li>
                     </ul>
                     <nav className="ed-nav">
                         <a href="#about" onClick={go('#about')}>
@@ -400,7 +420,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                 </div>
 
                 <div className="ed-hero-foot">
-                    <span>PORTFOLIO © 2026</span>
+                    <span>© 2026 Mohamed Elhouni</span>
                     <span className="ed-avail">
                         <i /> AVAILABLE FOR WORK
                     </span>
@@ -410,17 +430,17 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                             target="_blank"
                             rel="noreferrer"
                         >
-                            GH
+                            GITHUB
                         </a>
                         <a
                             href="https://www.linkedin.com/in/moelhouni"
                             target="_blank"
                             rel="noreferrer"
                         >
-                            IN
+                            LINKEDIN
                         </a>
                         <a href="/cv.pdf" download>
-                            CV
+                            DOWNLOAD CV
                         </a>
                     </span>
                 </div>
@@ -476,7 +496,17 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                     <div className="ed-logos">
                         <div className="ed-logos-track">
                             {[...STACK, ...STACK].map((s, i) => (
-                                <b key={i}>{s}</b>
+                                <b
+                                    key={i}
+                                    style={{ color: BRAND[s] ?? '#6f6d68' }}
+                                >
+                                    <i
+                                        style={{
+                                            background: BRAND[s] ?? '#6f6d68',
+                                        }}
+                                    />
+                                    {s}
+                                </b>
                             ))}
                         </div>
                     </div>
@@ -501,7 +531,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         <button
                             type="button"
                             key={p.id}
-                            className={`ed-card ${p.featured ? 'wide' : ''}`}
+                            className="ed-card"
                             style={{ '--c': p.color } as React.CSSProperties}
                             onClick={() => setOpen(i)}
                         >

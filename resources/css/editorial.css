@@ -930,3 +930,125 @@ html.lenis body {
 .ed .pm {
     color: var(--fg);
 }
+
+/* ===== fixes round 1 ===== */
+/* hero footer: full names */
+.ed-socials {
+    gap: 22px;
+}
+.ed-socials a {
+    position: relative;
+}
+.ed-socials a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.ed-socials a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+.ed-roles {
+    font-size: 11px;
+}
+
+/* vertical side labels: solid, readable, sit beside the content (no overlap) */
+.ed-side {
+    top: clamp(80px, 11vw, 150px);
+    bottom: auto;
+    left: clamp(10px, 2vw, 34px);
+    rotate: none;
+    translate: none;
+    transform-origin: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font:
+        800 clamp(44px, 5.4vw, 86px)/0.9 'Inter Tight',
+        sans-serif;
+    letter-spacing: -0.03em;
+    color: #dedbd3;
+    -webkit-text-stroke: 0;
+    opacity: 1;
+    z-index: 0;
+}
+.ed-sec > *:not(.ed-side) {
+    position: relative;
+    z-index: 1;
+}
+
+/* worked with: brand colours with a small dot */
+.ed-logos-track {
+    gap: 46px;
+    align-items: center;
+}
+.ed-logos-track b {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    transition: transform 0.3s;
+}
+.ed-logos-track b i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    flex: none;
+}
+.ed-logos:hover .ed-logos-track {
+    animation-play-state: paused;
+}
+
+/* projects: compact 3-column grid, all cards the same size */
+.ed-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px 20px;
+}
+.ed-card.wide {
+    grid-column: auto;
+}
+.ed-card-media,
+.ed-card.wide .ed-card-media {
+    aspect-ratio: 4/3;
+}
+.ed-card-orb {
+    font-size: clamp(40px, 4.4vw, 70px);
+}
+.ed-card-meta b {
+    font-size: clamp(16px, 1.35vw, 20px);
+}
+.ed-card-sum {
+    font-size: 13.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+@media (max-width: 1000px) {
+    .ed-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .ed-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* services: less empty space, calmer type */
+.ed-services {
+    padding-top: clamp(60px, 8vw, 110px);
+}
+.ed-service-list li {
+    padding: clamp(16px, 2vw, 26px) 0;
+    grid-template-columns: 56px 1.1fr 1fr 40px;
+}
+.ed-service-list b {
+    font-size: clamp(20px, 2.3vw, 34px);
+}
