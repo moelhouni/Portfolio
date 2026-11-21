@@ -1840,6 +1840,21 @@ html.lenis body {
     color: #ff8a3d;
     filter: drop-shadow(0 0 10px rgba(255, 138, 61, 0.6));
 }
-.ed-logo:hover {
-    color: #ffb36b;
+
+/* About logo: original solid white shape, only the glowing edge added */
+.glow-mark .gm-fill {
+    fill: #f1f0ec;
+}
+.glow-mark .gm-edge {
+    stroke-width: 1.2;
+    opacity: 0.85;
+}
+.ed-portrait {
+    background:
+        radial-gradient(
+            55% 45% at 50% 48%,
+            rgba(255, 90, 31, 0.16),
+            transparent 70%
+        ),
+        #0b0b0b;
 }
