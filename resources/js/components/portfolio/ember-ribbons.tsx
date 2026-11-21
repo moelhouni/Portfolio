@@ -33,7 +33,8 @@ export default function EmberRibbons({
             tmy = 0.45;
 
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio, 1.5);
+            // the glow is soft, so render it below full resolution (about half the pixels)
+            const dpr = 0.75;
             W = canvas.clientWidth;
             H = canvas.clientHeight;
             canvas.width = W * dpr;
