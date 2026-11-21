@@ -47,8 +47,13 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         off.height = H;
         const o = off.getContext('2d')!;
         const lines = W < 700 ? ['MOHAMED', 'ELHOUNI'] : ['MOHAMED ELHOUNI'];
-        const fs = Math.min(W / (lines[0].length * 0.68), 150);
-        o.font = `900 ${fs}px "Inter Tight", "Space Grotesk", sans-serif`;
+        // size the name from its real measured width so it never runs off the screen
+        const font = (size: number) =>
+            `900 ${size}px "Inter Tight", "Space Grotesk", sans-serif`;
+        o.font = font(100);
+        const widest = Math.max(...lines.map((l) => o.measureText(l).width));
+        const fs = Math.min(150, (100 * W * 0.86) / widest);
+        o.font = font(fs);
         o.textAlign = 'center';
         o.textBaseline = 'middle';
         o.fillStyle = '#fff';
@@ -130,12 +135,13 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
             p.ly = y + (Math.random() - 0.5) * 3;
         });
 
-        const FORM = 1300,
-            SHOW = 600,
-            MORPH = 1000,
+        // slower, calmer timing (about 7 seconds in total)
+        const FORM = 2000,
+            SHOW = 1100,
+            MORPH = 1500,
             GATHER = FORM + SHOW + MORPH,
-            HOLD = 800,
-            BURST = 900;
+            HOLD = 1700,
+            BURST = 1100;
         let start = 0,
             raf = 0,
             mx = -999,
