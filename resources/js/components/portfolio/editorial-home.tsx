@@ -19,6 +19,9 @@ import '../../../css/editorial.css';
 const WHATSAPP = 'https://wa.me/218930202003';
 const PRINCIPLE_TONES = ['dark', 'light', 'ember', 'dark'] as const;
 
+// set once the intro has played in this page load; a language switch re-mounts the page but skips it
+let introDoneThisLoad = false;
+
 const initials = (t: string) =>
     t
         .split(/\s+/)
@@ -39,23 +42,13 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
     const work = projects.filter((p) => p.type === 'Work').length;
     const strong = new Set(t.strong);
 
-    // intro plays once per browser session
-    const [showIntro, setShowIntro] = useState(() => {
-        try {
-            return !sessionStorage.getItem('pf-intro-seen');
-        } catch {
-            return true;
-        }
-    });
+    // intro plays on every page load (not again when switching language)
+    const [showIntro, setShowIntro] = useState(() => !introDoneThisLoad);
     const introPlayed = useRef(false);
     const finishIntro = () => {
         if (introPlayed.current) return;
         introPlayed.current = true;
-        try {
-            sessionStorage.setItem('pf-intro-seen', '1');
-        } catch {
-            /* storage unavailable */
-        }
+        introDoneThisLoad = true;
         heroTl.current?.play();
     };
     const skipIntro = () => {
