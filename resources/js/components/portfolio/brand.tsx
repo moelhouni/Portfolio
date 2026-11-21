@@ -37,7 +37,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
     );
 }
 
-// The mark with a static neon edge: solid white shape, glowing ember line along its outline.
+// The mark with a static neon edge: black shape, glowing ember line along its outline only.
 export function GlowMark({
     size = 120,
     className = '',
@@ -91,7 +91,7 @@ export function GlowMark({
                 ))}
             </g>
             {MARK_PATHS.map((d) => (
-                <path key={`f${d}`} d={d} fill="#f1f0ec" />
+                <path key={`f${d}`} d={d} fill="#0b0b0b" />
             ))}
             {MARK_PATHS.map((d) => (
                 <path
