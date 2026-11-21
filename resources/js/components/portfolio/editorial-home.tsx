@@ -72,7 +72,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
         ).lenis;
     const go = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault();
-        lenis()?.scrollTo(id);
+        lenis()?.scrollTo(id, { offset: id === '#top' ? 0 : -64 });
     };
 
     // the top bar follows the page; it gets a solid background once you scroll
