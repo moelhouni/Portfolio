@@ -1748,3 +1748,10 @@ html.lenis body {
         padding: 12px;
     }
 }
+/* back to top: bottom-right corner of the last section, icon only */
+.ed-top {
+    top: auto;
+    bottom: clamp(70px, 7vw, 96px);
+    inset-inline-end: auto;
+    right: clamp(18px, 3vw, 40px);
+}

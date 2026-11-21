@@ -608,7 +608,6 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                     >
                         <path d="M12 19V5M5 12l7-7 7 7" />
                     </svg>
-                    <span>{t.backToTop}</span>
                 </button>
                 <p className="ed-contact-kicker">{t.contactKicker}</p>
                 <h2 className="ed-contact-big">
