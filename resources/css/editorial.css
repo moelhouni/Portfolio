@@ -2012,3 +2012,17 @@ html.lenis body {
 .ed[dir='rtl'] .ed-contact-big {
     font-size: clamp(70px, 11.5vw, 190px);
 }
+/* footer sits at the very bottom of the last screen */
+.ed-contact {
+    justify-content: flex-start;
+    padding-bottom: 22px;
+}
+.ed-foot {
+    margin-top: auto;
+}
+.ed-top {
+    bottom: 86px;
+}
+.ed-contact-actions .ed-wa {
+    order: 3;
+}
