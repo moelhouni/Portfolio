@@ -17,6 +17,11 @@ export default function ProjectForm({ project }: { project: Project | null }) {
         role: project?.role ?? '',
         challenge: project?.challenge ?? '',
         result: project?.result ?? '',
+        summary_ar: project?.summary_ar ?? '',
+        problem_ar: project?.problem_ar ?? '',
+        role_ar: project?.role_ar ?? '',
+        challenge_ar: project?.challenge_ar ?? '',
+        result_ar: project?.result_ar ?? '',
         stack: project?.stack?.join(', ') ?? '',
         color: project?.color ?? '#8b6cff',
         link: project?.link ?? '',
@@ -36,7 +41,15 @@ export default function ProjectForm({ project }: { project: Project | null }) {
     };
 
     const text = (
-        key: 'problem' | 'role' | 'challenge' | 'result',
+        key:
+            | 'problem'
+            | 'role'
+            | 'challenge'
+            | 'result'
+            | 'problem_ar'
+            | 'role_ar'
+            | 'challenge_ar'
+            | 'result_ar',
         label: string,
         hint: string,
     ) => (
@@ -44,6 +57,7 @@ export default function ProjectForm({ project }: { project: Project | null }) {
             <Label htmlFor={key}>{label}</Label>
             <textarea
                 id={key}
+                dir={key.endsWith('_ar') ? 'rtl' : 'ltr'}
                 className={area}
                 placeholder={hint}
                 value={data[key]}
@@ -144,6 +158,33 @@ export default function ProjectForm({ project }: { project: Project | null }) {
                     'result',
                     'Result',
                     'Impact — users, time saved, numbers',
+                )}
+
+                <div className="mt-2 grid gap-1 border-t pt-6">
+                    <h2 className="text-lg font-semibold">Arabic version</h2>
+                    <p className="text-sm text-muted-foreground">
+                        Shown when visitors switch the site to Arabic. Leave a
+                        field empty to show the English text instead. Keep
+                        project and technology names in English.
+                    </p>
+                </div>
+                <div className="grid gap-2">
+                    <Label htmlFor="summary_ar">الملخص (سطر واحد)</Label>
+                    <Input
+                        id="summary_ar"
+                        dir="rtl"
+                        value={data.summary_ar}
+                        onChange={(e) => setData('summary_ar', e.target.value)}
+                    />
+                    <InputError message={errors.summary_ar} />
+                </div>
+                {text('problem_ar', 'المشكلة', 'ما الوضع قبل هذا النظام؟')}
+                {text('role_ar', 'دوري', 'ما الذي بنيته أو صمّمته بالضبط؟')}
+                {text('challenge_ar', 'أصعب تحدٍّ', 'أصعب مشكلة وكيف حللتها')}
+                {text(
+                    'result_ar',
+                    'النتيجة',
+                    'الأثر — المستخدمون، الوقت الموفَّر، أرقام',
                 )}
 
                 <div className="grid gap-4 sm:grid-cols-2">
