@@ -1763,3 +1763,29 @@ html.lenis body {
             18px 18px,
         #070707;
 }
+
+/* intro: bottom meta line with a live counter */
+.pi-meta {
+    position: absolute;
+    left: clamp(18px, 3vw, 40px);
+    right: clamp(18px, 3vw, 40px);
+    top: clamp(20px, 3vw, 34px);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font:
+        600 11px 'Inter Tight',
+        sans-serif;
+    letter-spacing: 0.3em;
+    color: #8d8981;
+}
+.pi-meta span:last-child {
+    color: #ffb36b;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+}
+.pi-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffffff26, transparent);
+}
