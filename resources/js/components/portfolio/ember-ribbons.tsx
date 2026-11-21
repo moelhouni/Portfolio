@@ -48,6 +48,11 @@ export default function EmberRibbons({
         };
 
         const draw = () => {
+            // nothing to draw while the intro covers the page
+            if (document.querySelector('.pf-intro')) {
+                raf = visible && !reduce ? requestAnimationFrame(draw) : 0;
+                return;
+            }
             t += reduce ? 0 : 0.016;
             mx += (tmx - mx) * 0.04;
             my += (tmy - my) * 0.04;
