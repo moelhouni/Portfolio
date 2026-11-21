@@ -38,10 +38,8 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         canvas.style.height = `${H}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            done.current();
-            return;
-        }
+        // The intro always plays (Windows often reports "reduce motion" when animation
+        // effects are off, which used to skip it entirely). Visitors can still press Skip.
 
         // sample the name into target points
         const off = document.createElement('canvas');
