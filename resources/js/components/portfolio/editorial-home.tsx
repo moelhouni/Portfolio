@@ -5,7 +5,7 @@ import { STACK } from '@/components/portfolio/cinematic-home';
 import EmberRibbons from '@/components/portfolio/ember-ribbons';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
-import ParticleIntro from '@/components/portfolio/particle-intro';
+import LineIntro from '@/components/portfolio/line-intro';
 import ProjectModal from '@/components/portfolio/project-modal';
 import {
     gsap,
@@ -77,11 +77,31 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
 
     // the top bar follows the page; it gets a solid background once you scroll
     const [scrolled, setScrolled] = useState(false);
+    const [onLight, setOnLight] = useState(false);
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 40);
+        const onScroll = () => {
+            setScrolled(window.scrollY > 40);
+            // match the bar to whatever section is just below it
+            const y = 72;
+            setOnLight(
+                [...document.querySelectorAll('.ed-light')].some((s) => {
+                    const r = s.getBoundingClientRect();
+                    return r.top <= y && r.bottom >= y;
+                }),
+            );
+        };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
+        const smooth = (
+            window as unknown as {
+                lenis?: { on: (e: string, f: () => void) => () => void };
+            }
+        ).lenis;
+        const offSmooth = smooth?.on('scroll', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            offSmooth?.();
+        };
     }, []);
 
     useEffect(() => {
@@ -286,7 +306,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
             {showIntro && (
                 <div className="pf-intro" aria-hidden>
                     <div className="pf-intro-bg" />
-                    <ParticleIntro onDone={finishIntro} />
+                    <LineIntro onDone={finishIntro} />
                     <button
                         type="button"
                         className="pf-skip"
@@ -300,7 +320,9 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
             {/* ============ HERO (dark) ============ */}
             <header id="top" className="ed-hero">
                 <EmberRibbons className="ed-hero-canvas" />
-                <div className={`ed-meta ${scrolled ? 'scrolled' : ''}`}>
+                <div
+                    className={`ed-meta ${scrolled ? 'scrolled' : ''} ${scrolled && onLight ? 'on-light' : ''}`}
+                >
                     <a href="#top" onClick={go('#top')} className="ed-logo">
                         <Mark size={22} /> {t.role}
                     </a>
