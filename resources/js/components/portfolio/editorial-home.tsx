@@ -50,6 +50,14 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
         introPlayed.current = true;
         introDoneThisLoad = true;
         heroTl.current?.play();
+        // fade the Skip button out right away, then remove the whole intro layer once the dots have burst
+        gsap.to('.pf-skip', {
+            opacity: 0,
+            y: 10,
+            duration: 0.3,
+            pointerEvents: 'none',
+        });
+        window.setTimeout(() => setShowIntro(false), 1300);
     };
     const skipIntro = () => {
         finishIntro();
