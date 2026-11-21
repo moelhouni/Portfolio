@@ -1789,3 +1789,57 @@ html.lenis body {
     height: 1px;
     background: linear-gradient(90deg, transparent, #ffffff26, transparent);
 }
+
+/* neon logo in the About card */
+.glow-mark {
+    overflow: visible;
+}
+.glow-mark .gm-fill {
+    fill: #121010;
+}
+.glow-mark .gm-edge {
+    fill: none;
+    stroke: url(#gm-edge);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    opacity: 0.9;
+}
+.glow-mark .gm-run {
+    fill: none;
+    stroke: #fff2e6;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 14 86;
+    animation: gmRun 3.2s linear infinite;
+}
+@keyframes gmRun {
+    to {
+        stroke-dashoffset: -100;
+    }
+}
+.ed-portrait-mark {
+    filter: drop-shadow(0 0 24px rgba(255, 90, 31, 0.45));
+}
+@media (prefers-reduced-motion: reduce) {
+    .glow-mark .gm-run {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+/* nav logo: moves on hover and takes the ember colour */
+.ed-logo svg {
+    transition:
+        transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+        color 0.3s,
+        filter 0.3s;
+}
+.ed-logo:hover svg {
+    transform: rotate(-10deg) scale(1.15);
+    color: #ff8a3d;
+    filter: drop-shadow(0 0 10px rgba(255, 138, 61, 0.6));
+}
+.ed-logo:hover {
+    color: #ffb36b;
+}
