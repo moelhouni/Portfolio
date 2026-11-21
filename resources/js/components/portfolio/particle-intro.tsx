@@ -32,7 +32,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         const ctx = canvas.getContext('2d')!;
         const W = window.innerWidth,
             H = window.innerHeight,
-            dpr = Math.min(window.devicePixelRatio, 2);
+            dpr = Math.min(window.devicePixelRatio, 1.25);
         canvas.width = W * dpr;
         canvas.height = H * dpr;
         canvas.style.width = `${W}px`;
@@ -97,7 +97,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
                 top + (i - (lines.length - 1) / 2) * fs * 1.05,
             ),
         );
-        sample(Math.max(4, Math.round(fs / 22)));
+        sample(Math.max(5, Math.round(fs / 18)));
 
         // subtitle: smaller font, finer dots so letters stay readable
         o.clearRect(0, 0, W, H);
@@ -112,7 +112,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
             W / 2,
             top + ((lines.length - 1) / 2) * fs * 1.05 + fs * 0.9,
         );
-        sample(Math.max(2, Math.round(sub / 12)));
+        sample(Math.max(3, Math.round(sub / 9)));
 
         // DETCHO mark targets
         o.clearRect(0, 0, W, H);
@@ -125,7 +125,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         const logo: [number, number][] = [];
         {
             const data = o.getImageData(0, 0, W, H).data,
-                g = Math.max(4, Math.round(L / 70));
+                g = Math.max(5, Math.round(L / 60));
             for (let y = 0; y < H; y += g)
                 for (let x = 0; x < W; x += g)
                     if (data[(y * W + x) * 4 + 3] > 128) logo.push([x, y]);
@@ -303,8 +303,8 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
                             ? Math.max(0, 1 - Math.abs(p.x - sweepX) / 90)
                             : 0;
                     const r = p.r * (1 + glow * 0.9);
-                    ctx.moveTo(p.x + r, p.y);
-                    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                    // squares are far cheaper than arcs and look the same at this size
+                    ctx.rect(p.x - r, p.y - r, r * 2, r * 2);
                 }
                 ctx.fill();
             }
