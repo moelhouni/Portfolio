@@ -1284,3 +1284,41 @@ html.lenis body {
     rotate: none !important;
     translate: none !important;
 }
+
+/* ===== fixes round 4 ===== */
+/* meta bar: logo left, menu centred */
+.ed-meta {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+.ed-nav {
+    justify-self: center;
+}
+@media (max-width: 900px) {
+    .ed-meta {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* side labels sit a little lower */
+.ed-side {
+    top: clamp(130px, 15vw, 210px);
+}
+.ed-services .ed-side,
+.ed-work .ed-side {
+    top: clamp(110px, 12vw, 170px);
+}
+
+/* tech names: softer colour wave */
+@keyframes edWave {
+    0%,
+    100% {
+        color: #e5835a;
+    }
+    33% {
+        color: #d99a72;
+    }
+    66% {
+        color: #c9a487;
+    }
+}

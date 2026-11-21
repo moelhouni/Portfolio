@@ -349,11 +349,8 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                 <EmberRibbons className="ed-hero-canvas" />
                 <div className="ed-meta">
                     <a href="#top" onClick={go('#top')} className="ed-logo">
-                        <Mark size={22} /> MOHAMED ELHOUNI
+                        <Mark size={22} /> SOFTWARE ENGINEER
                     </a>
-                    <ul className="ed-roles">
-                        <li>Full-Stack Developer</li>
-                    </ul>
                     <nav className="ed-nav">
                         <a href="#about" onClick={go('#about')}>
                             About
@@ -368,7 +365,6 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                             Contact
                         </a>
                     </nav>
-                    <p className="ed-place">BENGHAZI, LIBYA</p>
                 </div>
 
                 <div className="ed-hero-type">
