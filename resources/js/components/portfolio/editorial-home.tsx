@@ -373,7 +373,8 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 </div>
                 <div className="ed-about">
                     <div className="ed-portrait ed-reveal">
-                        <GlowMark size={150} className="ed-portrait-mark" />
+                        <EmberRibbons className="ed-portrait-glow" />
+                        <GlowMark size={130} className="ed-portrait-mark" />
                         <span>{t.caption}</span>
                     </div>
                     <div>
