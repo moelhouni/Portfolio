@@ -1636,3 +1636,8 @@ html.lenis body {
 .ed-lang:hover span:not(.on) {
     color: #5b6170;
 }
+/* language switch: glassy on the dark hero */
+.ed-lang { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); backdrop-filter: blur(6px); }
+.ed-lang span, .ed-lang span:last-child { color: #a19d95; }
+.ed-lang span.on { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.ed-lang:hover span:not(.on) { color: #fff; }
