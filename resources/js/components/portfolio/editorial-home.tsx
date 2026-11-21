@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { Mark } from '@/components/portfolio/brand';
-import { EMAIL, JOURNEY, STACK } from '@/components/portfolio/cinematic-home';
+import { JOURNEY, STACK } from '@/components/portfolio/cinematic-home';
 import EmberRibbons from '@/components/portfolio/ember-ribbons';
 import ParticleIntro from '@/components/portfolio/particle-intro';
 import ProjectModal from '@/components/portfolio/project-modal';
@@ -11,6 +11,9 @@ import {
 } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
 import '../../../css/editorial.css';
+
+// WhatsApp chat link — the number is only in the link, never shown on the page
+const WHATSAPP = 'https://wa.me/218930202003';
 
 const PRINCIPLES = [
     {
@@ -373,7 +376,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                             <span className="w">MOHAMED</span>
                         </span>
                         <span className="ln">
-                            <span className="w">ELHOUNI</span>
+                            <span className="w ed-flow">ELHOUNI</span>
                         </span>
                     </h1>
                 </div>
@@ -540,9 +543,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                                     ).lenis?.scrollTo('#work');
                             }}
                         >
-                            {showAll
-                                ? 'Show less'
-                                : `View all work (${projects.length})`}
+                            {showAll ? 'Show less' : 'View all work'}
                         </button>
                     </div>
                 )}
@@ -659,10 +660,22 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                 </h2>
                 <div className="ed-contact-actions">
                     <a
-                        href={`mailto:${EMAIL}`}
-                        className="ed-btn ed-btn-ember ed-mag"
+                        href={WHATSAPP}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ed-btn ed-btn-ember ed-mag ed-wa"
+                        aria-label="Chat on WhatsApp"
                     >
-                        Email me
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="currentColor"
+                            aria-hidden
+                        >
+                            <path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.96 3.85Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29Z" />
+                        </svg>
+                        WhatsApp me
                     </a>
                     <a
                         href="https://www.linkedin.com/in/moelhouni"
