@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
-import { Mark } from '@/components/portfolio/brand';
+import { GlowMark, Mark } from '@/components/portfolio/brand';
 import { STACK } from '@/components/portfolio/cinematic-home';
 import EmberRibbons from '@/components/portfolio/ember-ribbons';
 import { DICT } from '@/components/portfolio/i18n';
@@ -374,7 +374,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 <div className="ed-about">
                     <div className="ed-portrait ed-reveal">
                         <EmberRibbons className="ed-portrait-glow" />
-                        <Mark size={110} className="ed-portrait-mark" />
+                        <GlowMark size={150} className="ed-portrait-mark" />
                         <span>{t.caption}</span>
                     </div>
                     <div>

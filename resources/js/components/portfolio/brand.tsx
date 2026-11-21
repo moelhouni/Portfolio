@@ -36,3 +36,66 @@ export function Wordmark({ className = '' }: { className?: string }) {
         </span>
     );
 }
+
+// Neon version of the mark: glowing ember outline with a bright light running along the edges.
+export function GlowMark({
+    size = 120,
+    className = '',
+}: {
+    size?: number;
+    className?: string;
+}) {
+    return (
+        <svg
+            className={`glow-mark ${className}`}
+            width={size}
+            height={size}
+            viewBox="-6 -6 112 112"
+            aria-label="DETCHO"
+        >
+            <defs>
+                <filter
+                    id="gm-glow"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                >
+                    <feGaussianBlur stdDeviation="2.2" result="b" />
+                    <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+                <linearGradient id="gm-edge" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#ff4d12" />
+                    <stop offset=".55" stopColor="#ff8a3d" />
+                    <stop offset="1" stopColor="#ffd2a6" />
+                </linearGradient>
+            </defs>
+            {MARK_PATHS.map((d) => (
+                <path key={`f${d}`} d={d} className="gm-fill" />
+            ))}
+            <g filter="url(#gm-glow)">
+                {MARK_PATHS.map((d) => (
+                    <path
+                        key={`e${d}`}
+                        d={d}
+                        pathLength={100}
+                        className="gm-edge"
+                    />
+                ))}
+                {MARK_PATHS.map((d, i) => (
+                    <path
+                        key={`r${d}`}
+                        d={d}
+                        pathLength={100}
+                        className="gm-run"
+                        style={{ animationDelay: `${-i * 0.9}s` }}
+                    />
+                ))}
+            </g>
+        </svg>
+    );
+}
