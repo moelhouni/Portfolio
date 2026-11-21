@@ -150,11 +150,6 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                     0.2,
                 )
                 .from(
-                    '.ed-count',
-                    { x: -40, opacity: 0, duration: 0.9, ease: 'expo.out' },
-                    0.45,
-                )
-                .from(
                     '.ed-meta > *',
                     {
                         y: -16,
@@ -185,23 +180,17 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                 },
             });
 
-            // vertical side labels slide as their section scrolls
+            // vertical side labels fade in at the top of their section
             gsap.utils.toArray<HTMLElement>('.ed-side').forEach((el) =>
-                gsap.fromTo(
-                    el,
-                    { yPercent: 20, rotation: 180 },
-                    {
-                        yPercent: -20,
-                        rotation: 180,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: el.parentElement,
-                            start: 'top bottom',
-                            end: 'bottom top',
-                            scrub: true,
-                        },
+                gsap.from(el, {
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el.parentElement,
+                        start: 'top 75%',
                     },
-                ),
+                }),
             );
 
             // statement: words light up while scrolling
@@ -378,40 +367,22 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         <a href="#contact" onClick={go('#contact')}>
                             Contact
                         </a>
-                        <button
-                            type="button"
-                            className="ed-search"
-                            onClick={() =>
-                                window.dispatchEvent(
-                                    new Event('open-command-palette'),
-                                )
-                            }
-                        >
-                            Search <kbd>Ctrl K</kbd>
-                        </button>
                     </nav>
-                    <p className="ed-place">
-                        BENGHAZI, LIBYA / <b>{time}</b>
-                    </p>
+                    <p className="ed-place">BENGHAZI, LIBYA</p>
                 </div>
 
                 <div className="ed-hero-type">
                     <h1 className="ed-big">
                         <span className="ln">
-                            <span className="w">SOFTWARE</span>
+                            <span className="w">MOHAMED</span>
                         </span>
                         <span className="ln">
-                            <span className="w">ENGINEER</span>
+                            <span className="w">ELHOUNI</span>
                         </span>
                     </h1>
-                    <div className="ed-count">
-                        <b>/{String(projects.length).padStart(2, '0')}</b>
-                        <span>SELECTED PROJECTS</span>
-                    </div>
                 </div>
 
                 <div className="ed-hero-foot">
-                    <span>© 2026 Mohamed Elhouni</span>
                     <span className="ed-avail">
                         <i /> AVAILABLE FOR WORK
                     </span>
@@ -430,7 +401,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         >
                             LINKEDIN
                         </a>
-                        <a href="/cv.pdf" download>
+                        <a href="/cv.pdf" download className="ed-accent">
                             DOWNLOAD CV
                         </a>
                     </span>
@@ -487,7 +458,14 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                     <div className="ed-logos">
                         <div className="ed-logos-track">
                             {[...STACK, ...STACK].map((s, i) => (
-                                <b key={i}>
+                                <b
+                                    key={i}
+                                    style={
+                                        {
+                                            animationDelay: `${-(i % STACK.length) * 0.45}s`,
+                                        } as React.CSSProperties
+                                    }
+                                >
                                     <i />
                                     {s}
                                 </b>
@@ -711,7 +689,9 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                     <span>
                         <Mark size={16} /> DETCHO
                     </span>
-                    <span>© {new Date().getFullYear()} MOHAMED ELHOUNI</span>
+                    <span className="ed-copy">
+                        © {new Date().getFullYear()} Mohamed Elhouni
+                    </span>
                     <span>BENGHAZI, LIBYA / {time}</span>
                 </footer>
             </section>

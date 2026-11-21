@@ -1068,17 +1068,6 @@ html.lenis body {
     }
 }
 
-/* worked with: the site's ember gradient instead of brand colours */
-.ed-logos-track b {
-    background: linear-gradient(90deg, #ff4d12, #ff8a3d 55%, #ffb36b);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-.ed-logos-track b i {
-    background: linear-gradient(135deg, #ff4d12, #ffb36b);
-}
-
 /* intro in the ember style */
 .ed .pf-intro-bg {
     background: #070707;
@@ -1186,4 +1175,112 @@ html.lenis body {
     .ed-search kbd {
         display: none;
     }
+}
+
+/* ===== fixes round 3 ===== */
+/* hero: name, no counter/clock */
+.ed-hero-type {
+    justify-content: flex-start;
+}
+.ed-hero-foot .ed-avail {
+    margin-right: auto;
+}
+/* one footer link stays highlighted */
+.ed-socials a.ed-accent {
+    color: var(--ember-2);
+}
+.ed-socials a.ed-accent::after {
+    transform: scaleX(1);
+}
+.ed-copy {
+    color: #fff;
+}
+
+/* tech names: one solid colour each, flowing through the ember range like a wave */
+.ed-logos-track b {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #ff5a1f;
+    animation: edWave 6.3s ease-in-out infinite;
+}
+.ed-logos-track b i {
+    background: currentColor;
+}
+@keyframes edWave {
+    0%,
+    100% {
+        color: #ff4d12;
+    }
+    33% {
+        color: #ff8a3d;
+    }
+    66% {
+        color: #ffb36b;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ed-logos-track b {
+        animation: none;
+    }
+}
+
+/* side labels: pinned to the top of their section, beside the content */
+.ed-side {
+    top: clamp(80px, 11vw, 150px);
+    transform: rotate(180deg);
+}
+.ed-services .ed-side,
+.ed-work .ed-side {
+    top: clamp(60px, 8vw, 110px);
+}
+
+/* services: calmer hover — no black fill; ember line, title slides, arrow turns */
+.ed-service-list li::before {
+    content: none;
+}
+.ed-service-list li {
+    transition: background 0.4s;
+}
+.ed-service-list li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, #ff4d12, #ffb36b);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.ed-service-list li:hover {
+    background: #e9e7e1;
+    color: var(--ink);
+}
+.ed-service-list li:hover::after {
+    transform: scaleX(1);
+}
+.ed-service-list li:hover b {
+    transform: translateX(16px);
+    color: #ff5a1f;
+}
+.ed-service-list b {
+    transition:
+        transform 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+        color 0.35s;
+}
+.ed-service-list li:hover p {
+    color: var(--ink);
+}
+.ed-service-list li:hover .ed-service-n {
+    color: #ff5a1f;
+}
+.ed-service-list li:hover .ed-service-arrow {
+    transform: rotate(45deg) scale(1.15);
+    color: #ff5a1f;
+}
+.ed-side {
+    rotate: none !important;
+    translate: none !important;
 }
