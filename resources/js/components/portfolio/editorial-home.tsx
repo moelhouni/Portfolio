@@ -12,27 +12,6 @@ import {
 import type { Project } from '@/types/project';
 import '../../../css/editorial.css';
 
-// official brand colours for the tech marquee
-const BRAND: Record<string, string> = {
-    Laravel: '#FF2D20',
-    PHP: '#777BB4',
-    React: '#149ECA',
-    TypeScript: '#3178C6',
-    Angular: '#DD0031',
-    'Inertia.js': '#9553E9',
-    Tailwind: '#06B6D4',
-    Filament: '#F59E0B',
-    Reverb: '#E11D48',
-    Blade: '#F05340',
-    MySQL: '#00758F',
-    PWA: '#5A0FC8',
-    Figma: '#A259FF',
-    Git: '#F05032',
-    'Node.js': '#5FA04E',
-    PostgreSQL: '#4169E1',
-    SQLite: '#0F80CC',
-};
-
 const PRINCIPLES = [
     {
         t: 'Clarity first',
@@ -102,6 +81,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
     const root = useRef<HTMLDivElement>(null);
     const heroTl = useRef<gsap.core.Timeline | null>(null);
     const [open, setOpen] = useState<number | null>(null);
+    const [showAll, setShowAll] = useState(false);
     const time = useBenghaziTime();
     const work = projects.filter((p) => p.type === 'Work').length;
 
@@ -398,17 +378,24 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         <a href="#contact" onClick={go('#contact')}>
                             Contact
                         </a>
+                        <button
+                            type="button"
+                            className="ed-search"
+                            onClick={() =>
+                                window.dispatchEvent(
+                                    new Event('open-command-palette'),
+                                )
+                            }
+                        >
+                            Search <kbd>Ctrl K</kbd>
+                        </button>
                     </nav>
                     <p className="ed-place">
-                        BENGHAZI / <b>{time}</b>
+                        BENGHAZI, LIBYA / <b>{time}</b>
                     </p>
                 </div>
 
                 <div className="ed-hero-type">
-                    <div className="ed-count">
-                        <b>/{String(projects.length).padStart(2, '0')}</b>
-                        <span>SELECTED PROJECTS</span>
-                    </div>
                     <h1 className="ed-big">
                         <span className="ln">
                             <span className="w">SOFTWARE</span>
@@ -417,6 +404,10 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                             <span className="w">ENGINEER</span>
                         </span>
                     </h1>
+                    <div className="ed-count">
+                        <b>/{String(projects.length).padStart(2, '0')}</b>
+                        <span>SELECTED PROJECTS</span>
+                    </div>
                 </div>
 
                 <div className="ed-hero-foot">
@@ -496,15 +487,8 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                     <div className="ed-logos">
                         <div className="ed-logos-track">
                             {[...STACK, ...STACK].map((s, i) => (
-                                <b
-                                    key={i}
-                                    style={{ color: BRAND[s] ?? '#6f6d68' }}
-                                >
-                                    <i
-                                        style={{
-                                            background: BRAND[s] ?? '#6f6d68',
-                                        }}
-                                    />
+                                <b key={i}>
+                                    <i />
                                     {s}
                                 </b>
                             ))}
@@ -527,36 +511,67 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                     <i className="ed-dots" /> selected projects
                 </h2>
                 <div className="ed-grid">
-                    {projects.map((p, i) => (
+                    {projects
+                        .slice(0, showAll ? projects.length : 3)
+                        .map((p, i) => (
+                            <button
+                                type="button"
+                                key={p.id}
+                                className={`ed-card ${i >= 3 ? 'ed-card-new' : ''}`}
+                                style={
+                                    { '--c': p.color } as React.CSSProperties
+                                }
+                                onClick={() => setOpen(i)}
+                            >
+                                <span className="ed-card-media">
+                                    <span className="ed-card-vis">
+                                        {p.image ? (
+                                            <img src={p.image} alt="" />
+                                        ) : (
+                                            <span className="ed-card-orb">
+                                                {initials(p.title)}
+                                            </span>
+                                        )}
+                                    </span>
+                                    <span className="ed-card-open">
+                                        Read brief ↗
+                                    </span>
+                                </span>
+                                <span className="ed-card-meta">
+                                    <b>{p.title}</b>
+                                    <span>{p.type.toUpperCase()} / 2026</span>
+                                </span>
+                                <span className="ed-card-sum">{p.summary}</span>
+                            </button>
+                        ))}
+                </div>
+                {projects.length > 3 && (
+                    <div className="ed-more">
                         <button
                             type="button"
-                            key={p.id}
-                            className="ed-card"
-                            style={{ '--c': p.color } as React.CSSProperties}
-                            onClick={() => setOpen(i)}
+                            className="ed-btn ed-btn-dark ed-mag"
+                            onClick={() => {
+                                setShowAll((v) => !v);
+                                window.setTimeout(
+                                    () => ScrollTrigger.refresh(),
+                                    60,
+                                );
+                                if (showAll)
+                                    (
+                                        window as unknown as {
+                                            lenis?: {
+                                                scrollTo: (t: string) => void;
+                                            };
+                                        }
+                                    ).lenis?.scrollTo('#work');
+                            }}
                         >
-                            <span className="ed-card-media">
-                                <span className="ed-card-vis">
-                                    {p.image ? (
-                                        <img src={p.image} alt="" />
-                                    ) : (
-                                        <span className="ed-card-orb">
-                                            {initials(p.title)}
-                                        </span>
-                                    )}
-                                </span>
-                                <span className="ed-card-open">
-                                    Read brief ↗
-                                </span>
-                            </span>
-                            <span className="ed-card-meta">
-                                <b>{p.title}</b>
-                                <span>{p.type.toUpperCase()} / 2026</span>
-                            </span>
-                            <span className="ed-card-sum">{p.summary}</span>
+                            {showAll
+                                ? 'Show less'
+                                : `View all work (${projects.length})`}
                         </button>
-                    ))}
-                </div>
+                    </div>
+                )}
             </section>
 
             {/* ============ FACTS (light) ============ */}
@@ -697,7 +712,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         <Mark size={16} /> DETCHO
                     </span>
                     <span>© {new Date().getFullYear()} MOHAMED ELHOUNI</span>
-                    <span>BENGHAZI / {time}</span>
+                    <span>BENGHAZI, LIBYA / {time}</span>
                 </footer>
             </section>
 

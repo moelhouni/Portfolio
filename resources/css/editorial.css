@@ -1052,3 +1052,138 @@ html.lenis body {
 .ed-service-list b {
     font-size: clamp(20px, 2.3vw, 34px);
 }
+
+/* ===== fixes round 2 ===== */
+/* search button: bottom-right corner, clear of the hero footer */
+.ed ~ .cp-trigger {
+    left: auto;
+    right: 22px;
+    bottom: 22px;
+    transform: none;
+}
+@media (max-width: 600px) {
+    .ed ~ .cp-trigger {
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+/* worked with: the site's ember gradient instead of brand colours */
+.ed-logos-track b {
+    background: linear-gradient(90deg, #ff4d12, #ff8a3d 55%, #ffb36b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.ed-logos-track b i {
+    background: linear-gradient(135deg, #ff4d12, #ffb36b);
+}
+
+/* intro in the ember style */
+.ed .pf-intro-bg {
+    background: #070707;
+}
+.ed .pf-skip {
+    border-color: #2a2622;
+    color: #b9b6ae;
+    font-family: 'Inter Tight', sans-serif;
+    letter-spacing: 0.08em;
+}
+.ed .pf-skip:hover {
+    border-color: var(--ember);
+    color: #fff;
+}
+
+/* hero: /08 counter moves to the right of the big type */
+.ed-hero-type {
+    justify-content: space-between;
+}
+.ed-count {
+    align-items: flex-end;
+    text-align: right;
+    padding-bottom: 1.6vw;
+}
+@media (max-width: 900px) {
+    .ed-hero-type {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .ed-count {
+        align-items: flex-start;
+        text-align: left;
+        flex-direction: row;
+    }
+}
+
+/* projects: 3 shown, rest on demand */
+.ed-more {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(36px, 4vw, 56px);
+}
+.ed-card-new {
+    animation: edCardIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ed-card-new:nth-child(3n + 2) {
+    animation-delay: 0.08s;
+}
+.ed-card-new:nth-child(3n) {
+    animation-delay: 0.16s;
+}
+@keyframes edCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+}
+
+/* about card caption: centred along the bottom */
+.ed-portrait span {
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    text-align: center;
+}
+/* search lives in the top nav on this design */
+.ed ~ .cp-trigger {
+    display: none;
+}
+.ed-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    color: #d8d5cd;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}
+.ed-search kbd {
+    font:
+        500 10px 'Inter Tight',
+        monospace;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #ffffff2a;
+    color: #b9b6ae;
+}
+.ed-search:hover {
+    color: var(--ember-2);
+}
+@media (max-width: 900px) {
+    .ed-meta {
+        grid-template-columns: 1fr auto auto;
+    }
+    .ed-nav {
+        display: flex;
+    }
+    .ed-nav a {
+        display: none;
+    }
+    .ed-search kbd {
+        display: none;
+    }
+}

@@ -17,7 +17,7 @@ type P = {
     d: number;
 };
 
-const COLORS = ['#7c6cff', '#9a8cff', '#5fb8e8', '#2fd3a8', '#ededf0'];
+const COLORS = ['#ff4d12', '#ff6a2b', '#ff8a3d', '#ffb36b', '#fff1e6'];
 const ease = (t: number) => 1 - Math.pow(1 - t, 4);
 
 // Dots gather into the DETCHO mark, morph into the name, pulse, then burst outward.
@@ -50,7 +50,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         const o = off.getContext('2d')!;
         const lines = W < 700 ? ['MOHAMED', 'ELHOUNI'] : ['MOHAMED ELHOUNI'];
         const fs = Math.min(W / (lines[0].length * 0.68), 150);
-        o.font = `700 ${fs}px "Space Grotesk", sans-serif`;
+        o.font = `900 ${fs}px "Inter Tight", "Space Grotesk", sans-serif`;
         o.textAlign = 'center';
         o.textBaseline = 'middle';
         o.fillStyle = '#fff';
@@ -98,7 +98,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         // subtitle: smaller font, finer dots so letters stay readable
         o.clearRect(0, 0, W, H);
         const sub = Math.max(22, fs * 0.32);
-        o.font = `700 ${sub}px "Space Grotesk", sans-serif`;
+        o.font = `600 ${sub}px "Inter Tight", "Space Grotesk", sans-serif`;
         if ('letterSpacing' in o)
             (
                 o as CanvasRenderingContext2D & { letterSpacing: string }
