@@ -75,6 +75,15 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
         lenis()?.scrollTo(id);
     };
 
+    // the top bar follows the page; it gets a solid background once you scroll
+    const [scrolled, setScrolled] = useState(false);
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 40);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
     useEffect(() => {
         history.scrollRestoration = 'manual';
         window.scrollTo(0, 0);
@@ -291,7 +300,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
             {/* ============ HERO (dark) ============ */}
             <header id="top" className="ed-hero">
                 <EmberRibbons className="ed-hero-canvas" />
-                <div className="ed-meta">
+                <div className={`ed-meta ${scrolled ? 'scrolled' : ''}`}>
                     <a href="#top" onClick={go('#top')} className="ed-logo">
                         <Mark size={22} /> {t.role}
                     </a>

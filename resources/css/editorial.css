@@ -1802,3 +1802,29 @@ html.lenis body {
     color: #ff8a3d;
     filter: drop-shadow(0 0 10px rgba(255, 138, 61, 0.6));
 }
+
+/* top bar stays with you while scrolling */
+.ed-meta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 18px clamp(18px, 3vw, 40px);
+    transition:
+        background 0.4s,
+        padding 0.4s,
+        box-shadow 0.4s;
+}
+.ed-meta.scrolled {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background: rgba(9, 9, 9, 0.86);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.06),
+        0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.ed-hero {
+    padding-top: 84px;
+}
+.ed-hero { z-index: 50; }
