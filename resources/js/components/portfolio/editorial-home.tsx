@@ -319,7 +319,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                         }
                     >
                         <span className={lang === 'en' ? 'on' : ''}>EN</span>
-                        <span className={lang === 'ar' ? 'on' : ''}>عربي</span>
+                        <span className={lang === 'ar' ? 'on' : ''}>AR</span>
                     </button>
                 </div>
 

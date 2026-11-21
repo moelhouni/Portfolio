@@ -1604,3 +1604,35 @@ html.lenis body {
         #ffad73 100%
     );
 }
+
+/* language switch: light pill, EN | AR */
+.ed-lang {
+    gap: 2px;
+    padding: 4px;
+    border: 0;
+    background: #f2f2f4;
+    box-shadow: inset 0 1px 2px #0000000f;
+}
+.ed-lang span,
+.ed-lang span:last-child {
+    padding: 7px 14px;
+    font:
+        800 13px 'Inter Tight',
+        sans-serif !important;
+    letter-spacing: 0.02em;
+    color: #9aa0ae;
+    border-radius: 99px;
+}
+.ed-lang span.on {
+    background: #fff;
+    color: #0d1220;
+    box-shadow:
+        0 2px 6px #0000001f,
+        0 0 0 1px #0000000a;
+}
+.ed-lang:hover {
+    border: 0;
+}
+.ed-lang:hover span:not(.on) {
+    color: #5b6170;
+}
