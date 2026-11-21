@@ -37,7 +37,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
     );
 }
 
-// Neon version of the mark: glowing ember outline with a bright light running along the edges.
+// The mark with a static neon edge: solid white shape, glowing ember line along its outline.
 export function GlowMark({
     size = 120,
     className = '',
@@ -50,52 +50,60 @@ export function GlowMark({
             className={`glow-mark ${className}`}
             width={size}
             height={size}
-            viewBox="-6 -6 112 112"
+            viewBox="-8 -8 116 116"
             aria-label="DETCHO"
         >
             <defs>
                 <filter
-                    id="gm-glow"
-                    x="-50%"
-                    y="-50%"
-                    width="200%"
-                    height="200%"
+                    id="gm-neon"
+                    x="-30%"
+                    y="-30%"
+                    width="160%"
+                    height="160%"
                 >
-                    <feGaussianBlur stdDeviation="2.2" result="b" />
+                    <feGaussianBlur
+                        in="SourceGraphic"
+                        stdDeviation="2.6"
+                        result="wide"
+                    />
+                    <feGaussianBlur
+                        in="SourceGraphic"
+                        stdDeviation="0.9"
+                        result="tight"
+                    />
                     <feMerge>
-                        <feMergeNode in="b" />
-                        <feMergeNode in="b" />
+                        <feMergeNode in="wide" />
+                        <feMergeNode in="tight" />
                         <feMergeNode in="SourceGraphic" />
                     </feMerge>
                 </filter>
-                <linearGradient id="gm-edge" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#ff4d12" />
-                    <stop offset=".55" stopColor="#ff8a3d" />
-                    <stop offset="1" stopColor="#ffd2a6" />
-                </linearGradient>
             </defs>
-            {MARK_PATHS.map((d) => (
-                <path key={`f${d}`} d={d} className="gm-fill" />
-            ))}
-            <g filter="url(#gm-glow)">
+            <g filter="url(#gm-neon)">
                 {MARK_PATHS.map((d) => (
                     <path
                         key={`e${d}`}
                         d={d}
-                        pathLength={100}
-                        className="gm-edge"
-                    />
-                ))}
-                {MARK_PATHS.map((d, i) => (
-                    <path
-                        key={`r${d}`}
-                        d={d}
-                        pathLength={100}
-                        className="gm-run"
-                        style={{ animationDelay: `${-i * 0.9}s` }}
+                        fill="none"
+                        stroke="#ff6a1f"
+                        strokeWidth="2.4"
+                        strokeLinejoin="round"
                     />
                 ))}
             </g>
+            {MARK_PATHS.map((d) => (
+                <path key={`f${d}`} d={d} fill="#f1f0ec" />
+            ))}
+            {MARK_PATHS.map((d) => (
+                <path
+                    key={`c${d}`}
+                    d={d}
+                    fill="none"
+                    stroke="#ffd2a6"
+                    strokeWidth=".6"
+                    strokeLinejoin="round"
+                    opacity=".9"
+                />
+            ))}
         </svg>
     );
 }
