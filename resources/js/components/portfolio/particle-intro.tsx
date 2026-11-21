@@ -32,7 +32,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         const ctx = canvas.getContext('2d')!;
         const W = window.innerWidth,
             H = window.innerHeight,
-            dpr = Math.min(window.devicePixelRatio, 1.25);
+            dpr = 1;
         canvas.width = W * dpr;
         canvas.height = H * dpr;
         canvas.style.width = `${W}px`;
@@ -157,6 +157,15 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         const cx = W / 2,
             cy = H / 2;
         // per-dot randomness for swirl direction, arc height and float phase
+        // keep the dot count bounded on big screens: thin evenly down to ~1600
+        if (ps.length > 1600) {
+            const step = ps.length / 1600;
+            const kept = [];
+            for (let i = 0; i < ps.length; i += step)
+                kept.push(ps[Math.floor(i)]);
+            ps.length = 0;
+            ps.push(...kept);
+        }
         const rnd = ps.map(() => ({
             spin: (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.6),
             arc: (Math.random() - 0.5) * 0.9,
@@ -187,7 +196,7 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
             ctx.globalAlpha = 1;
             ctx.fillStyle = 'rgba(0,0,0,0.28)';
             ctx.fillRect(0, 0, W, H);
-            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalCompositeOperation = 'source-over';
 
             if (t > GATHER + HOLD && !burstInit) {
                 burstInit = true;
