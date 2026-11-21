@@ -1637,7 +1637,57 @@ html.lenis body {
     color: #5b6170;
 }
 /* language switch: glassy on the dark hero */
-.ed-lang { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); backdrop-filter: blur(6px); }
-.ed-lang span, .ed-lang span:last-child { color: #a19d95; }
-.ed-lang span.on { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
-.ed-lang:hover span:not(.on) { color: #fff; }
+.ed-lang {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+}
+.ed-lang span,
+.ed-lang span:last-child {
+    color: #a19d95;
+}
+.ed-lang span.on {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.ed-lang:hover span:not(.on) {
+    color: #fff;
+}
+
+/* project visuals: only the site's ember palette (no per-project rainbow) */
+.ed .ed-card {
+    --c: #ff6a2b !important;
+}
+.ed .ed-card:nth-child(3n + 2) {
+    --c: #ff8a3d !important;
+}
+.ed .ed-card:nth-child(3n) {
+    --c: #e2552a !important;
+}
+.ed .ed-card-vis {
+    background:
+        radial-gradient(
+            60% 70% at 70% 30%,
+            color-mix(in srgb, var(--c) 55%, transparent),
+            transparent 70%
+        ),
+        radial-gradient(
+            45% 55% at 18% 92%,
+            rgba(255, 179, 107, 0.22),
+            transparent 70%
+        ),
+        #0b0b0b;
+}
+.ed .ed-card-orb {
+    color: #ffd9bf;
+    mix-blend-mode: normal;
+    opacity: 0.55;
+}
+.ed .ed-card:hover .ed-card-orb {
+    opacity: 0.85;
+}
+/* popup accents follow the same palette */
+.ed .pm {
+    --c: #ff8a3d !important;
+}
