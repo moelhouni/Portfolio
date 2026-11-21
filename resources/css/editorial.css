@@ -1790,44 +1790,6 @@ html.lenis body {
     background: linear-gradient(90deg, transparent, #ffffff26, transparent);
 }
 
-/* neon logo in the About card */
-.glow-mark {
-    overflow: visible;
-}
-.glow-mark .gm-fill {
-    fill: #121010;
-}
-.glow-mark .gm-edge {
-    fill: none;
-    stroke: url(#gm-edge);
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    opacity: 0.9;
-}
-.glow-mark .gm-run {
-    fill: none;
-    stroke: #fff2e6;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 14 86;
-    animation: gmRun 3.2s linear infinite;
-}
-@keyframes gmRun {
-    to {
-        stroke-dashoffset: -100;
-    }
-}
-.ed-portrait-mark {
-    filter: drop-shadow(0 0 24px rgba(255, 90, 31, 0.45));
-}
-@media (prefers-reduced-motion: reduce) {
-    .glow-mark .gm-run {
-        animation: none;
-        opacity: 0;
-    }
-}
-
 /* nav logo: moves on hover and takes the ember colour */
 .ed-logo svg {
     transition:
@@ -1839,46 +1801,4 @@ html.lenis body {
     transform: rotate(-10deg) scale(1.15);
     color: #ff8a3d;
     filter: drop-shadow(0 0 10px rgba(255, 138, 61, 0.6));
-}
-
-/* About logo: original solid white shape, only the glowing edge added */
-.glow-mark .gm-fill {
-    fill: #f1f0ec;
-}
-.glow-mark .gm-edge {
-    stroke-width: 1.2;
-    opacity: 0.85;
-}
-.ed-portrait {
-    background:
-        radial-gradient(
-            55% 45% at 50% 48%,
-            rgba(255, 90, 31, 0.16),
-            transparent 70%
-        ),
-        #0b0b0b;
-}
-
-/* About card: calm background — fine dots, warm centre glow, very faint ribbons */
-.ed-portrait {
-    background:
-        radial-gradient(
-            50% 42% at 50% 50%,
-            rgba(255, 90, 31, 0.22),
-            transparent 72%
-        ),
-        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px) 0 0 /
-            16px 16px,
-        #0b0b0b;
-}
-.ed-portrait .ed-portrait-glow {
-    opacity: 0.28;
-}
-.ed-portrait-mark {
-    filter: drop-shadow(0 0 28px rgba(255, 90, 31, 0.5))
-        drop-shadow(0 0 6px rgba(255, 179, 107, 0.35));
-    transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-.ed-portrait:hover .ed-portrait-mark {
-    transform: scale(1.06) rotate(-4deg);
 }
