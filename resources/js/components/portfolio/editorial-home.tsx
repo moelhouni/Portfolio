@@ -581,6 +581,27 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
             {/* ============ CONTACT (dark) ============ */}
             <section id="contact" className="ed-contact">
                 <EmberRibbons className="ed-contact-canvas" />
+                <button
+                    type="button"
+                    className="ed-top ed-mag"
+                    onClick={() => lenis()?.scrollTo(0, { duration: 1.6 })}
+                    aria-label={t.backToTop}
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                    >
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                    </svg>
+                    <span>{t.backToTop}</span>
+                </button>
                 <p className="ed-contact-kicker">{t.contactKicker}</p>
                 <h2 className="ed-contact-big">
                     <span className="ln">

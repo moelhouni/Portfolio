@@ -1691,3 +1691,60 @@ html.lenis body {
 .ed .pm {
     --c: #ff8a3d !important;
 }
+
+/* back to top — last section, top corner */
+.ed-top {
+    position: absolute;
+    top: clamp(28px, 4vw, 54px);
+    inset-inline-end: clamp(18px, 3vw, 40px);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: none;
+    color: #f1f0ec;
+    cursor: pointer;
+}
+.ed-top svg {
+    box-sizing: content-box;
+    padding: 16px;
+    border-radius: 50%;
+    border: 1px solid #ffffff2e;
+    background: rgba(255, 255, 255, 0.05);
+    transition:
+        background 0.35s,
+        border-color 0.35s,
+        transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ed-top span {
+    font:
+        500 11px 'Inter Tight',
+        sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b9b6ae;
+    transition: color 0.3s;
+}
+.ed-top:hover svg {
+    background: var(--ember);
+    border-color: var(--ember);
+    transform: translateY(-6px);
+}
+.ed-top:hover span {
+    color: #fff;
+}
+.ed[dir='rtl'] .ed-top span {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    text-transform: none;
+    font-size: 12px;
+}
+@media (max-width: 600px) {
+    .ed-top span {
+        display: none;
+    }
+    .ed-top svg {
+        padding: 12px;
+    }
+}

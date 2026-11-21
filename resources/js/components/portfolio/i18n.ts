@@ -38,6 +38,7 @@ type Dict = {
     principles: Item[];
     services: Item[];
     contactKicker: string;
+    backToTop: string;
     contactBig: [string, string];
     whatsapp: string;
     copyright: string;
@@ -146,6 +147,7 @@ export const DICT: Record<Lang, Dict> = {
             },
         ],
         contactKicker: 'HAVE A PROJECT IN MIND?',
+        backToTop: 'Back to top',
         contactBig: ['LET’S', 'TALK.'],
         whatsapp: 'WhatsApp me',
         copyright: 'Mohamed Elhouni',
@@ -266,6 +268,7 @@ export const DICT: Record<Lang, Dict> = {
             },
         ],
         contactKicker: 'عندك مشروع في بالك؟',
+        backToTop: 'العودة للأعلى',
         contactBig: ['لنتحدّث', 'معاً.'],
         whatsapp: 'راسلني على واتساب',
         copyright: 'محمد الهوني',
