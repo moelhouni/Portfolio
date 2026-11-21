@@ -1755,3 +1755,11 @@ html.lenis body {
     inset-inline-end: auto;
     right: clamp(18px, 3vw, 40px);
 }
+
+/* intro background: fine dot grid */
+.ed .pf-intro-bg {
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.3px) 0 0 /
+            18px 18px,
+        #070707;
+}
