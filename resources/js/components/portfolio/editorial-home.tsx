@@ -1,12 +1,15 @@
 import { Head } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { Mark } from '@/components/portfolio/brand';
-import { JOURNEY, STACK } from '@/components/portfolio/cinematic-home';
+import { STACK } from '@/components/portfolio/cinematic-home';
 import EmberRibbons from '@/components/portfolio/ember-ribbons';
+import { DICT } from '@/components/portfolio/i18n';
+import type { Lang } from '@/components/portfolio/i18n';
 import ParticleIntro from '@/components/portfolio/particle-intro';
 import ProjectModal from '@/components/portfolio/project-modal';
 import {
     gsap,
+    ScrollTrigger,
     useSmoothScroll,
 } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
@@ -14,48 +17,7 @@ import '../../../css/editorial.css';
 
 // WhatsApp chat link — the number is only in the link, never shown on the page
 const WHATSAPP = 'https://wa.me/218930202003';
-
-const PRINCIPLES = [
-    {
-        t: 'Clarity first',
-        d: 'Interfaces people understand on the first try — no manual needed.',
-        tone: 'dark',
-    },
-    {
-        t: 'Built for real teams',
-        d: 'Every system starts from how people actually work, not how a spec imagines it.',
-        tone: 'light',
-    },
-    {
-        t: 'Performance',
-        d: 'Fast pages, lean queries and smooth motion — speed is part of the design.',
-        tone: 'ember',
-    },
-    {
-        t: 'Ownership',
-        d: 'From database to the last pixel, I care about the whole thing working.',
-        tone: 'dark',
-    },
-];
-
-const SERVICES = [
-    [
-        'Full-stack web applications',
-        'Laravel back-ends with React + Inertia front-ends, from data model to deployment.',
-    ],
-    [
-        'Internal tools & dashboards',
-        'HR, ticketing, assets, approvals — systems that replace spreadsheets and paper.',
-    ],
-    [
-        'UI / UX design',
-        'Wireframes, interface design and design systems that stay consistent as products grow.',
-    ],
-    [
-        'Integrations & real-time',
-        'Microsoft SSO, REST APIs, Reverb websockets and the glue between systems.',
-    ],
-];
+const PRINCIPLE_TONES = ['dark', 'light', 'ember', 'dark'] as const;
 
 const initials = (t: string) =>
     t
@@ -65,28 +27,17 @@ const initials = (t: string) =>
         .join('')
         .slice(0, 3);
 
-function useBenghaziTime() {
-    const [now, setNow] = useState(() => new Date());
-    useEffect(() => {
-        const id = window.setInterval(() => setNow(new Date()), 15000);
-        return () => window.clearInterval(id);
-    }, []);
-    return new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-        timeZone: 'Africa/Tripoli',
-    }).format(now);
-}
+type Props = { projects: Project[]; lang: Lang; onLang: (l: Lang) => void };
 
-export default function EditorialHome({ projects }: { projects: Project[] }) {
+export default function EditorialHome({ projects, lang, onLang }: Props) {
     useSmoothScroll();
+    const t = DICT[lang];
     const root = useRef<HTMLDivElement>(null);
     const heroTl = useRef<gsap.core.Timeline | null>(null);
     const [open, setOpen] = useState<number | null>(null);
     const [showAll, setShowAll] = useState(false);
-    const time = useBenghaziTime();
     const work = projects.filter((p) => p.type === 'Work').length;
+    const strong = new Set(t.strong);
 
     // intro plays once per browser session
     const [showIntro, setShowIntro] = useState(() => {
@@ -112,21 +63,21 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
         setShowIntro(false);
     };
 
+    const lenis = () =>
+        (
+            window as unknown as {
+                lenis?: { scrollTo: (t: string | number, o?: object) => void };
+            }
+        ).lenis;
     const go = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault();
-        (
-            window as unknown as { lenis?: { scrollTo: (t: string) => void } }
-        ).lenis?.scrollTo(id);
+        lenis()?.scrollTo(id);
     };
 
     useEffect(() => {
         history.scrollRestoration = 'manual';
         window.scrollTo(0, 0);
-        (
-            window as unknown as {
-                lenis?: { scrollTo: (y: number, o: object) => void };
-            }
-        ).lenis?.scrollTo(0, { immediate: true });
+        lenis()?.scrollTo(0, { immediate: true });
 
         const ctx = gsap.context(() => {
             heroTl.current = gsap
@@ -171,7 +122,6 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
 
             if (!document.querySelector('.pf-intro')) heroTl.current.play(0.9);
 
-            // hero type drifts slower than the page
             gsap.to('.ed-big', {
                 yPercent: 18,
                 ease: 'none',
@@ -183,7 +133,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                 },
             });
 
-            // vertical side labels fade in at the top of their section
+            // side labels: opacity only, so their rotation is never touched
             gsap.utils.toArray<HTMLElement>('.ed-side').forEach((el) =>
                 gsap.from(el, {
                     opacity: 0,
@@ -196,7 +146,6 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                 }),
             );
 
-            // statement: words light up while scrolling
             gsap.to('.ed-statement .wd', {
                 color: 'var(--ink)',
                 stagger: 0.05,
@@ -279,8 +228,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
         });
 
         // magnetic buttons
-        const mags = gsap.utils.toArray<HTMLElement>('.ed-mag');
-        const handlers = mags.map((b) => {
+        const handlers = gsap.utils.toArray<HTMLElement>('.ed-mag').map((b) => {
             const move = (e: PointerEvent) => {
                 const r = b.getBoundingClientRect();
                 gsap.to(b, {
@@ -308,27 +256,19 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             handlers.forEach((h) => h());
             ctx.revert();
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const statement =
-        'I build internal platforms where design meets engineering. My work turns complex company workflows into fast, clear web systems — without losing the people who use them.';
-    const strong = new Set([
-        'internal',
-        'platforms',
-        'design',
-        'meets',
-        'engineering.',
-        'fast,',
-        'clear',
-        'web',
-        'systems',
-    ]);
-
     return (
-        <div ref={root} className="ed">
-            <Head title="Software Engineer">
+        <div
+            ref={root}
+            className="ed"
+            lang={lang}
+            dir={lang === 'ar' ? 'rtl' : 'ltr'}
+        >
+            <Head title={lang === 'ar' ? 'مهندس برمجيات' : 'Software Engineer'}>
                 <link
-                    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=Inter:wght@400;500&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=Inter:wght@400;500&family=Alexandria:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
                     rel="stylesheet"
                 />
             </Head>
@@ -342,7 +282,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         className="pf-skip"
                         onClick={skipIntro}
                     >
-                        Skip intro →
+                        {t.skip}
                     </button>
                 </div>
             )}
@@ -352,38 +292,51 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                 <EmberRibbons className="ed-hero-canvas" />
                 <div className="ed-meta">
                     <a href="#top" onClick={go('#top')} className="ed-logo">
-                        <Mark size={22} /> SOFTWARE ENGINEER
+                        <Mark size={22} /> {t.role}
                     </a>
                     <nav className="ed-nav">
                         <a href="#about" onClick={go('#about')}>
-                            About
+                            {t.nav.about}
                         </a>
                         <a href="#work" onClick={go('#work')}>
-                            Work
+                            {t.nav.work}
                         </a>
                         <a href="#journey" onClick={go('#journey')}>
-                            Journey
+                            {t.nav.journey}
                         </a>
                         <a href="#contact" onClick={go('#contact')}>
-                            Contact
+                            {t.nav.contact}
                         </a>
                     </nav>
+                    <button
+                        type="button"
+                        className="ed-lang"
+                        onClick={() => onLang(lang === 'en' ? 'ar' : 'en')}
+                        aria-label={
+                            lang === 'en'
+                                ? 'التبديل إلى العربية'
+                                : 'Switch to English'
+                        }
+                    >
+                        <span className={lang === 'en' ? 'on' : ''}>EN</span>
+                        <span className={lang === 'ar' ? 'on' : ''}>عربي</span>
+                    </button>
                 </div>
 
                 <div className="ed-hero-type">
                     <h1 className="ed-big">
                         <span className="ln">
-                            <span className="w">MOHAMED</span>
+                            <span className="w">{t.name[0]}</span>
                         </span>
                         <span className="ln">
-                            <span className="w ed-flow">ELHOUNI</span>
+                            <span className="w ed-flow">{t.name[1]}</span>
                         </span>
                     </h1>
                 </div>
 
                 <div className="ed-hero-foot">
                     <span className="ed-avail">
-                        <i /> AVAILABLE FOR WORK
+                        <i /> {t.available}
                     </span>
                     <span className="ed-socials">
                         <a
@@ -391,17 +344,17 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                             target="_blank"
                             rel="noreferrer"
                         >
-                            GITHUB
+                            {t.github}
                         </a>
                         <a
                             href="https://www.linkedin.com/in/moelhouni"
                             target="_blank"
                             rel="noreferrer"
                         >
-                            LINKEDIN
+                            {t.linkedin}
                         </a>
                         <a href="/cv.pdf" download className="ed-accent">
-                            DOWNLOAD CV
+                            {t.cv}
                         </a>
                     </span>
                 </div>
@@ -410,22 +363,22 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             {/* ============ ABOUT (light) ============ */}
             <section id="about" className="ed-sec ed-light">
                 <p className="ed-side" aria-hidden>
-                    /about me
+                    {t.side.about}
                 </p>
                 <div className="ed-rule">
                     <span>01</span>
                     <i />
-                    <span>/INTRODUCTION</span>
+                    <span>{t.rule.intro}</span>
                 </div>
                 <div className="ed-about">
                     <div className="ed-portrait ed-reveal">
                         <EmberRibbons className="ed-portrait-glow" />
                         <Mark size={110} className="ed-portrait-mark" />
-                        <span>MOHAMED ELHOUNI — BENGHAZI, LIBYA</span>
+                        <span>{t.caption}</span>
                     </div>
                     <div>
                         <p className="ed-statement">
-                            {statement.split(' ').map((w, i) => (
+                            {t.statement.split(' ').map((w, i) => (
                                 <span
                                     key={i}
                                     className={`wd ${strong.has(w) ? 'strong' : ''}`}
@@ -440,30 +393,28 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                                 onClick={go('#work')}
                                 className="ed-btn ed-btn-dark ed-mag"
                             >
-                                View projects
+                                {t.viewProjects}
                             </a>
                             <a
                                 href="/cv.pdf"
                                 download
                                 className="ed-btn ed-mag"
                             >
-                                Download CV
+                                {t.cv}
                             </a>
                         </div>
                     </div>
                 </div>
                 <div className="ed-worked ed-reveal">
-                    <span>/WORKED WITH</span>
-                    <div className="ed-logos">
+                    <span>{t.workedWith}</span>
+                    <div className="ed-logos" dir="ltr">
                         <div className="ed-logos-track">
                             {[...STACK, ...STACK].map((s, i) => (
                                 <b
                                     key={i}
-                                    style={
-                                        {
-                                            animationDelay: `${-(i % STACK.length) * 0.45}s`,
-                                        } as React.CSSProperties
-                                    }
+                                    style={{
+                                        animationDelay: `${-(i % STACK.length) * 0.45}s`,
+                                    }}
                                 >
                                     <i />
                                     {s}
@@ -477,15 +428,15 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             {/* ============ WORK (light) ============ */}
             <section id="work" className="ed-sec ed-light ed-work">
                 <p className="ed-side" aria-hidden>
-                    /featured
+                    {t.side.work}
                 </p>
                 <div className="ed-rule">
                     <span>02</span>
                     <i />
-                    <span>/SELECTED WORK</span>
+                    <span>{t.rule.work}</span>
                 </div>
                 <h2 className="ed-h2 ed-reveal">
-                    <i className="ed-dots" /> selected projects
+                    <i className="ed-dots" /> {t.selected}
                 </h2>
                 <div className="ed-grid">
                     {projects
@@ -511,14 +462,20 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                                         )}
                                     </span>
                                     <span className="ed-card-open">
-                                        Read brief ↗
+                                        {t.readBrief}
                                     </span>
                                 </span>
                                 <span className="ed-card-meta">
-                                    <b>{p.title}</b>
-                                    <span>{p.type.toUpperCase()} / 2026</span>
+                                    <b dir="ltr">{p.title}</b>
+                                    <span>
+                                        {t.type[p.type] ?? p.type} / 2026
+                                    </span>
                                 </span>
-                                <span className="ed-card-sum">{p.summary}</span>
+                                <span className="ed-card-sum" dir="auto">
+                                    {lang === 'ar' && p.summary_ar
+                                        ? p.summary_ar
+                                        : p.summary}
+                                </span>
                             </button>
                         ))}
                 </div>
@@ -533,17 +490,10 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                                     () => ScrollTrigger.refresh(),
                                     60,
                                 );
-                                if (showAll)
-                                    (
-                                        window as unknown as {
-                                            lenis?: {
-                                                scrollTo: (t: string) => void;
-                                            };
-                                        }
-                                    ).lenis?.scrollTo('#work');
+                                if (showAll) lenis()?.scrollTo('#work');
                             }}
                         >
-                            {showAll ? 'Show less' : 'View all work'}
+                            {showAll ? t.showLess : t.viewAll}
                         </button>
                     </div>
                 )}
@@ -552,39 +502,29 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             {/* ============ FACTS (light) ============ */}
             <section id="journey" className="ed-sec ed-light ed-facts">
                 <p className="ed-side" aria-hidden>
-                    /facts
+                    {t.side.facts}
                 </p>
                 <div className="ed-rule">
                     <span>03</span>
                     <i />
-                    <span>/FACTS &amp; FIGURES</span>
+                    <span>{t.rule.facts}</span>
                 </div>
                 <div className="ed-facts-grid">
-                    <div className="ed-fact ed-reveal">
-                        <b className="ed-num" data-n={projects.length}>
-                            00
-                        </b>
-                        <span>Projects built</span>
-                    </div>
-                    <div className="ed-fact ed-reveal">
-                        <b className="ed-num" data-n={work}>
-                            00
-                        </b>
-                        <span>Systems in production</span>
-                    </div>
-                    <div className="ed-fact ed-reveal">
-                        <b className="ed-num" data-n={STACK.length}>
-                            00
-                        </b>
-                        <span>Technologies</span>
-                    </div>
+                    {[projects.length, work, STACK.length].map((n, i) => (
+                        <div key={i} className="ed-fact ed-reveal">
+                            <b className="ed-num" data-n={n}>
+                                00
+                            </b>
+                            <span>{t.facts[i]}</span>
+                        </div>
+                    ))}
                     <div className="ed-fact ed-reveal">
                         <b>2026</b>
-                        <span>B.Sc. Software Engineering</span>
+                        <span>{t.facts[3]}</span>
                     </div>
                 </div>
                 <ol className="ed-journey">
-                    {JOURNEY.map((j) => (
+                    {t.journey.map((j) => (
                         <li key={j.t} className="ed-reveal">
                             <span>{j.d}</span>
                             <b>{j.t}</b>
@@ -597,24 +537,21 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             {/* ============ PRINCIPLES (light) ============ */}
             <section className="ed-sec ed-light ed-principles">
                 <p className="ed-side" aria-hidden>
-                    /principles
+                    {t.side.principles}
                 </p>
                 <div className="ed-principles-head ed-reveal">
                     <h2 className="ed-h2">
-                        <i className="ed-dots" /> work principles
+                        <i className="ed-dots" /> {t.principlesTitle}
                     </h2>
-                    <p>
-                        Every system is built around the people who use it every
-                        day.
-                    </p>
+                    <p>{t.principlesLead}</p>
                 </div>
                 <div className="ed-principle-grid">
-                    {PRINCIPLES.map((p, i) => (
+                    {t.principles.map((p, i) => (
                         <article
                             key={p.t}
-                            className={`ed-principle ${p.tone} p${i}`}
+                            className={`ed-principle ${PRINCIPLE_TONES[i]} p${i}`}
                         >
-                            {p.tone !== 'light' && (
+                            {PRINCIPLE_TONES[i] !== 'light' && (
                                 <EmberRibbons className="ed-principle-glow" />
                             )}
                             <b>{p.t}</b>
@@ -627,20 +564,22 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             {/* ============ SERVICES (light) ============ */}
             <section className="ed-sec ed-light ed-services">
                 <p className="ed-side" aria-hidden>
-                    /services
+                    {t.side.services}
                 </p>
                 <div className="ed-rule">
                     <span>04</span>
                     <i />
-                    <span>/WHAT I DO</span>
+                    <span>{t.rule.services}</span>
                 </div>
                 <ul className="ed-service-list">
-                    {SERVICES.map(([t, d], i) => (
-                        <li key={t} className="ed-reveal">
+                    {t.services.map((s, i) => (
+                        <li key={s.t} className="ed-reveal">
                             <span className="ed-service-n">0{i + 1}</span>
-                            <b>{t}</b>
-                            <p>{d}</p>
-                            <span className="ed-service-arrow">↗</span>
+                            <b>{s.t}</b>
+                            <p>{s.d}</p>
+                            <span className="ed-service-arrow">
+                                {lang === 'ar' ? '↖' : '↗'}
+                            </span>
                         </li>
                     ))}
                 </ul>
@@ -649,13 +588,13 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
             {/* ============ CONTACT (dark) ============ */}
             <section id="contact" className="ed-contact">
                 <EmberRibbons className="ed-contact-canvas" />
-                <p className="ed-contact-kicker">HAVE A PROJECT IN MIND?</p>
+                <p className="ed-contact-kicker">{t.contactKicker}</p>
                 <h2 className="ed-contact-big">
                     <span className="ln">
-                        <span className="w">LET’S</span>
+                        <span className="w">{t.contactBig[0]}</span>
                     </span>
                     <span className="ln">
-                        <span className="w">TALK.</span>
+                        <span className="w">{t.contactBig[1]}</span>
                     </span>
                 </h2>
                 <div className="ed-contact-actions">
@@ -664,7 +603,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         target="_blank"
                         rel="noreferrer"
                         className="ed-btn ed-btn-ember ed-mag ed-wa"
-                        aria-label="Chat on WhatsApp"
+                        aria-label={t.whatsapp}
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -675,7 +614,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         >
                             <path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.96 3.85Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29Z" />
                         </svg>
-                        WhatsApp me
+                        {t.whatsapp}
                     </a>
                     <a
                         href="https://www.linkedin.com/in/moelhouni"
@@ -699,9 +638,9 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                         <Mark size={16} /> DETCHO
                     </span>
                     <span className="ed-copy">
-                        © {new Date().getFullYear()} Mohamed Elhouni
+                        © {new Date().getFullYear()} {t.copyright}
                     </span>
-                    <span>BENGHAZI, LIBYA / {time}</span>
+                    <span>{t.place}</span>
                 </footer>
             </section>
 
@@ -711,6 +650,7 @@ export default function EditorialHome({ projects }: { projects: Project[] }) {
                     index={open}
                     onChange={setOpen}
                     onClose={() => setOpen(null)}
+                    lang={lang}
                 />
             )}
         </div>

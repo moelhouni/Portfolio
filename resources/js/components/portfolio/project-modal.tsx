@@ -8,6 +8,7 @@ type Props = {
     index: number;
     onChange: (i: number) => void;
     onClose: () => void;
+    lang?: 'en' | 'ar';
 };
 
 const initials = (t: string) =>
@@ -23,6 +24,7 @@ export default function ProjectModal({
     index,
     onChange,
     onClose,
+    lang = 'en',
 }: Props) {
     const p = projects[index];
     const next = projects[(index + 1) % projects.length];
@@ -155,22 +157,58 @@ export default function ProjectModal({
         [index],
     );
 
+    const ar = lang === 'ar';
+    // Arabic text when available, otherwise fall back to English
+    const pick = (
+        en: string | null | undefined,
+        arText: string | null | undefined,
+    ) => (ar && arText ? arText : en);
+    const L = ar
+        ? {
+              problem: 'المشكلة',
+              role: 'دوري',
+              challenge: 'أصعب تحدٍّ',
+              result: 'النتيجة',
+              visit: 'زيارة المشروع ↖',
+              next: 'تابع التمرير للمشروع التالي',
+              close: 'إغلاق',
+          }
+        : {
+              problem: 'The problem',
+              role: 'My role',
+              challenge: 'Hardest challenge',
+              result: 'Result',
+              visit: 'Visit project ↗',
+              next: 'Keep scrolling for next project',
+              close: 'Close',
+          };
+    const TYPE_AR: Record<string, string> = {
+        Work: 'عمل',
+        Personal: 'شخصي',
+        Freelance: 'مستقل',
+        Academic: 'أكاديمي',
+    };
+
     const blocks = [
-        ['The problem', p.problem],
-        ['My role', p.role],
-        ['Hardest challenge', p.challenge],
-        ['Result', p.result],
+        [L.problem, pick(p.problem, p.problem_ar)],
+        [L.role, pick(p.role, p.role_ar)],
+        [L.challenge, pick(p.challenge, p.challenge_ar)],
+        [L.result, pick(p.result, p.result_ar)],
     ].filter(([, v]) => v) as [string, string][];
 
     return (
-        <div className="pm" style={{ '--c': p.color } as React.CSSProperties}>
+        <div
+            className={`pm ${ar ? 'pm-ar' : ''}`}
+            dir={ar ? 'rtl' : 'ltr'}
+            style={{ '--c': p.color } as React.CSSProperties}
+        >
             <div ref={overlay} className="pm-overlay" onClick={close} />
             <div ref={box} className="pm-box">
                 <button
                     type="button"
                     className="pm-close"
                     onClick={close}
-                    aria-label="Close"
+                    aria-label={L.close}
                 >
                     ✕
                 </button>
@@ -184,9 +222,9 @@ export default function ProjectModal({
                                 <p className="pm-kicker">
                                     {String(index + 1).padStart(2, '0')} /{' '}
                                     {String(projects.length).padStart(2, '0')} ·{' '}
-                                    {p.type}
+                                    {ar ? (TYPE_AR[p.type] ?? p.type) : p.type}
                                 </p>
-                                <h2 className="pm-title">
+                                <h2 className="pm-title" dir="ltr">
                                     {p.title.split(' ').map((w, i) => (
                                         <span key={i} className="w">
                                             {w}{' '}
@@ -195,8 +233,10 @@ export default function ProjectModal({
                                 </h2>
                             </div>
                         </header>
-                        <p className="pm-summary">{p.summary}</p>
-                        <div className="pm-chips">
+                        <p className="pm-summary">
+                            {pick(p.summary, p.summary_ar)}
+                        </p>
+                        <div className="pm-chips" dir="ltr">
                             {p.stack?.map((s) => (
                                 <span key={s}>{s}</span>
                             ))}
@@ -222,7 +262,7 @@ export default function ProjectModal({
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                Visit project ↗
+                                {L.visit}
                             </a>
                         )}
 
@@ -231,10 +271,8 @@ export default function ProjectModal({
                             className="pm-next"
                             onClick={goNext}
                         >
-                            <span className="pm-next-label">
-                                Keep scrolling for next project
-                            </span>
-                            <strong>{next.title}</strong>
+                            <span className="pm-next-label">{L.next}</span>
+                            <strong dir="ltr">{next.title}</strong>
                             <span className="pm-next-bar">
                                 <i
                                     style={{ transform: `scaleX(${progress})` }}

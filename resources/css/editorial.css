@@ -1354,3 +1354,253 @@ html.lenis body {
         animation: none;
     }
 }
+
+/* ===== round 6 ===== */
+
+/* language switch — top right corner */
+.ed-lang {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 99px;
+    border: 1px solid #ffffff24;
+    background: #ffffff0a;
+    cursor: pointer;
+}
+.ed-lang span {
+    padding: 5px 12px;
+    border-radius: 99px;
+    font:
+        600 11px 'Inter Tight',
+        sans-serif;
+    letter-spacing: 0.08em;
+    color: #b9b6ae;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+.ed-lang span:last-child {
+    font:
+        700 13px 'Alexandria',
+        sans-serif;
+    letter-spacing: 0;
+    padding-top: 3px;
+    padding-bottom: 5px;
+}
+.ed-lang span.on {
+    background: #f1f0ec;
+    color: #0d0d0d;
+}
+.ed-lang:hover {
+    border-color: var(--ember);
+}
+@media (max-width: 900px) {
+    .ed-meta {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+/* ===== Arabic ===== */
+.ed[dir='rtl'] {
+    font-family: 'IBM Plex Sans Arabic', Inter, sans-serif;
+}
+.ed[dir='rtl'] h1,
+.ed[dir='rtl'] h2,
+.ed[dir='rtl'] b,
+.ed[dir='rtl'] .ed-logo,
+.ed[dir='rtl'] .ed-btn,
+.ed[dir='rtl'] .ed-side,
+.ed[dir='rtl'] .ed-statement {
+    font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+    letter-spacing: 0;
+}
+.ed[dir='rtl'] * {
+    letter-spacing: 0 !important;
+}
+.ed[dir='rtl'] .ed-logos-track b,
+.ed[dir='rtl'] .ed-card-meta b,
+.ed[dir='rtl'] .ed-card-orb {
+    font-family: 'Inter Tight', sans-serif;
+}
+.ed[dir='rtl'] .ed-big {
+    font-weight: 700;
+    font-size: clamp(70px, 13vw, 230px);
+    line-height: 1.12;
+}
+.ed[dir='rtl'] .ed-big .ln {
+    padding-bottom: 0.1em;
+}
+.ed[dir='rtl'] .ed-contact-big {
+    font-weight: 700;
+    line-height: 1.15;
+    font-size: clamp(76px, 15vw, 260px);
+}
+.ed[dir='rtl'] .ed-contact-big .ln {
+    padding-bottom: 0.1em;
+}
+.ed[dir='rtl'] .ed-statement {
+    font-weight: 500;
+    line-height: 1.5;
+    font-size: clamp(24px, 3vw, 44px);
+}
+.ed[dir='rtl'] .ed-statement .wd.strong {
+    font-weight: 700;
+}
+.ed[dir='rtl'] .ed-h2 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+.ed[dir='rtl'] .ed-logo {
+    font-size: 15px;
+    font-weight: 600;
+}
+.ed[dir='rtl'] .ed-nav,
+.ed[dir='rtl'] .ed-hero-foot,
+.ed[dir='rtl'] .ed-rule,
+.ed[dir='rtl'] .ed-foot,
+.ed[dir='rtl'] .ed-contact-kicker {
+    font-size: 13px;
+}
+.ed[dir='rtl'] .ed-principle b,
+.ed[dir='rtl'] .ed-service-list b,
+.ed[dir='rtl'] .ed-journey b {
+    font-weight: 700;
+    line-height: 1.3;
+}
+.ed[dir='rtl'] p {
+    line-height: 1.8;
+}
+
+/* mirror the layout */
+.ed[dir='rtl'] .ed-sec {
+    padding-left: clamp(18px, 3vw, 40px);
+    padding-right: clamp(70px, 9vw, 140px);
+}
+.ed[dir='rtl'] .ed-side {
+    left: auto;
+    right: clamp(10px, 2vw, 34px);
+    font-size: clamp(40px, 4.6vw, 74px);
+}
+.ed[dir='rtl'] .ed-card-open {
+    right: auto;
+    left: 14px;
+}
+.ed[dir='rtl'] .ed-service-list li::after {
+    transform-origin: right;
+    background: linear-gradient(270deg, #ff4d12, #ffb36b);
+}
+.ed[dir='rtl'] .ed-service-list li:hover b {
+    transform: translateX(-16px);
+}
+.ed[dir='rtl'] .ed-hero-foot .ed-avail {
+    margin-right: 0;
+    margin-left: auto;
+}
+.ed[dir='rtl'] .ed-portrait span {
+    font-size: 12px;
+}
+@media (max-width: 600px) {
+    .ed[dir='rtl'] .ed-sec {
+        padding-right: 18px;
+    }
+}
+@media (max-width: 900px) {
+    .ed-service-list li {
+        grid-template-columns: 36px 1fr 28px;
+        gap: 6px 14px;
+    }
+    .ed-service-list li b {
+        grid-column: 2;
+    }
+    .ed-service-list li p {
+        grid-column: 2;
+        grid-row: 2;
+    }
+    .ed-service-arrow {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}
+/* Alexandria: heavy display weights for Arabic headings */
+.ed[dir='rtl'] .ed-big,
+.ed[dir='rtl'] .ed-contact-big {
+    font-weight: 900;
+    line-height: 1.05;
+}
+.ed[dir='rtl'] .ed-h2 {
+    font-weight: 800;
+}
+.ed[dir='rtl'] .ed-statement {
+    font-weight: 600;
+    line-height: 1.45;
+}
+.ed[dir='rtl'] .ed-statement .wd.strong {
+    font-weight: 800;
+}
+.ed[dir='rtl'] .ed-principle b,
+.ed[dir='rtl'] .ed-service-list b,
+.ed[dir='rtl'] .ed-journey b {
+    font-weight: 800;
+}
+.ed[dir='rtl'] .ed-side {
+    font-weight: 900;
+}
+.ed-lang span:last-child {
+    font-weight: 700;
+    padding-top: 5px;
+}
+.ed[dir='rtl'] .ed-big .ln,
+.ed[dir='rtl'] .ed-contact-big .ln {
+    padding-bottom: 0.22em;
+    margin-bottom: -0.12em;
+}
+@media (max-width: 900px) {
+    .ed-nav {
+        display: none !important;
+    }
+    .ed-meta {
+        grid-template-columns: 1fr auto !important;
+    }
+}
+
+/* project popup: word spacing in the title, and Arabic */
+.pm-title .w {
+    margin-inline-end: 0.26em;
+}
+.pm-ar {
+    font-family: 'IBM Plex Sans Arabic', Inter, sans-serif;
+}
+.pm-ar .pm-block h3,
+.pm-ar .pm-kicker,
+.pm-ar .pm-next-label {
+    font-family: 'Alexandria', sans-serif;
+    letter-spacing: 0;
+}
+.pm-ar .pm-block h3 {
+    font-weight: 700;
+}
+.pm-ar .pm-block p,
+.pm-ar .pm-summary {
+    line-height: 1.9;
+}
+.pm-ar .pm-title {
+    text-align: right;
+}
+.pm-ar .pm-close {
+    right: auto;
+    left: 18px;
+}
+/* ELHOUNI: flow stays inside the warm orange -> light peach range */
+.ed-big .ed-flow {
+    background-image: linear-gradient(
+        100deg,
+        #ff8a3d 0%,
+        #ffad73 22%,
+        #ffd2a6 45%,
+        #ffad73 68%,
+        #ff8a3d 90%,
+        #ffad73 100%
+    );
+}

@@ -8,6 +8,11 @@ export type Project = {
     role: string | null;
     challenge: string | null;
     result: string | null;
+    summary_ar?: string | null;
+    problem_ar?: string | null;
+    role_ar?: string | null;
+    challenge_ar?: string | null;
+    result_ar?: string | null;
     stack: string[] | null;
     color: string;
     image: string | null;

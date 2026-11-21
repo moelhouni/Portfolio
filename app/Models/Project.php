@@ -9,6 +9,7 @@ class Project extends Model
 {
     protected $fillable = [
         'title', 'slug', 'type', 'summary', 'problem', 'role', 'challenge',
+        'summary_ar', 'problem_ar', 'role_ar', 'challenge_ar', 'result_ar',
         'result', 'stack', 'color', 'image', 'link', 'featured', 'sort',
     ];
 

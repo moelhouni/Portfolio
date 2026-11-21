@@ -35,5 +35,8 @@ class DatabaseSeeder extends Seeder
         if (Project::count() === 0) {
             $this->call(ProjectSeeder::class);
         }
+
+        // fills only empty Arabic fields, so it is safe on every deploy
+        $this->call(ProjectArabicSeeder::class);
     }
 }
