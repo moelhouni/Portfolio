@@ -23,6 +23,7 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 4);
 // Dots gather into the DETCHO mark, morph into the name, pulse, then burst outward.
 export default function ParticleIntro({ onDone }: { onDone: () => void }) {
     const cv = useRef<HTMLCanvasElement>(null);
+    const num = useRef<HTMLSpanElement>(null);
     const done = useRef(onDone);
     done.current = onDone;
 
@@ -153,44 +154,98 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         };
         window.addEventListener('pointermove', move);
 
+        const cx = W / 2,
+            cy = H / 2;
+        // per-dot randomness for swirl direction, arc height and float phase
+        const rnd = ps.map(() => ({
+            spin: (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.6),
+            arc: (Math.random() - 0.5) * 0.9,
+            ph: Math.random() * Math.PI * 2,
+        }));
+        const sparks: {
+            x: number;
+            y: number;
+            vx: number;
+            vy: number;
+            life: number;
+        }[] = [];
+        const ring = (r: number, alpha: number, width: number) => {
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = '#ffb36b';
+            ctx.lineWidth = width;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+        };
+
         const frame = (now: number) => {
             if (!start) start = now;
             const t = now - start;
-            ctx.clearRect(0, 0, W, H);
+
+            // motion trails: fade the previous frame instead of wiping it
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = 'rgba(0,0,0,0.28)';
+            ctx.fillRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'lighter';
 
             if (t > GATHER + HOLD && !burstInit) {
                 burstInit = true;
                 done.current();
                 for (const p of ps) {
                     const a =
-                        Math.atan2(p.y - H / 2, p.x - W / 2) +
-                        (Math.random() - 0.5) * 0.6;
-                    const s = 8 + Math.random() * 22;
+                        Math.atan2(p.y - cy, p.x - cx) +
+                        (Math.random() - 0.5) * 0.8;
+                    const s = 6 + Math.random() * 20;
                     p.vx = Math.cos(a) * s;
                     p.vy = Math.sin(a) * s;
                 }
             }
 
             const burstT = Math.max(0, t - GATHER - HOLD) / BURST;
-            const pulse =
-                t > GATHER ? 1 + Math.sin((t - GATHER) / 90) * 0.15 : 1;
+            const showT = Math.min(1, Math.max(0, (t - FORM) / SHOW));
+            const holdT = Math.min(1, Math.max(0, (t - GATHER) / HOLD));
+            // logo breathes and turns a little while it is shown
+            const breathe = 1 + Math.sin(showT * Math.PI) * 0.06;
+            const turn = Math.sin(showT * Math.PI) * 0.08;
+            // light sweep across the name while it holds
+            const sweepX = -0.2 * W + holdT * 1.4 * W;
 
-            for (const p of ps) {
+            ps.forEach((p, i) => {
+                const q = rnd[i];
                 if (!burstInit) {
                     let k: number;
                     if (t < FORM + SHOW) {
-                        // 1) scattered dots form the DETCHO mark
+                        // 1) dots spiral in to form the DETCHO mark
                         k = ease(
                             Math.min(
                                 1,
                                 Math.max(0, (t / FORM - p.d) / (1 - p.d)),
                             ),
                         );
-                        p.x = p.sx + (p.lx - p.sx) * k;
-                        p.y = p.sy + (p.ly - p.sy) * k;
+                        const bx = p.sx + (p.lx - p.sx) * k;
+                        const by = p.sy + (p.ly - p.sy) * k;
+                        const ang = (1 - k) * q.spin * 2.4;
+                        const dx = bx - cx,
+                            dy = by - cy;
+                        let x = cx + dx * Math.cos(ang) - dy * Math.sin(ang);
+                        let y = cy + dx * Math.sin(ang) + dy * Math.cos(ang);
+                        // breathe + slight turn around the centre once formed
+                        const ex = x - cx,
+                            ey = y - cy;
+                        x =
+                            cx +
+                            (ex * Math.cos(turn) - ey * Math.sin(turn)) *
+                                breathe;
+                        y =
+                            cy +
+                            (ex * Math.sin(turn) + ey * Math.cos(turn)) *
+                                breathe;
+                        p.x = x;
+                        p.y = y;
                         k = 0;
                     } else {
-                        // 2) the mark morphs into the name
+                        // 2) the mark morphs into the name along curved arcs
                         k = ease(
                             Math.min(
                                 1,
@@ -201,39 +256,89 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
                                 ),
                             ),
                         );
+                        const lift = Math.sin(k * Math.PI) * q.arc * H * 0.35;
                         p.x = p.lx + (p.tx - p.lx) * k;
-                        p.y = p.ly + (p.ty - p.ly) * k;
+                        p.y = p.ly + (p.ty - p.ly) * k - lift;
+                        if (k > 0.97 && Math.random() < 0.004)
+                            sparks.push({
+                                x: p.x,
+                                y: p.y,
+                                vx: (Math.random() - 0.5) * 2,
+                                vy: -1 - Math.random() * 2,
+                                life: 1,
+                            });
                     }
+                    // gentle float while resting
+                    const rest = t < FORM + SHOW ? showT : holdT;
+                    p.y += Math.sin(t / 380 + q.ph) * 1.4 * rest;
+                    // mouse pushes dots away
                     const dx = p.x - mx,
                         dy = p.y - my,
                         d2 = dx * dx + dy * dy;
-                    if (d2 < 6400 && k > 0.95) {
-                        const f = ((80 - Math.sqrt(d2)) / 80) * 10;
+                    if (d2 < 8100) {
+                        const f = ((90 - Math.sqrt(d2)) / 90) * 14;
                         p.x += (dx / Math.sqrt(d2 || 1)) * f;
                         p.y += (dy / Math.sqrt(d2 || 1)) * f;
                     }
                 } else {
                     p.x += p.vx;
                     p.y += p.vy;
-                    p.vx *= 1.02;
-                    p.vy *= 1.02;
+                    p.vx *= 1.03;
+                    p.vy *= 1.03;
                 }
-            }
-            // draw in one batch per color (much cheaper than one path per dot)
-            ctx.globalAlpha = burstInit
+            });
+
+            // draw the dots in one batch per colour; dots under the light sweep glow bigger
+            const baseAlpha = burstInit
                 ? Math.max(0, 1 - burstT)
-                : Math.min(1, t / 400);
+                : Math.min(1, t / 500);
             for (const col of COLORS) {
                 ctx.fillStyle = col;
+                ctx.globalAlpha = baseAlpha;
                 ctx.beginPath();
                 for (const p of ps) {
                     if (p.c !== col) continue;
-                    const r = p.r * pulse;
+                    const glow =
+                        holdT > 0 && !burstInit
+                            ? Math.max(0, 1 - Math.abs(p.x - sweepX) / 90)
+                            : 0;
+                    const r = p.r * (1 + glow * 0.9);
                     ctx.moveTo(p.x + r, p.y);
                     ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
                 }
                 ctx.fill();
             }
+
+            // sparks drifting up from the name
+            ctx.fillStyle = '#ffd2a6';
+            for (let s = sparks.length - 1; s >= 0; s--) {
+                const sp = sparks[s];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.life -= 0.02;
+                if (sp.life <= 0) {
+                    sparks.splice(s, 1);
+                    continue;
+                }
+                ctx.globalAlpha = sp.life * baseAlpha;
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, 1.6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // shockwave when the logo lands, and again on the burst
+            const w1 = (t - FORM) / 900;
+            if (w1 > 0 && w1 < 1)
+                ring(Math.min(W, H) * (0.2 + w1 * 0.6), (1 - w1) * 0.55, 2);
+            if (burstInit && burstT < 1)
+                ring(Math.max(W, H) * burstT * 0.9, (1 - burstT) * 0.7, 3);
+
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.globalAlpha = 1;
+            if (num.current)
+                num.current.textContent = String(
+                    Math.min(100, Math.round((t / (GATHER + HOLD)) * 100)),
+                ).padStart(3, '0');
 
             if (burstT < 1) raf = requestAnimationFrame(frame);
         };
@@ -247,5 +352,14 @@ export default function ParticleIntro({ onDone }: { onDone: () => void }) {
         };
     }, []);
 
-    return <canvas ref={cv} className="pi-canvas" />;
+    return (
+        <>
+            <canvas ref={cv} className="pi-canvas" />
+            <div className="pi-meta" aria-hidden>
+                <span>DETCHO</span>
+                <i className="pi-line" />
+                <span ref={num}>000</span>
+            </div>
+        </>
+    );
 }
