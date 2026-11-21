@@ -2023,6 +2023,8 @@ html.lenis body {
 .ed-top {
     bottom: 86px;
 }
-.ed-contact-actions .ed-wa {
-    order: 3;
+/* Arabic: buttons start on the right, so the back-to-top arrow goes to the left */
+.ed[dir='rtl'] .ed-top {
+    right: auto;
+    left: clamp(18px, 3vw, 40px);
 }
