@@ -1,4 +1,4 @@
-<img src="public/og-image.png" width="100%" alt="Mohamed Elhouni" />
+<img src=".github/screenshot.png" width="100%" alt="Mohamed Elhouni portfolio" />
 
 # Portfolio
 
@@ -14,8 +14,4 @@ php artisan db:seed
 composer dev
 ```
 
-Open http://localhost:8000. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding to log in at `/login`.
-
-## Deploy
-
-See [DEPLOYMENT.md](DEPLOYMENT.md).
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding to log in at `/login`.
