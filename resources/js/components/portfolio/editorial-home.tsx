@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { Mark } from '@/components/portfolio/brand';
-import { STACK } from '@/components/portfolio/cinematic-home';
+import { STACK } from '@/components/portfolio/data';
 import EmberRibbons from '@/components/portfolio/ember-ribbons';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
@@ -317,7 +317,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 </div>
             )}
 
-            {/* ============ HERO (dark) ============ */}
+            {/* Hero */}
             <header id="top" className="ed-hero">
                 <EmberRibbons className="ed-hero-canvas" />
                 <div
@@ -392,7 +392,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 </div>
             </header>
 
-            {/* ============ ABOUT (light) ============ */}
+            {/* About */}
             <section id="about" className="ed-sec ed-light">
                 <p className="ed-side" aria-hidden>
                     {t.side.about}
@@ -457,7 +457,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 </div>
             </section>
 
-            {/* ============ WORK (light) ============ */}
+            {/* Work */}
             <section id="work" className="ed-sec ed-light ed-work">
                 <p className="ed-side" aria-hidden>
                     {t.side.work}
@@ -531,7 +531,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 )}
             </section>
 
-            {/* ============ FACTS (light) ============ */}
+            {/* Facts */}
             <section id="journey" className="ed-sec ed-light ed-facts">
                 <p className="ed-side" aria-hidden>
                     {t.side.facts}
@@ -566,7 +566,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 </ol>
             </section>
 
-            {/* ============ PRINCIPLES (light) ============ */}
+            {/* Principles */}
             <section className="ed-sec ed-light ed-principles">
                 <p className="ed-side" aria-hidden>
                     {t.side.principles}
@@ -593,7 +593,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 </div>
             </section>
 
-            {/* ============ SERVICES (light) ============ */}
+            {/* Services */}
             <section className="ed-sec ed-light ed-services">
                 <p className="ed-side" aria-hidden>
                     {t.side.services}
@@ -617,7 +617,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                 </ul>
             </section>
 
-            {/* ============ CONTACT (dark) ============ */}
+            {/* Contact */}
             <section id="contact" className="ed-contact">
                 <EmberRibbons className="ed-contact-canvas" />
                 <button
