@@ -1,11 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/react-starter-kit",
+    "name": "moelhouni/portfolio",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Personal portfolio of Mohamed Elhouni, built with Laravel, React and Inertia.",
     "keywords": [
+        "portfolio",
         "laravel",
-        "framework"
+        "react",
+        "inertia"
     ],
     "license": "MIT",
     "require": {

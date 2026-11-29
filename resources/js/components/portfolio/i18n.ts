@@ -1,4 +1,4 @@
-import { JOURNEY } from '@/components/portfolio/cinematic-home';
+import { JOURNEY } from '@/components/portfolio/data';
 
 export type Lang = 'en' | 'ar';
 
