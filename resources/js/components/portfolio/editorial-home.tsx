@@ -13,6 +13,7 @@ import {
     useSmoothScroll,
 } from '@/components/portfolio/use-smooth-scroll';
 import type { Project } from '@/types/project';
+import '../../../css/portfolio.css';
 import '../../../css/editorial.css';
 
 // WhatsApp chat link — the number is only in the link, never shown on the page
