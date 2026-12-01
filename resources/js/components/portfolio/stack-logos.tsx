@@ -3,6 +3,7 @@ import {
     siFigma,
     siGit,
     siInertia,
+    siJavascript,
     siLaravel,
     siPhp,
     siPwa,
@@ -31,6 +32,7 @@ const MYSQL_DOLPHIN =
 const LOGOS: Record<string, Icon> = {
     Laravel: siLaravel,
     PHP: siPhp,
+    JavaScript: { path: siJavascript.path, hex: 'E8C400' },
     React: { path: siReact.path, hex: '149ECA' },
     TypeScript: siTypescript,
     Angular: { path: siAngular.path, hex: 'DD0031' },
