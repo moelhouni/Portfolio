@@ -16,6 +16,8 @@ export const STACK = [
     'PWA',
     'Figma',
     'Git',
+    'GitHub',
+    'VS Code',
 ];
 
 export const JOURNEY = [
