@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Mark } from '@/components/portfolio/brand';
 import { STACK } from '@/components/portfolio/data';
 import EmberRibbons from '@/components/portfolio/ember-ribbons';
+import { StackLogo } from '@/components/portfolio/stack-logos';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
 import LineIntro from '@/components/portfolio/line-intro';
@@ -443,15 +444,7 @@ export default function EditorialHome({ projects, lang, onLang }: Props) {
                     <div className="ed-logos" dir="ltr">
                         <div className="ed-logos-track">
                             {[...STACK, ...STACK].map((s, i) => (
-                                <b
-                                    key={i}
-                                    style={{
-                                        animationDelay: `${-(i % STACK.length) * 0.45}s`,
-                                    }}
-                                >
-                                    <i />
-                                    {s}
-                                </b>
+                                <StackLogo key={i} name={s} />
                             ))}
                         </div>
                     </div>

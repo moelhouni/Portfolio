@@ -2028,3 +2028,65 @@ html.lenis body {
     right: auto;
     left: clamp(18px, 3vw, 40px);
 }
+
+/* ===== worked-with strip: brand logos ===== */
+.ed-logos-track {
+    gap: 56px;
+    padding-block: 6px;
+}
+.ed-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Inter Tight', Inter, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #16150f;
+    transition: transform 0.3s ease;
+}
+.ed-brand svg {
+    width: 30px;
+    height: 30px;
+    flex: none;
+}
+.ed-brand:hover {
+    transform: translateY(-2px);
+}
+.ed-logos:hover .ed-logos-track {
+    animation-play-state: paused;
+}
+@media (max-width: 640px) {
+    .ed-logos-track {
+        gap: 36px;
+    }
+    .ed-brand {
+        font-size: 18px;
+        gap: 9px;
+    }
+    .ed-brand svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+.ed-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 8px;
+    color: #fff;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+@media (max-width: 640px) {
+    .ed-brand-mark {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        font-size: 10px;
+    }
+}
