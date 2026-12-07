@@ -47,6 +47,18 @@ class ProjectSeeder extends Seeder
                 'result' => 'A single HR system covering employees and departments, attendance days and correction requests, leave types, balances and approvals, salary slips, probation evaluations, insurance details and onboarding/offboarding checklists.',
             ],
             [
+                'title' => 'O3 Suppliers',
+                'type' => 'Work',
+                'color' => '#0151ff',
+                'featured' => false,
+                'stack' => ['Laravel 13', 'React 19', 'Inertia', 'TypeScript', 'PostgreSQL', 'Microsoft SSO'],
+                'summary' => 'Supplier registry for Supply Chain and Legal, with document review and a two-level legal approval, in a glassy dashboard.',
+                'problem' => 'Supplier files lived in folders and email threads. Supply Chain could not see what Legal was waiting for, and Legal had no single record to review documents against or to defend a decision later.',
+                'role' => 'Full-stack development and interface design: the supplier record, document uploads and versions, the review and approval workflow, roles and permissions, and the glass dashboard UI in English and Arabic.',
+                'challenge' => 'Modelling a legal workflow — draft, legal review, final approval, returned, rejected — where every decision keeps its reason, replaced files become superseded versions and nothing is ever deleted, while each role only sees the actions meant for it.',
+                'result' => 'One trustworthy record per supplier: Supply Chain registers suppliers and uploads documents, suppliers can fill their own form from a secure expiring link, and Legal accepts or rejects each document and approves in two levels — all in a light glassy dashboard that works fully in English and Arabic.',
+            ],
+            [
                 'title' => 'Employee & Visitor ID Cards',
                 'type' => 'Work',
                 'color' => '#4dc3ff',
