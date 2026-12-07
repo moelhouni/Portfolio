@@ -57,7 +57,7 @@ class PortfolioTest extends TestCase
         Project::first()->update(['summary' => 'Edited by admin']);
         $this->seed();
 
-        $this->assertSame(8, Project::count());
+        $this->assertSame(9, Project::count());
         $this->assertDatabaseHas('projects', ['summary' => 'Edited by admin']);
         $this->assertSame(1, User::count());
     }
