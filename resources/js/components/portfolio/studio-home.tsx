@@ -289,7 +289,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 });
                 pages.slice(0, -1).forEach((pg) =>
                     book
-                        .to(pg, {
+                        .to(pg.querySelector('.st-page-r'), {
                             rotateY: rtl ? 180 : -180,
                             ease: 'power1.inOut',
                             duration: 1,
@@ -299,7 +299,8 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                             { opacity: 0.85, duration: 0.5, ease: 'none' },
                             '<',
                         )
-                        .set(pg, { visibility: 'hidden' }),
+                        .set(pg, { visibility: 'hidden' })
+                        .to({}, { duration: 0.25 }),
                 );
             }
 
@@ -422,7 +423,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
             >
                 <a href="#top" onClick={go('#top')} className="st-logo">
                     <Mark size={26} />
-                    {s.roles[0]}
+                    {ar ? 'محمد الهوني' : 'M. Elhouni'}
                 </a>
                 <div className="st-links">
                     <a href="#work" onClick={go('#work')}>
@@ -462,9 +463,6 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 <div className="st-hero-text">
                     <p className="st-avail fade">
                         <i /> {s.roles[1]}
-                    </p>
-                    <p className="st-kicker fade">
-                        <i /> {s.kicker}
                     </p>
                     <h1 className="st-h1">
                         <span className="ln">
@@ -594,19 +592,14 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
 
                 <div className="st-hwrap">
                     <div className="st-cases">
-                        {cases.map((p) => {
+                        {cases.map((p, k) => {
                             const i = projects.indexOf(p);
                             return (
                                 <article key={p.id} className="st-case">
-                                    <div className="st-case-inner">
-                                        <span
-                                            className="st-case-shade"
-                                            aria-hidden
-                                        />
+                                    <div className="st-page st-page-l">
                                         <div className="st-case-text">
                                             <span className="st-case-n">
-                                                {String(i + 1).padStart(2, '0')}{' '}
-                                                · {t.type[p.type] ?? p.type}
+                                                {t.type[p.type] ?? p.type}
                                             </span>
                                             <h3>{name(p)}</h3>
                                             <p>{text(p)}</p>
@@ -628,20 +621,34 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                                                 </span>
                                             </button>
                                         </div>
+                                        <span className="st-folio">
+                                            {k * 2 + 1}
+                                        </span>
+                                    </div>
+                                    <div className="st-page st-page-r">
                                         <button
                                             type="button"
-                                            className="st-case-art"
+                                            className="st-face st-case-art"
                                             onClick={() => setOpen(i)}
                                             aria-label={p.title}
                                         >
-                                            <span
-                                                className="grid"
-                                                aria-hidden
-                                            />
                                             <span className="orb" aria-hidden />
                                             <b>{initials(p.title)}</b>
                                             <Mark size={30} className="mark" />
+                                            <span className="st-folio">
+                                                {k * 2 + 2} / {cases.length * 2}
+                                            </span>
                                         </button>
+                                        <span
+                                            className="st-face st-back"
+                                            aria-hidden
+                                        >
+                                            <Mark size={54} />
+                                        </span>
+                                        <span
+                                            className="st-case-shade"
+                                            aria-hidden
+                                        />
                                     </div>
                                 </article>
                             );
@@ -778,9 +785,6 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
 
                 <p className="st-giant" dir="ltr" aria-hidden>
                     {split('DETCHH')}
-                    <svg viewBox="0 0 24 24" className="st-spark">
-                        <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" />
-                    </svg>
                 </p>
                 <footer className="st-foot">
                     <span>
