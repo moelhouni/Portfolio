@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import EditorialHome from '@/components/portfolio/editorial-home';
+import StudioHome from '@/components/portfolio/studio-home';
 import type { Lang } from '@/components/portfolio/i18n';
 import type { Project } from '@/types/project';
 
@@ -26,7 +26,7 @@ export default function Home({ projects }: { projects: Project[] }) {
 
     // re-mounting on a language change replays the entrance animations in the new language
     return (
-        <EditorialHome
+        <StudioHome
             key={lang}
             projects={projects}
             lang={lang}
