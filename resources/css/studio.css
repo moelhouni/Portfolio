@@ -2061,3 +2061,23 @@
     inset-inline-end: auto;
     inset-inline-start: 28px;
 }
+/* no flicker: only the turning page is 3D; the spread itself stays flat so the turned page always draws on top */
+@media (min-width: 961px) {
+    .st-cases,
+    .st-case {
+        transform-style: flat;
+    }
+    .st-case {
+        perspective: 2600px;
+    }
+    .st-page-r {
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+}
+.st-page-mark {
+    position: absolute;
+    top: 26px;
+    inset-inline-start: 28px;
+    color: rgba(246, 231, 231, 0.85);
+}

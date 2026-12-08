@@ -409,6 +409,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                         <span aria-hidden>{ar ? '↖' : '↗'}</span>
                     </button>
                 </div>
+                <Mark size={30} className="st-page-mark" />
                 <span className="st-folio">{k * 2 + 1}</span>
             </>
         );
