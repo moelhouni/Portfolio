@@ -1978,3 +1978,69 @@
 .st-giant:hover {
     --glow: 1;
 }
+
+/* ---------- phones: the book becomes a swipeable deck of single cards ---------- */
+@media (max-width: 960px) {
+    .st-hwrap {
+        height: auto;
+        display: block;
+    }
+    .st-cases {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 4px 2px 18px;
+        margin-inline: -16px;
+        padding-inline: 16px;
+        scrollbar-width: none;
+    }
+    .st-cases::-webkit-scrollbar {
+        display: none;
+    }
+    .st-case {
+        position: relative;
+        flex: 0 0 84vw;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        scroll-snap-align: center;
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--ink);
+    }
+    .st-page-r {
+        order: -1;
+        position: relative;
+        min-height: 0;
+        height: 170px;
+        border-radius: 0;
+    }
+    .st-page-r .st-case-art b {
+        font-size: 56px;
+    }
+    .st-page-l,
+    .st[dir='rtl'] .st-page-l {
+        padding: 22px 20px 26px;
+        border-radius: 0;
+        background: var(--ink);
+    }
+    .st-page-l .st-folio {
+        display: none;
+    }
+    .st-case h3 {
+        font-size: 26px !important;
+    }
+    .st-case p {
+        font-size: 15px;
+    }
+    .st-case-shade,
+    .st-back {
+        display: none;
+    }
+}
+@media (max-width: 960px) {
+    .st-page-r .st-folio {
+        display: none;
+    }
+}
