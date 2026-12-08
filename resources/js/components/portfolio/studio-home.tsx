@@ -21,7 +21,7 @@ const WHATSAPP = 'https://wa.me/218930202003';
 const EMAIL = 'mailto:moelhouni020@gmail.com';
 
 // burgundy shades used as each project's own colour (cards and the project popup)
-const WINES = ['#8f1a1a', '#a3241c', '#6e1212', '#b8322a', '#7c1515'];
+const WINES = ['#7a0a0a', '#8a0303', '#5a0505', '#9b0b16', '#6b0505'];
 
 // set once the intro has played in this page load; a language switch re-mounts the page but skips it
 let introDone = false;
@@ -248,46 +248,42 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                     ease: 'none',
                     scrollTrigger: {
                         trigger: '.st-statement',
-                        start: 'top 75%',
-                        end: 'bottom 45%',
+                        start: 'top 85%',
+                        end: 'bottom 80%',
                         scrub: true,
                     },
                 },
             );
 
-            // services: the section holds while each row takes its turn
-            const rows = gsap.utils.toArray<HTMLElement>('.st-svc-row');
-            ScrollTrigger.create({
-                trigger: '.st-services',
-                start: 'top top',
-                end: () => `+=${rows.length * window.innerHeight * 0.55}`,
-                pin: '.st-services-pin',
-                onUpdate: (st) =>
-                    setActive(
-                        Math.min(
-                            rows.length - 1,
-                            Math.floor(st.progress * rows.length),
-                        ),
-                    ),
-            });
+            // services: no pinning — each row lights up when it reaches the middle of the screen
+            gsap.utils.toArray<HTMLElement>('.st-svc-row').forEach((row, i) =>
+                ScrollTrigger.create({
+                    trigger: row,
+                    start: 'top 62%',
+                    end: 'bottom 38%',
+                    onToggle: (st) => st.isActive && setActive(i),
+                }),
+            );
 
-            // case cards: each one shrinks a little as the next slides over it
-            gsap.utils
-                .toArray<HTMLElement>('.st-case')
-                .forEach((card, i, all) => {
-                    if (i === all.length - 1) return;
-                    gsap.to(card.querySelector('.st-case-inner'), {
-                        scale: 0.92,
-                        filter: 'brightness(0.6)',
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: all[i + 1],
-                            start: 'top 60%',
-                            end: 'top 14%',
-                            scrub: true,
-                        },
-                    });
+            // selected work: the section holds while the cards slide sideways
+            const track = document.querySelector<HTMLElement>('.st-cases');
+            const rtl = document.documentElement.dir === 'rtl';
+            if (track && window.innerWidth > 960) {
+                const dist = () =>
+                    Math.max(0, track.scrollWidth - track.clientWidth);
+                gsap.to(track, {
+                    x: () => (rtl ? dist() : -dist()),
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.st-hwrap',
+                        start: 'top top',
+                        end: () => `+=${dist()}`,
+                        pin: true,
+                        scrub: 0.8,
+                        invalidateOnRefresh: true,
+                    },
                 });
+            }
 
             // numbers count up
             gsap.utils
@@ -369,9 +365,9 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                                     x2="1"
                                     y2="1"
                                 >
-                                    <stop offset="0" stopColor="#2a0707" />
-                                    <stop offset="0.55" stopColor="#6e1111" />
-                                    <stop offset="1" stopColor="#a3241c" />
+                                    <stop offset="0" stopColor="#1f0202" />
+                                    <stop offset="0.55" stopColor="#5a0505" />
+                                    <stop offset="1" stopColor="#8a0303" />
                                 </linearGradient>
                             </defs>
                             <path className="st-wave" fill="url(#st-wine)" />
@@ -523,6 +519,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                         </span>
                     ))}
                 </p>
+                <p className="st-label st-stack-label">{s.stackLabel}</p>
                 <div className="st-marquee" dir="ltr" aria-label={t.workedWith}>
                     <div className="st-marquee-track">
                         {[...STACK, ...STACK].map((name, i) => (
@@ -572,58 +569,57 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                     <p>{s.workLead}</p>
                 </div>
 
-                <div className="st-cases">
-                    {cases.map((p) => {
-                        const i = projects.indexOf(p);
-                        return (
-                            <article
-                                key={p.id}
-                                className="st-case"
-                                style={{
-                                    top: `calc(11vh + ${cases.indexOf(p) * 18}px)`,
-                                }}
-                            >
-                                <div className="st-case-inner">
-                                    <div className="st-case-text">
-                                        <span className="st-case-n">
-                                            {String(i + 1).padStart(2, '0')} ·{' '}
-                                            {t.type[p.type] ?? p.type}
-                                        </span>
-                                        <h3>{p.title}</h3>
-                                        <p>{text(p)}</p>
-                                        <ul>
-                                            {(p.stack ?? [])
-                                                .slice(0, 5)
-                                                .map((x) => (
-                                                    <li key={x}>{x}</li>
-                                                ))}
-                                        </ul>
+                <div className="st-hwrap">
+                    <div className="st-cases">
+                        {cases.map((p) => {
+                            const i = projects.indexOf(p);
+                            return (
+                                <article key={p.id} className="st-case">
+                                    <div className="st-case-inner">
+                                        <div className="st-case-text">
+                                            <span className="st-case-n">
+                                                {String(i + 1).padStart(2, '0')}{' '}
+                                                · {t.type[p.type] ?? p.type}
+                                            </span>
+                                            <h3>{p.title}</h3>
+                                            <p>{text(p)}</p>
+                                            <ul>
+                                                {(p.stack ?? [])
+                                                    .slice(0, 5)
+                                                    .map((x) => (
+                                                        <li key={x}>{x}</li>
+                                                    ))}
+                                            </ul>
+                                            <button
+                                                type="button"
+                                                className="st-btn st-btn-wine"
+                                                onClick={() => setOpen(i)}
+                                            >
+                                                {s.viewCase}
+                                                <span aria-hidden>
+                                                    {ar ? '↖' : '↗'}
+                                                </span>
+                                            </button>
+                                        </div>
                                         <button
                                             type="button"
-                                            className="st-btn st-btn-wine"
+                                            className="st-case-art"
                                             onClick={() => setOpen(i)}
+                                            aria-label={p.title}
                                         >
-                                            {s.viewCase}
-                                            <span aria-hidden>
-                                                {ar ? '↖' : '↗'}
-                                            </span>
+                                            <span
+                                                className="grid"
+                                                aria-hidden
+                                            />
+                                            <span className="orb" aria-hidden />
+                                            <b>{initials(p.title)}</b>
+                                            <Mark size={30} className="mark" />
                                         </button>
                                     </div>
-                                    <button
-                                        type="button"
-                                        className="st-case-art"
-                                        onClick={() => setOpen(i)}
-                                        aria-label={p.title}
-                                    >
-                                        <span className="grid" aria-hidden />
-                                        <span className="orb" aria-hidden />
-                                        <b>{initials(p.title)}</b>
-                                        <Mark size={30} className="mark" />
-                                    </button>
-                                </div>
-                            </article>
-                        );
-                    })}
+                                </article>
+                            );
+                        })}
+                    </div>
                 </div>
 
                 <div className="st-all st-reveal">

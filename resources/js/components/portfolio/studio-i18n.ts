@@ -18,6 +18,7 @@ type Studio = {
     journeyTitle: [string, string];
     contactTitle: [string, string];
     contactLead: string;
+    stackLabel: string;
     email: string;
     loading: string;
 };
@@ -46,6 +47,7 @@ export const STUDIO: Record<Lang, Studio> = {
         numbersTitle: ['Built with care.', 'Shipped to real teams.'],
         journeyTitle: ['The road', 'so far.'],
         contactTitle: ['Let’s build', 'something.'],
+        stackLabel: 'Languages & tools I work with',
         contactLead:
             'Have a project or a role in mind? Send a message — I usually reply within a day.',
         email: 'Email me',
@@ -74,6 +76,7 @@ export const STUDIO: Record<Lang, Studio> = {
         numbersTitle: ['مبنية بعناية.', 'وتعمل لدى فرق حقيقية.'],
         journeyTitle: ['المسيرة', 'حتى الآن.'],
         contactTitle: ['لنبنِ', 'شيئاً معاً.'],
+        stackLabel: 'اللغات والأدوات التي أعمل بها',
         contactLead: 'عندك مشروع أو فرصة عمل؟ أرسل رسالة — عادةً أرد خلال يوم.',
         email: 'راسلني بالبريد',
         loading: 'جارٍ التحميل',
