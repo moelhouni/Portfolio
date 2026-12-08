@@ -348,22 +348,20 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 },
             });
 
-            // ...and fills with colour, letter by letter, as you scroll down to it
-            gsap.utils.toArray<HTMLElement>('.st-giant .c').forEach((c, k) =>
-                gsap.fromTo(
-                    c,
-                    { '--fill': 0 },
-                    {
-                        '--fill': 1,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: '.st-giant',
-                            start: `top ${85 - k * 4}%`,
-                            end: `bottom ${80 - k * 4}%`,
-                            scrub: 0.5,
-                        },
+            // ...and fills like a rising level: full at the very bottom of the page, draining as you scroll back up
+            gsap.fromTo(
+                '.st-giant',
+                { '--fill': 0 },
+                {
+                    '--fill': 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.st-giant',
+                        start: 'top bottom',
+                        end: 'max',
+                        scrub: true,
                     },
-                ),
+                },
             );
         }, root);
 
@@ -518,10 +516,10 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 <div className="st-show fade">
                     <div className="st-device">
                         <div className="st-browser">
-                            <span className="dots">
-                                <i />
-                                <i />
-                                <i />
+                            <span className="dots" dir="ltr">
+                                <i className="close">×</i>
+                                <i className="min">−</i>
+                                <i className="max">+</i>
                             </span>
                             <span className="url">{SHOWCASE[shot].label}</span>
                         </div>
@@ -807,7 +805,6 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
 
                 <p className="st-giant" dir="ltr" aria-hidden>
                     {split('DETCHH')}
-                    <i className="st-dot" />
                 </p>
                 <footer className="st-foot">
                     <span>
