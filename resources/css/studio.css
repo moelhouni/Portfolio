@@ -2044,3 +2044,20 @@
         display: none;
     }
 }
+/* back of a turning page = the next spread's left page, so it lands without a jump */
+.st-back {
+    display: flex;
+    align-items: center;
+    place-items: initial;
+    padding: 48px 52px;
+    color: var(--text);
+    background: linear-gradient(90deg, var(--ink) 80%, #1c0707 100%);
+    text-align: start;
+}
+.st[dir='rtl'] .st-back {
+    background: linear-gradient(270deg, var(--ink) 80%, #1c0707 100%);
+}
+.st-back .st-folio {
+    inset-inline-end: auto;
+    inset-inline-start: 28px;
+}

@@ -296,8 +296,13 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                         })
                         .to(
                             pg.querySelector('.st-case-shade'),
-                            { opacity: 0.85, duration: 0.5, ease: 'none' },
+                            { opacity: 0.6, duration: 0.5, ease: 'none' },
                             '<',
+                        )
+                        .to(
+                            pg.querySelector('.st-case-shade'),
+                            { opacity: 0, duration: 0.5, ease: 'none' },
+                            '-=0.5',
                         )
                         .set(pg, { visibility: 'hidden' })
                         .to({}, { duration: 0.25 }),
@@ -378,6 +383,36 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 {c === ' ' ? ' ' : c}
             </span>
         ));
+
+    // the words side of a spread; the back of each turning page shows the next one, so it lands seamlessly
+    const leftPage = (p: Project, k: number) => {
+        const i = projects.indexOf(p);
+        return (
+            <>
+                <div className="st-case-text">
+                    <span className="st-case-n">
+                        {t.type[p.type] ?? p.type}
+                    </span>
+                    <h3>{name(p)}</h3>
+                    <p>{text(p)}</p>
+                    <ul>
+                        {(p.stack ?? []).slice(0, 5).map((x) => (
+                            <li key={x}>{x}</li>
+                        ))}
+                    </ul>
+                    <button
+                        type="button"
+                        className="st-btn st-btn-wine"
+                        onClick={() => setOpen(i)}
+                    >
+                        {s.viewCase}
+                        <span aria-hidden>{ar ? '↖' : '↗'}</span>
+                    </button>
+                </div>
+                <span className="st-folio">{k * 2 + 1}</span>
+            </>
+        );
+    };
 
     return (
         <div ref={root} className="st" lang={lang} dir={ar ? 'rtl' : 'ltr'}>
@@ -617,33 +652,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                             return (
                                 <article key={p.id} className="st-case">
                                     <div className="st-page st-page-l">
-                                        <div className="st-case-text">
-                                            <span className="st-case-n">
-                                                {t.type[p.type] ?? p.type}
-                                            </span>
-                                            <h3>{name(p)}</h3>
-                                            <p>{text(p)}</p>
-                                            <ul>
-                                                {(p.stack ?? [])
-                                                    .slice(0, 5)
-                                                    .map((x) => (
-                                                        <li key={x}>{x}</li>
-                                                    ))}
-                                            </ul>
-                                            <button
-                                                type="button"
-                                                className="st-btn st-btn-wine"
-                                                onClick={() => setOpen(i)}
-                                            >
-                                                {s.viewCase}
-                                                <span aria-hidden>
-                                                    {ar ? '↖' : '↗'}
-                                                </span>
-                                            </button>
-                                        </div>
-                                        <span className="st-folio">
-                                            {k * 2 + 1}
-                                        </span>
+                                        {leftPage(p, k)}
                                     </div>
                                     <div className="st-page st-page-r">
                                         <button
@@ -663,7 +672,8 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                                             className="st-face st-back"
                                             aria-hidden
                                         >
-                                            <Mark size={54} />
+                                            {cases[k + 1] &&
+                                                leftPage(cases[k + 1], k + 1)}
                                         </span>
                                         <span
                                             className="st-case-shade"
