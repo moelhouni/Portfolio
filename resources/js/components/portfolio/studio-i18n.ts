@@ -34,11 +34,11 @@ export const STUDIO: Record<Lang, Studio> = {
         talk: 'Let’s talk',
         kicker: 'Software engineer · Benghazi, Libya',
         hero: ['Software products', 'by design.'],
-        lead: 'I design and build the systems teams rely on every day، clear on the surface, solid underneath.',
+        lead: 'I design and build the systems teams rely on every day, clear on the surface, solid underneath.',
         seeWork: 'See the work',
         scroll: 'Scroll',
         statement:
-            'I turn everyday processes into software people actually enjoy using، where design, product and engineering meet, owned end to end by one person.',
+            'I turn everyday processes into software people actually enjoy using, where design, product and engineering meet, owned end to end by one person.',
         servicesTitle: ['Four disciplines.', 'One engineer.'],
         workTitle: ['Selected', 'work.'],
         workLead: 'A few of the systems I have designed and built.',
@@ -49,7 +49,7 @@ export const STUDIO: Record<Lang, Studio> = {
         contactTitle: ['Let’s build', 'something.'],
         roles: ['Software Engineer', 'Available for freelance & part-time'],
         contactLead:
-            'Have a project or a role in mind? Send a message، I usually reply within a day.',
+            'Have a project or a role in mind? Send a message, I usually reply within a day.',
         email: 'Email me',
         loading: 'Loading',
     },

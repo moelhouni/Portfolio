@@ -49,6 +49,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
     const ar = lang === 'ar';
     const root = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState<number | null>(null);
+    const [showAll, setShowAll] = useState(false);
     const [intro, setIntro] = useState(() => !introDone);
     const [active, setActive] = useState(0);
     const [light, setLight] = useState(false);
@@ -268,24 +269,38 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 }),
             );
 
-            // selected work: the section holds while the cards slide sideways
-            const track = document.querySelector<HTMLElement>('.st-cases');
+            // selected work: an open book. The section holds and each page turns over to show the next
+            const pages = gsap.utils.toArray<HTMLElement>('.st-case');
             const rtl = document.documentElement.dir === 'rtl';
-            if (track && window.innerWidth > 960) {
-                const dist = () =>
-                    Math.max(0, track.scrollWidth - track.clientWidth);
-                gsap.to(track, {
-                    x: () => (rtl ? dist() : -dist()),
-                    ease: 'none',
+            if (pages.length > 1 && window.innerWidth > 960) {
+                pages.forEach((pg, k) =>
+                    gsap.set(pg, { zIndex: pages.length - k }),
+                );
+                const book = gsap.timeline({
                     scrollTrigger: {
                         trigger: '.st-hwrap',
                         start: 'top top',
-                        end: () => `+=${dist()}`,
+                        end: () =>
+                            `+=${(pages.length - 1) * window.innerHeight}`,
                         pin: true,
                         scrub: 0.8,
                         invalidateOnRefresh: true,
                     },
                 });
+                pages.slice(0, -1).forEach((pg) =>
+                    book
+                        .to(pg, {
+                            rotateY: rtl ? 180 : -180,
+                            ease: 'power1.inOut',
+                            duration: 1,
+                        })
+                        .to(
+                            pg.querySelector('.st-case-shade'),
+                            { opacity: 0.85, duration: 0.5, ease: 'none' },
+                            '<',
+                        )
+                        .set(pg, { visibility: 'hidden' }),
+                );
             }
 
             // numbers count up
@@ -407,13 +422,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
             >
                 <a href="#top" onClick={go('#top')} className="st-logo">
                     <Mark size={26} />
-                    <span className="st-flip" aria-label={s.roles.join(' · ')}>
-                        <span className="st-flip-track">
-                            {[...s.roles, s.roles[0]].map((x, k) => (
-                                <span key={k}>{x}</span>
-                            ))}
-                        </span>
-                    </span>
+                    {s.roles[0]}
                 </a>
                 <div className="st-links">
                     <a href="#work" onClick={go('#work')}>
@@ -451,6 +460,9 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
             <header id="top" className="st-hero">
                 <div className="st-glow" aria-hidden />
                 <div className="st-hero-text">
+                    <p className="st-avail fade">
+                        <i /> {s.roles[1]}
+                    </p>
                     <p className="st-kicker fade">
                         <i /> {s.kicker}
                     </p>
@@ -587,6 +599,10 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                             return (
                                 <article key={p.id} className="st-case">
                                     <div className="st-case-inner">
+                                        <span
+                                            className="st-case-shade"
+                                            aria-hidden
+                                        />
                                         <div className="st-case-text">
                                             <span className="st-case-n">
                                                 {String(i + 1).padStart(2, '0')}{' '}
@@ -633,30 +649,52 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                     </div>
                 </div>
 
-                <div className="st-all st-reveal">
+                <div className="st-all">
                     <h3>{s.allTitle}</h3>
-                    <ul>
-                        {projects.map((p, i) => (
-                            <li key={p.id}>
+                    <div className="st-grid">
+                        {projects
+                            .slice(0, showAll ? projects.length : 3)
+                            .map((p, i) => (
                                 <button
                                     type="button"
+                                    key={p.id}
+                                    className="st-tile"
                                     onClick={() => setOpen(i)}
                                 >
-                                    <span
-                                        className="badge"
-                                        style={{ background: p.color }}
-                                    >
-                                        {initials(p.title)}
+                                    <span className="st-tile-media">
+                                        <span className="grid" aria-hidden />
+                                        <b>{initials(p.title)}</b>
+                                        <span className="st-tile-open">
+                                            {s.viewCase}
+                                        </span>
                                     </span>
-                                    <b>{name(p)}</b>
-                                    <em>{text(p)}</em>
-                                    <span className="go" aria-hidden>
-                                        {ar ? '↖' : '↗'}
+                                    <span className="st-tile-meta">
+                                        <b dir="ltr">{name(p)}</b>
+                                        <span>{t.type[p.type] ?? p.type}</span>
+                                    </span>
+                                    <span className="st-tile-sum">
+                                        {text(p)}
                                     </span>
                                 </button>
-                            </li>
-                        ))}
-                    </ul>
+                            ))}
+                    </div>
+                    {projects.length > 3 && (
+                        <div className="st-more">
+                            <button
+                                type="button"
+                                className="st-btn st-btn-wine"
+                                onClick={() => {
+                                    setShowAll((v) => !v);
+                                    window.setTimeout(
+                                        () => ScrollTrigger.refresh(),
+                                        60,
+                                    );
+                                }}
+                            >
+                                {showAll ? t.showLess : t.viewAll}
+                            </button>
+                        </div>
+                    )}
                 </div>
             </section>
 

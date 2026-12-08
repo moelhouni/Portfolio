@@ -1366,3 +1366,176 @@
         animation: none;
     }
 }
+
+/* ---------- round 5: the work book + every project cards ---------- */
+@media (min-width: 961px) {
+    .st-hwrap {
+        perspective: 2600px;
+    }
+    .st-cases {
+        position: relative;
+        display: block;
+        width: min(1080px, 88vw);
+        height: 72vh;
+        margin-inline: auto;
+        transform-style: preserve-3d;
+    }
+    .st-case {
+        position: absolute;
+        inset: 0;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+    }
+    .st[dir='rtl'] .st-case {
+        transform-origin: right center;
+    }
+    .st-case-inner {
+        height: 100%;
+        min-height: 0;
+    }
+    /* the spine: a soft fold down the binding edge */
+    .st-cases::before {
+        content: '';
+        position: absolute;
+        inset-block: 4%;
+        inset-inline-start: -14px;
+        width: 14px;
+        border-radius: 8px 0 0 8px;
+        background: linear-gradient(90deg, #2e0303, #5a0505);
+        box-shadow: 0 30px 60px -30px rgba(11, 5, 5, 0.6);
+    }
+}
+.st-case-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), transparent 70%);
+}
+.st-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+.st-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--ink);
+    text-align: start;
+    cursor: pointer;
+}
+.st-tile-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--grad-deep);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-tile-media .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+.st-tile-media b {
+    position: relative;
+    font-size: clamp(48px, 6vw, 84px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: #f6e7e7;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-tile-open {
+    position: absolute;
+    inset-inline-end: 16px;
+    bottom: 16px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--wine);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: 0.35s;
+}
+.st-tile:hover .st-tile-media {
+    transform: translateY(-6px);
+}
+.st-tile:hover .st-tile-media b {
+    transform: scale(1.08);
+}
+.st-tile:hover .st-tile-open {
+    opacity: 1;
+    transform: none;
+}
+.st-tile-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+}
+.st-tile-meta b {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+.st-tile-meta span {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+}
+.st-tile-sum {
+    color: #6e5a55;
+    font-size: 15px;
+    line-height: 1.55;
+}
+.st-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 44px;
+}
+@media (max-width: 960px) {
+    .st-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* availability pill in the hero, with a live dot */
+.st-avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 8px 16px;
+    border-radius: 99px;
+    border: 1px solid rgba(193, 18, 31, 0.35);
+    background: rgba(138, 3, 3, 0.12);
+    font-size: 14px;
+    font-weight: 500;
+}
+.st-avail i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e0303a;
+    box-shadow: 0 0 0 0 rgba(224, 48, 58, 0.6);
+    animation: st-ping 1.8s ease-out infinite;
+}
+@keyframes st-ping {
+    to {
+        box-shadow: 0 0 0 10px rgba(224, 48, 58, 0);
+    }
+}
