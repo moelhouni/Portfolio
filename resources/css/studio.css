@@ -20,13 +20,13 @@
 
     background: var(--ink);
     color: var(--text);
-    font-family: 'Inter Tight', Inter, system-ui, sans-serif;
+    font-family: 'Geist', Inter, system-ui, sans-serif;
     font-weight: 400;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 .st[dir='rtl'] {
-    font-family: 'IBM Plex Sans Arabic', 'Inter Tight', sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'Geist', sans-serif;
 }
 .st a {
     color: inherit;
@@ -1217,5 +1217,152 @@
     }
     .st-svc-head {
         position: static;
+    }
+}
+
+/* ---------- round 4 ---------- */
+/* the name never stands still: the red slowly drifts across it */
+.st-grad {
+    background-image: linear-gradient(
+        110deg,
+        #d0202c 0%,
+        #8a0303 25%,
+        #e0303a 50%,
+        #7a0606 75%,
+        #d0202c 100%
+    );
+    background-size: 300% 100%;
+    animation: st-drift 7s linear infinite;
+}
+@keyframes st-drift {
+    to {
+        background-position: -300% 0;
+    }
+}
+/* light bar: keep the button text white so it reads */
+.st-bar .st-btn-wine,
+.st-bar.is-light .st-btn-wine {
+    color: #fff;
+}
+/* role line in the bar: one sits on top of the other and they swap */
+.st-flip {
+    display: inline-block;
+    height: 1.3em;
+    overflow: hidden;
+    line-height: 1.3em;
+}
+.st-flip-track {
+    display: flex;
+    flex-direction: column;
+    animation: st-flip 7s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.st-flip-track span {
+    height: 1.3em;
+    white-space: nowrap;
+}
+.st-flip-track span:nth-child(2) {
+    color: var(--wine);
+}
+@keyframes st-flip {
+    0%,
+    42% {
+        transform: translateY(0);
+    }
+    50%,
+    92% {
+        transform: translateY(-1.3em);
+    }
+    100% {
+        transform: translateY(-2.6em);
+    }
+}
+/* stack label sits close to its strip */
+.st-stack-label {
+    margin: 48px 0 0;
+}
+.st-marquee {
+    margin-top: 20px !important;
+    padding-block: 10px !important;
+}
+/* all projects: a compact grid of tiles instead of a long list */
+.st-all ul {
+    border-top: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+}
+.st-all li button {
+    grid-template-columns: 42px 1fr 20px;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid rgba(11, 5, 5, 0.1);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.5);
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        background 0.3s,
+        box-shadow 0.35s;
+}
+.st-all li button:hover {
+    padding-inline: 16px;
+    background: #fff;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -24px rgba(90, 5, 5, 0.5);
+}
+.st-all em {
+    display: none;
+}
+.st-all b {
+    font-size: 16px;
+}
+/* buttons keep moving: a soft light sweeps across the red ones */
+.st-btn-wine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.st-btn-wine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: st-sweep 3.6s ease-in-out infinite;
+}
+@keyframes st-sweep {
+    60%,
+    100% {
+        transform: translateX(120%);
+    }
+}
+.st-contact .st-btn {
+    animation: st-bob 4s ease-in-out infinite;
+}
+.st-contact .st-btn:nth-child(2) {
+    animation-delay: -1s;
+}
+.st-contact .st-btn:nth-child(3) {
+    animation-delay: -2s;
+}
+.st-contact .st-btn:nth-child(4) {
+    animation-delay: -3s;
+}
+@keyframes st-bob {
+    50% {
+        transform: translateY(-5px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-grad,
+    .st-flip-track,
+    .st-btn-wine::after,
+    .st-contact .st-btn {
+        animation: none;
     }
 }
