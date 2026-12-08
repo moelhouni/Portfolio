@@ -2081,3 +2081,17 @@
     inset-inline-start: 28px;
     color: rgba(246, 231, 231, 0.85);
 }
+/* back of the turning page: black, with the logo in the middle */
+.st-back {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: #8a0303;
+    background: radial-gradient(circle at 50% 50%, #1a0505, #0b0404 70%);
+}
+.st[dir='rtl'] .st-back {
+    background: radial-gradient(circle at 50% 50%, #1a0505, #0b0404 70%);
+}
+.st-back svg {
+    filter: drop-shadow(0 0 24px rgba(193, 18, 31, 0.5));
+}

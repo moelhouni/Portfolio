@@ -304,8 +304,11 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                             { opacity: 0, duration: 0.5, ease: 'none' },
                             '-=0.5',
                         )
+                        // the black logo page rests a moment, then the spread fades into the next one
+                        .to({}, { duration: 0.15 })
+                        .to(pg, { opacity: 0, duration: 0.3, ease: 'none' })
                         .set(pg, { visibility: 'hidden' })
-                        .to({}, { duration: 0.25 }),
+                        .to({}, { duration: 0.15 }),
                 );
             }
 
@@ -673,8 +676,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                                             className="st-face st-back"
                                             aria-hidden
                                         >
-                                            {cases[k + 1] &&
-                                                leftPage(cases[k + 1], k + 1)}
+                                            <Mark size={64} />
                                         </span>
                                         <span
                                             className="st-case-shade"
