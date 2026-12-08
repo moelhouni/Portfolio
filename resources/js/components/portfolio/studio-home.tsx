@@ -12,6 +12,7 @@ import {
     ScrollTrigger,
     useSmoothScroll,
 } from '@/components/portfolio/use-smooth-scroll';
+import { siGithub, siGmail, siWhatsapp } from 'simple-icons';
 import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
 import '../../../css/studio.css';
@@ -19,6 +20,15 @@ import '../../../css/studio.css';
 // WhatsApp chat link: the number is only in the link, never shown on the page
 const WHATSAPP = 'https://wa.me/218930202003';
 const EMAIL = 'mailto:moelhouni020@gmail.com';
+
+// contact logos, all drawn in the button's text colour
+const LINKEDIN =
+    'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
+const ContactIcon = ({ d }: { d: string }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d={d} />
+    </svg>
+);
 
 // burgundy shades used as each project's own colour (cards and the project popup)
 const WINES = ['#7a0a0a', '#8a0303', '#5a0505', '#9b0b16', '#6b0505'];
@@ -796,16 +806,18 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                     <span className="st-grad">{s.contactTitle[1]}</span>
                 </h2>
                 <p className="st-lead st-reveal">{s.contactLead}</p>
-                <div className="st-actions st-reveal">
+                <div className="st-actions st-contact-links st-reveal">
                     <a
                         href={WHATSAPP}
                         target="_blank"
                         rel="noreferrer"
                         className="st-btn st-btn-wine"
                     >
+                        <ContactIcon d={siWhatsapp.path} />
                         {t.whatsapp}
                     </a>
                     <a href={EMAIL} className="st-btn st-btn-ghost">
+                        <ContactIcon d={siGmail.path} />
                         {s.email}
                     </a>
                     <a
@@ -814,6 +826,7 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                         rel="noreferrer"
                         className="st-btn st-btn-ghost"
                     >
+                        <ContactIcon d={LINKEDIN} />
                         LinkedIn
                     </a>
                     <a
@@ -822,6 +835,7 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                         rel="noreferrer"
                         className="st-btn st-btn-ghost"
                     >
+                        <ContactIcon d={siGithub.path} />
                         GitHub
                     </a>
                 </div>

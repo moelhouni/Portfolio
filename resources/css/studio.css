@@ -2096,3 +2096,14 @@
 .st-back svg {
     filter: drop-shadow(0 0 24px rgba(193, 18, 31, 0.5));
 }
+
+/* contact buttons: one white logo before each label */
+.st-contact-links .st-btn {
+    gap: 10px;
+}
+.st-contact-links .st-btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: #fff;
+}
