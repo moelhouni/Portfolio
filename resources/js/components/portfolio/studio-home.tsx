@@ -443,7 +443,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
             >
                 <a href="#top" onClick={go('#top')} className="st-logo">
                     <Mark size={26} />
-                    {ar ? 'محمد الهوني' : 'M. Elhouni'}
+                    DETCHH
                 </a>
                 <div className="st-links">
                     <a href="#work" onClick={go('#work')}>
@@ -754,10 +754,27 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 </h2>
                 <ol>
                     {t.journey.map((j) => (
-                        <li key={j.t} className="st-reveal">
-                            <span className="d">{j.d}</span>
-                            <b>{j.t}</b>
-                            <p>{j.p}</p>
+                        <li
+                            key={j.t}
+                            className="st-reveal"
+                            onPointerMove={(e) => {
+                                const r =
+                                    e.currentTarget.getBoundingClientRect();
+                                e.currentTarget.style.setProperty(
+                                    '--mx',
+                                    `${e.clientX - r.left}px`,
+                                );
+                                e.currentTarget.style.setProperty(
+                                    '--my',
+                                    `${e.clientY - r.top}px`,
+                                );
+                            }}
+                        >
+                            <span className="d">
+                                {j.d.replace(/\s*—\s*/g, ' · ')}
+                            </span>
+                            <b>{j.t.replace(/\s*—\s*/g, ' · ')}</b>
+                            <p>{plain(j.p)}</p>
                         </li>
                     ))}
                 </ol>
@@ -803,14 +820,29 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                     </a>
                 </div>
 
-                <p className="st-giant" dir="ltr" aria-hidden>
+                <p
+                    className="st-giant"
+                    dir="ltr"
+                    aria-hidden
+                    onPointerMove={(e) => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        e.currentTarget.style.setProperty(
+                            '--mx',
+                            `${e.clientX - r.left}px`,
+                        );
+                        e.currentTarget.style.setProperty(
+                            '--my',
+                            `${e.clientY - r.top}px`,
+                        );
+                    }}
+                >
                     {split('DETCHH')}
                 </p>
                 <footer className="st-foot">
+                    <span aria-hidden />
                     <span>
                         © {new Date().getFullYear()} {t.copyright}
                     </span>
-                    <span>{t.place}</span>
                     <a href="#top" onClick={go('#top')}>
                         {t.backToTop} {ar ? '↑' : '↑'}
                     </a>
