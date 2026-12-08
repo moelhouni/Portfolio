@@ -1830,3 +1830,151 @@
 .st-browser:hover .dots i {
     color: rgba(0, 0, 0, 0.55);
 }
+/* DETCHH: a soft light sweeps across it, like the red buttons */
+.st-giant {
+    background-image:
+        linear-gradient(
+            to top,
+            transparent calc(var(--fill) * 100%),
+            rgba(24, 6, 6, 0.9) calc(var(--fill) * 100%)
+        ),
+        linear-gradient(
+            100deg,
+            transparent 42%,
+            rgba(255, 220, 220, 0.45) 50%,
+            transparent 58%
+        ),
+        var(--grad);
+    background-size:
+        100% 100%,
+        250% 100%,
+        100% 100%;
+    background-repeat: no-repeat;
+    animation: st-giant-sweep 4.5s ease-in-out infinite;
+}
+@keyframes st-giant-sweep {
+    from {
+        background-position:
+            0 0,
+            150% 0,
+            0 0;
+    }
+    70%,
+    to {
+        background-position:
+            0 0,
+            -60% 0,
+            0 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-giant {
+        animation: none;
+    }
+}
+/* the sweep keeps going, one pass after another */
+.st-giant {
+    animation: st-giant-loop 2.8s linear infinite;
+}
+@keyframes st-giant-loop {
+    from {
+        background-position:
+            0 0,
+            160% 0,
+            0 0;
+    }
+    to {
+        background-position:
+            0 0,
+            -60% 0,
+            0 0;
+    }
+}
+/* back to top: soft light text with a red line growing under it */
+.st-foot a {
+    position: relative;
+}
+.st-foot a::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-foot a:hover {
+    color: #f6e7e7;
+}
+.st-foot a:hover::after {
+    transform: scaleX(1);
+}
+/* journey cards: a red light follows the mouse, and the edge lights up */
+.st-journey li {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        border-color 0.4s,
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-journey li::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(193, 18, 31, 0.28),
+        transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+.st-journey li:hover {
+    border-color: rgba(193, 18, 31, 0.45);
+    transform: translateY(-4px);
+}
+.st-journey li:hover::before {
+    opacity: 1;
+}
+/* footer: copyright sits right in the middle */
+.st-foot {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+.st-foot > a {
+    justify-self: end;
+}
+/* DETCHH: no automatic sweep; a white light sits under the mouse instead */
+.st-giant {
+    --glow: 0;
+    animation: none;
+    background-image:
+        linear-gradient(
+            to top,
+            transparent calc(var(--fill) * 100%),
+            rgba(24, 6, 6, 0.9) calc(var(--fill) * 100%)
+        ),
+        radial-gradient(
+            calc(var(--glow) * 16vw) circle at var(--mx, 50%) var(--my, 50%),
+            rgba(255, 240, 240, 0.95),
+            rgba(255, 200, 200, 0.4) 45%,
+            transparent 100%
+        ),
+        var(--grad);
+    background-size: 100% 100%;
+    background-position: 0 0;
+    transition: --glow 0.4s;
+}
+@property --glow {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+.st-giant:hover {
+    --glow: 1;
+}
