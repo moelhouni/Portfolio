@@ -1,0 +1,883 @@
+import { Head } from '@inertiajs/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { STACK } from '@/components/portfolio/data';
+import { DICT } from '@/components/portfolio/i18n';
+import type { Lang } from '@/components/portfolio/i18n';
+import ProjectModal from '@/components/portfolio/project-modal';
+import { StackLogo } from '@/components/portfolio/stack-logos';
+import { Mark } from '@/components/portfolio/brand';
+import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
+import {
+    gsap,
+    ScrollTrigger,
+    useSmoothScroll,
+} from '@/components/portfolio/use-smooth-scroll';
+import { siGithub, siGmail, siWhatsapp } from 'simple-icons';
+import type { Project } from '@/types/project';
+import '../../../css/portfolio.css';
+import '../../../css/studio.css';
+
+// WhatsApp chat link: the number is only in the link, never shown on the page
+const WHATSAPP = 'https://wa.me/218930202003';
+const EMAIL = 'mailto:moelhouni020@gmail.com';
+
+// contact logos, all drawn in the button's text colour
+const LINKEDIN =
+    'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
+const ContactIcon = ({ d }: { d: string }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d={d} />
+    </svg>
+);
+
+// burgundy shades used as each project's own colour (cards and the project popup)
+const WINES = ['#7a0a0a', '#8a0303', '#5a0505', '#9b0b16', '#6b0505'];
+
+// set once the intro has played in this page load; a language switch re-mounts the page but skips it
+let introDone = false;
+
+const initials = (t: string) =>
+    t
+        .split(/\s+/)
+        .filter((w) => /\w/.test(w))
+        .map((w) => w[0])
+        .join('')
+        .slice(0, 3);
+
+type Props = { projects: Project[]; lang: Lang };
+
+type Lenis = {
+    scrollTo: (t: string | number, o?: object) => void;
+    on: (e: string, f: () => void) => () => void;
+};
+const lenis = () => (window as unknown as { lenis?: Lenis }).lenis;
+
+export default function StudioHome({ projects: raw, lang }: Props) {
+    useSmoothScroll();
+    const s = STUDIO[lang];
+    const t = DICT[lang];
+    const ar = lang === 'ar';
+    const root = useRef<HTMLDivElement>(null);
+    const [open, setOpen] = useState<number | null>(null);
+    const [showAll, setShowAll] = useState(false);
+    const [intro, setIntro] = useState(() => !introDone);
+    const [active, setActive] = useState(0);
+    const [light, setLight] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    const projects = useMemo(
+        () => raw.map((p, i) => ({ ...p, color: WINES[i % WINES.length] })),
+        [raw],
+    );
+    // projects with a screenshot are shown as large stacked cards, the rest in a list
+    const cases = projects.filter(
+        (p) => p.featured || p.title === 'O3 Suppliers',
+    );
+    const [shot, setShot] = useState(0);
+    useEffect(() => {
+        const id = window.setInterval(
+            () => setShot((n) => (n + 1) % SHOWCASE.length),
+            3800,
+        );
+        return () => window.clearInterval(id);
+    }, []);
+    const work = projects.filter((p) => p.type === 'Work').length;
+    // em dashes read as machine-written: swap them for plain punctuation
+    const plain = (v: string) => v.replace(/\s*—\s*/g, ar ? '، ' : ', ');
+    const text = (p: Project) => plain((ar && p.summary_ar) || p.summary);
+    const name = (p: Project) => p.title.replace(/\s*—\s*/g, ' · ');
+
+    const go = (id: string) => (e: React.MouseEvent) => {
+        e.preventDefault();
+        lenis()?.scrollTo(id, { offset: id === '#top' ? 0 : -80 });
+    };
+
+    // the floating bar switches to its light style over light sections
+    useEffect(() => {
+        const onScroll = () => {
+            setScrolled(window.scrollY > 30);
+            setLight(
+                [...document.querySelectorAll('.st-light')].some((el) => {
+                    const r = el.getBoundingClientRect();
+                    return r.top <= 44 && r.bottom >= 44;
+                }),
+            );
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        const off = lenis()?.on('scroll', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            off?.();
+        };
+    }, []);
+
+    // intro: a burgundy wave rises, the name is written, then the curtain lifts away
+    useEffect(() => {
+        if (!intro) return;
+        const ctx = gsap.context(() => {
+            const counter = { v: 0 };
+            const num = document.querySelector<HTMLElement>('.st-intro-num');
+            gsap.timeline({
+                onComplete: () => {
+                    introDone = true;
+                    setIntro(false);
+                },
+            })
+                .to(counter, {
+                    v: 100,
+                    duration: 2.3,
+                    ease: 'power2.inOut',
+                    onUpdate: () =>
+                        num &&
+                        (num.textContent = String(
+                            Math.round(counter.v),
+                        ).padStart(3, '0')),
+                })
+                .fromTo(
+                    '.st-wave',
+                    { attr: { d: 'M0 100 Q50 100 100 100 L100 100 L0 100 Z' } },
+                    {
+                        attr: { d: 'M0 46 Q50 10 100 46 L100 100 L0 100 Z' },
+                        duration: 0.9,
+                        ease: 'power3.in',
+                    },
+                    0.1,
+                )
+                .to(
+                    '.st-wave',
+                    {
+                        attr: { d: 'M0 0 Q50 0 100 0 L100 100 L0 100 Z' },
+                        duration: 0.6,
+                        ease: 'power3.out',
+                    },
+                    1,
+                )
+                .from(
+                    '.st-intro-mark',
+                    {
+                        scale: 0.6,
+                        opacity: 0,
+                        rotate: -12,
+                        duration: 0.7,
+                        ease: 'back.out(1.6)',
+                    },
+                    1.05,
+                )
+                .from(
+                    '.st-intro-name .c',
+                    {
+                        yPercent: 110,
+                        duration: 0.7,
+                        stagger: 0.025,
+                        ease: 'power4.out',
+                    },
+                    1.15,
+                )
+                .from(
+                    '.st-intro-role',
+                    { opacity: 0, y: 12, duration: 0.5 },
+                    1.6,
+                )
+                .to(
+                    '.st-intro-mark, .st-intro-name .c, .st-intro-role, .st-intro-meta',
+                    {
+                        opacity: 0,
+                        y: -24,
+                        duration: 0.45,
+                        stagger: 0.01,
+                        ease: 'power2.in',
+                    },
+                    2.7,
+                )
+                .to(
+                    '.st-intro',
+                    {
+                        yPercent: -100,
+                        duration: 1.05,
+                        ease: 'expo.inOut',
+                    },
+                    3.05,
+                )
+                .to(
+                    '.st-intro-panel',
+                    {
+                        borderRadius: '0 0 50% 50% / 0 0 22vh 22vh',
+                        duration: 0.6,
+                    },
+                    3.1,
+                );
+        });
+        return () => ctx.revert();
+    }, [intro]);
+
+    // page motion
+    useEffect(() => {
+        history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        lenis()?.scrollTo(0, { immediate: true });
+        const reduce = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
+        if (reduce) return;
+
+        const ctx = gsap.context(() => {
+            // hero text rises in after the curtain
+            gsap.from('.st-hero .rise', {
+                yPercent: 105,
+                duration: 1.2,
+                stagger: 0.08,
+                ease: 'expo.out',
+                delay: introDone ? 0.15 : 3.7,
+            });
+            gsap.from('.st-hero .fade', {
+                opacity: 0,
+                y: 18,
+                duration: 0.9,
+                stagger: 0.08,
+                delay: introDone ? 0.4 : 4,
+            });
+
+            // the showcase leans back a little as the page scrolls away
+            gsap.to('.st-device', {
+                rotateY: -10,
+                rotateX: 8,
+                y: 60,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.st-hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true,
+                },
+            });
+
+            // statement words light up one by one
+            gsap.fromTo(
+                '.st-statement .w',
+                { opacity: 0.14 },
+                {
+                    opacity: 1,
+                    stagger: 0.05,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.st-statement',
+                        start: 'top 85%',
+                        end: 'bottom 80%',
+                        scrub: true,
+                    },
+                },
+            );
+
+            // services: no pinning; each row lights up when it reaches the middle of the screen
+            gsap.utils.toArray<HTMLElement>('.st-svc-row').forEach((row, i) =>
+                ScrollTrigger.create({
+                    trigger: row,
+                    start: 'top 62%',
+                    end: 'bottom 38%',
+                    onToggle: (st) => st.isActive && setActive(i),
+                }),
+            );
+
+            // selected work: an open book. The section holds and each page turns over to show the next
+            const pages = gsap.utils.toArray<HTMLElement>('.st-case');
+            const rtl = document.documentElement.dir === 'rtl';
+            if (pages.length > 1 && window.innerWidth > 960) {
+                pages.forEach((pg, k) =>
+                    gsap.set(pg, { zIndex: pages.length - k }),
+                );
+                const book = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '.st-hwrap',
+                        start: 'top top',
+                        end: () =>
+                            `+=${(pages.length - 1) * window.innerHeight}`,
+                        pin: true,
+                        scrub: 0.8,
+                        invalidateOnRefresh: true,
+                    },
+                });
+                pages.slice(0, -1).forEach((pg) =>
+                    book
+                        .to(pg.querySelector('.st-page-r'), {
+                            rotateY: rtl ? 180 : -180,
+                            ease: 'power1.inOut',
+                            duration: 1,
+                        })
+                        .to(
+                            pg.querySelector('.st-case-shade'),
+                            { opacity: 0.6, duration: 0.5, ease: 'none' },
+                            '<',
+                        )
+                        .to(
+                            pg.querySelector('.st-case-shade'),
+                            { opacity: 0, duration: 0.5, ease: 'none' },
+                            '-=0.5',
+                        )
+                        // the black logo page rests a moment, then the spread fades into the next one
+                        .to({}, { duration: 0.15 })
+                        .to(pg, { opacity: 0, duration: 0.3, ease: 'none' })
+                        .set(pg, { visibility: 'hidden' })
+                        .to({}, { duration: 0.15 }),
+                );
+            }
+
+            // numbers count up
+            gsap.utils
+                .toArray<HTMLElement>('.st-num b[data-to]')
+                .forEach((el) => {
+                    const end = Number(el.dataset.to);
+                    const o = { v: 0 };
+                    gsap.to(o, {
+                        v: end,
+                        duration: 1.6,
+                        ease: 'power2.out',
+                        scrollTrigger: { trigger: el, start: 'top 88%' },
+                        onUpdate: () => {
+                            el.textContent = String(Math.round(o.v)).padStart(
+                                2,
+                                '0',
+                            );
+                        },
+                    });
+                });
+
+            // generic reveals
+            gsap.utils.toArray<HTMLElement>('.st-reveal').forEach((el) =>
+                gsap.from(el, {
+                    y: 46,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: 'top 88%' },
+                }),
+            );
+
+            // the big name at the bottom slides up letter by letter
+            gsap.from('.st-giant .c', {
+                yPercent: 100,
+                stagger: 0.04,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.st-giant',
+                    start: 'top 95%',
+                    end: 'bottom bottom',
+                    scrub: 0.6,
+                },
+            });
+
+            // ...and fills like a rising level: full at the very bottom of the page, draining as you scroll back up
+            gsap.fromTo(
+                '.st-giant',
+                { '--fill': 0 },
+                {
+                    '--fill': 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.st-giant',
+                        start: 'top bottom',
+                        end: 'max',
+                        scrub: true,
+                    },
+                },
+            );
+        }, root);
+
+        return () => ctx.revert();
+    }, []);
+
+    const split = (str: string) =>
+        str.split('').map((c, i) => (
+            <span
+                key={i}
+                className="c"
+                style={{ '--i': i } as React.CSSProperties}
+            >
+                {c === ' ' ? ' ' : c}
+            </span>
+        ));
+
+    // the words side of a spread; the back of each turning page shows the next one, so it lands seamlessly
+    const leftPage = (p: Project, k: number) => {
+        const i = projects.indexOf(p);
+        return (
+            <>
+                <div className="st-case-text">
+                    <span className="st-case-n">
+                        {t.type[p.type] ?? p.type}
+                    </span>
+                    <h3>{name(p)}</h3>
+                    <p>{text(p)}</p>
+                    <ul>
+                        {(p.stack ?? []).slice(0, 5).map((x) => (
+                            <li key={x}>{x}</li>
+                        ))}
+                    </ul>
+                    <button
+                        type="button"
+                        className="st-btn st-btn-wine"
+                        onClick={() => setOpen(i)}
+                    >
+                        {s.viewCase}
+                        <span aria-hidden>{ar ? '↖' : '↗'}</span>
+                    </button>
+                </div>
+                <Mark size={30} className="st-page-mark" />
+                <span className="st-folio">{k * 2 + 1}</span>
+            </>
+        );
+    };
+
+    return (
+        <div ref={root} className="st" lang={lang} dir={ar ? 'rtl' : 'ltr'}>
+            <Head title={ar ? 'محمد الهوني' : 'Mohamed Elhouni'}>
+                <link
+                    rel="stylesheet"
+                    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+                />
+            </Head>
+
+            {intro && (
+                <div className="st-intro" aria-hidden>
+                    <div className="st-intro-panel">
+                        <svg
+                            className="st-intro-svg"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                        >
+                            <defs>
+                                <linearGradient
+                                    id="st-wine"
+                                    x1="0"
+                                    y1="0"
+                                    x2="1"
+                                    y2="1"
+                                >
+                                    <stop offset="0" stopColor="#1f0202" />
+                                    <stop offset="0.55" stopColor="#5a0505" />
+                                    <stop offset="1" stopColor="#8a0303" />
+                                </linearGradient>
+                            </defs>
+                            <path className="st-wave" fill="url(#st-wine)" />
+                        </svg>
+                        <Mark size={64} className="st-intro-mark" />
+                        <p className="st-intro-name" dir="ltr">
+                            <span className="ln">{split('Mohamed')}</span>
+                            <span className="ln">
+                                <em>{split('Elhouni')}</em>
+                            </span>
+                        </p>
+                        <p className="st-intro-role">Software Engineer</p>
+                        <div className="st-intro-meta">
+                            <span>{s.loading}</span>
+                            <span className="st-intro-num">000</span>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        className="st-skip"
+                        onClick={() => {
+                            introDone = true;
+                            setIntro(false);
+                        }}
+                    >
+                        {t.skip}
+                    </button>
+                </div>
+            )}
+
+            {/* Floating bar */}
+            <nav
+                className={`st-bar ${scrolled ? 'is-scrolled' : ''} ${light ? 'is-light' : ''}`}
+            >
+                <a href="#top" onClick={go('#top')} className="st-logo">
+                    <Mark size={26} />
+                    DETCHH
+                </a>
+                <div className="st-links">
+                    <a href="#work" onClick={go('#work')}>
+                        {s.nav.work}
+                    </a>
+                    <a href="#services" onClick={go('#services')}>
+                        {s.nav.services}
+                    </a>
+                    <a href="#about" onClick={go('#about')}>
+                        {s.nav.about}
+                    </a>
+                    <a href="#contact" onClick={go('#contact')}>
+                        {s.nav.contact}
+                    </a>
+                </div>
+                <div className="st-bar-end">
+                    <a
+                        href="#contact"
+                        onClick={go('#contact')}
+                        className="st-btn st-btn-wine st-btn-sm"
+                    >
+                        {s.talk}
+                    </a>
+                </div>
+            </nav>
+
+            {/* Hero */}
+            <header id="top" className="st-hero">
+                <div className="st-glow" aria-hidden />
+                <div className="st-hero-text">
+                    <p className="st-avail fade">
+                        <i /> {s.roles[1]}
+                    </p>
+                    <h1 className="st-h1">
+                        <span className="ln">
+                            <span className="rise">{t.name[0]}</span>
+                        </span>
+                        <span className="ln">
+                            <span className="rise st-grad">{t.name[1]}</span>
+                        </span>
+                    </h1>
+                    <p className="st-lead fade">{s.lead}</p>
+                    <div className="st-actions fade">
+                        <a
+                            href="#work"
+                            onClick={go('#work')}
+                            className="st-btn st-btn-wine"
+                        >
+                            {s.seeWork}
+                            <span aria-hidden>{ar ? '←' : '→'}</span>
+                        </a>
+                        <a
+                            href="/cv.pdf"
+                            download
+                            className="st-btn st-btn-ghost"
+                        >
+                            {t.cv}
+                        </a>
+                    </div>
+                </div>
+
+                {/* two systems, one frame: it switches between them on its own */}
+                <div className="st-show fade">
+                    <div className="st-device">
+                        <div className="st-browser">
+                            <span className="dots" dir="ltr">
+                                <i className="close">×</i>
+                                <i className="min">−</i>
+                                <i className="max">+</i>
+                            </span>
+                            <span className="url">{SHOWCASE[shot].label}</span>
+                        </div>
+                        <div className="st-device-screen">
+                            {SHOWCASE.map((x, i) => (
+                                <img
+                                    key={x.src}
+                                    src={x.src}
+                                    alt=""
+                                    className={i === shot ? 'on' : ''}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                    <div className="st-show-dots">
+                        {SHOWCASE.map((x, i) => (
+                            <button
+                                key={x.src}
+                                type="button"
+                                aria-label={x.label}
+                                className={i === shot ? 'on' : ''}
+                                onClick={() => setShot(i)}
+                            />
+                        ))}
+                    </div>
+                </div>
+            </header>
+
+            {/* Statement */}
+            <section id="about" className="st-sec st-light st-statement-sec">
+                <p className="st-label">{t.rule.intro}</p>
+                <p className="st-statement">
+                    {s.statement.split(' ').map((w, i) => (
+                        <span key={i} className="w">
+                            {w}{' '}
+                        </span>
+                    ))}
+                </p>
+                <p className="st-label st-stack-label">
+                    {t.workedWith.replace('/', '')}
+                </p>
+                <div className="st-marquee" dir="ltr" aria-label={t.workedWith}>
+                    <div className="st-marquee-track">
+                        {[...STACK, ...STACK].map((name, i) => (
+                            <StackLogo key={i} name={name} />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Services */}
+            <section id="services" className="st-services">
+                <div className="st-services-pin">
+                    <div className="st-svc-head">
+                        <p className="st-label">{t.rule.services}</p>
+                        <h2 className="st-h2">
+                            {s.servicesTitle[0]}
+                            <br />
+                            <span className="st-grad">
+                                {s.servicesTitle[1]}
+                            </span>
+                        </h2>
+                    </div>
+                    <ol className="st-svc-list">
+                        {t.services.map((sv, i) => (
+                            <li
+                                key={sv.t}
+                                className={`st-svc-row ${i === active ? 'on' : ''}`}
+                            >
+                                <span className="n">0{i + 1}</span>
+                                <div>
+                                    <b>{sv.t}</b>
+                                    <p>{sv.d}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
+            {/* Work */}
+            <section id="work" className="st-sec st-light st-work">
+                <div className="st-work-head st-reveal">
+                    <h2 className="st-h2">
+                        {s.workTitle[0]}{' '}
+                        <span className="st-grad">{s.workTitle[1]}</span>
+                    </h2>
+                    <p>{s.workLead}</p>
+                </div>
+
+                <div className="st-hwrap">
+                    <div className="st-cases">
+                        {cases.map((p, k) => {
+                            const i = projects.indexOf(p);
+                            return (
+                                <article key={p.id} className="st-case">
+                                    <div className="st-page st-page-l">
+                                        {leftPage(p, k)}
+                                    </div>
+                                    <div className="st-page st-page-r">
+                                        <button
+                                            type="button"
+                                            className="st-face st-case-art"
+                                            onClick={() => setOpen(i)}
+                                            aria-label={p.title}
+                                        >
+                                            <span className="orb" aria-hidden />
+                                            <b>{initials(p.title)}</b>
+                                            <Mark size={30} className="mark" />
+                                            <span className="st-folio">
+                                                {k * 2 + 2} / {cases.length * 2}
+                                            </span>
+                                        </button>
+                                        <span
+                                            className="st-face st-back"
+                                            aria-hidden
+                                        >
+                                            <Mark size={64} />
+                                        </span>
+                                        <span
+                                            className="st-case-shade"
+                                            aria-hidden
+                                        />
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                <div className="st-all">
+                    <h3>{s.allTitle}</h3>
+                    <div className="st-grid">
+                        {projects
+                            .slice(0, showAll ? projects.length : 3)
+                            .map((p, i) => (
+                                <button
+                                    type="button"
+                                    key={p.id}
+                                    className="st-tile"
+                                    onClick={() => setOpen(i)}
+                                >
+                                    <span className="st-tile-media">
+                                        <span className="grid" aria-hidden />
+                                        <b>{initials(p.title)}</b>
+                                        <span className="st-tile-open">
+                                            {s.viewCase}
+                                        </span>
+                                    </span>
+                                    <span className="st-tile-meta">
+                                        <b dir="ltr">{name(p)}</b>
+                                        <span>{t.type[p.type] ?? p.type}</span>
+                                    </span>
+                                    <span className="st-tile-sum">
+                                        {text(p)}
+                                    </span>
+                                </button>
+                            ))}
+                    </div>
+                    {projects.length > 3 && (
+                        <div className="st-more">
+                            <button
+                                type="button"
+                                className="st-btn st-btn-wine"
+                                onClick={() => {
+                                    setShowAll((v) => !v);
+                                    window.setTimeout(
+                                        () => ScrollTrigger.refresh(),
+                                        60,
+                                    );
+                                }}
+                            >
+                                {showAll ? t.showLess : t.viewAll}
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </section>
+
+            {/* Numbers */}
+            <section className="st-numbers">
+                <h2 className="st-h2 st-reveal">
+                    {s.numbersTitle[0]}
+                    <br />
+                    <span className="st-soft">{s.numbersTitle[1]}</span>
+                </h2>
+                <div className="st-nums">
+                    {[projects.length, work, STACK.length].map((n, i) => (
+                        <div key={i} className="st-num">
+                            <b data-to={n}>00</b>
+                            <span>{t.facts[i]}</span>
+                        </div>
+                    ))}
+                    <div className="st-num">
+                        <b>2026</b>
+                        <span>{t.facts[3]}</span>
+                    </div>
+                </div>
+            </section>
+
+            {/* Journey */}
+            <section id="journey" className="st-sec st-journey">
+                <h2 className="st-h2 st-reveal">
+                    {s.journeyTitle[0]}{' '}
+                    <span className="st-grad">{s.journeyTitle[1]}</span>
+                </h2>
+                <ol>
+                    {t.journey.map((j) => (
+                        <li
+                            key={j.t}
+                            className="st-reveal"
+                            onPointerMove={(e) => {
+                                const r =
+                                    e.currentTarget.getBoundingClientRect();
+                                e.currentTarget.style.setProperty(
+                                    '--mx',
+                                    `${e.clientX - r.left}px`,
+                                );
+                                e.currentTarget.style.setProperty(
+                                    '--my',
+                                    `${e.clientY - r.top}px`,
+                                );
+                            }}
+                        >
+                            <span className="d">
+                                {j.d.replace(/\s*—\s*/g, ' · ')}
+                            </span>
+                            <b>{j.t.replace(/\s*—\s*/g, ' · ')}</b>
+                            <p>{plain(j.p)}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            {/* Contact */}
+            <section id="contact" className="st-contact">
+                <div className="st-glow st-glow-low" aria-hidden />
+                <p className="st-label">{t.contactKicker}</p>
+                <h2 className="st-h1 st-reveal">
+                    {s.contactTitle[0]}
+                    <br />
+                    <span className="st-grad">{s.contactTitle[1]}</span>
+                </h2>
+                <p className="st-lead st-reveal">{s.contactLead}</p>
+                <div className="st-actions st-contact-links st-reveal">
+                    <a
+                        href={WHATSAPP}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="st-btn st-btn-wine"
+                    >
+                        <ContactIcon d={siWhatsapp.path} />
+                        {t.whatsapp}
+                    </a>
+                    <a href={EMAIL} className="st-btn st-btn-ghost">
+                        <ContactIcon d={siGmail.path} />
+                        {s.email}
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/in/moelhouni"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="st-btn st-btn-ghost"
+                    >
+                        <ContactIcon d={LINKEDIN} />
+                        LinkedIn
+                    </a>
+                    <a
+                        href="https://github.com/moelhouni"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="st-btn st-btn-ghost"
+                    >
+                        <ContactIcon d={siGithub.path} />
+                        GitHub
+                    </a>
+                </div>
+
+                <p
+                    className="st-giant"
+                    dir="ltr"
+                    aria-hidden
+                    onPointerMove={(e) => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        e.currentTarget.style.setProperty(
+                            '--mx',
+                            `${e.clientX - r.left}px`,
+                        );
+                        e.currentTarget.style.setProperty(
+                            '--my',
+                            `${e.clientY - r.top}px`,
+                        );
+                    }}
+                >
+                    {split('DETCHH')}
+                </p>
+                <footer className="st-foot">
+                    <span aria-hidden />
+                    <span>
+                        © {new Date().getFullYear()} {t.copyright}
+                    </span>
+                    <a href="#top" onClick={go('#top')}>
+                        {t.backToTop} {ar ? '↑' : '↑'}
+                    </a>
+                </footer>
+            </section>
+
+            {open !== null && (
+                <ProjectModal
+                    projects={projects}
+                    index={open}
+                    onChange={setOpen}
+                    onClose={() => setOpen(null)}
+                    lang={lang}
+                />
+            )}
+        </div>
+    );
+}

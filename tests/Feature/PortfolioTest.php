@@ -84,4 +84,12 @@ class PortfolioTest extends TestCase
     {
         $this->get('/register')->assertNotFound();
     }
+
+    public function test_missing_page_uses_the_branded_error_page(): void
+    {
+        $this->get('/no-such-page')
+            ->assertNotFound()
+            ->assertSee('Page not found')
+            ->assertSee('Back to home');
+    }
 }
