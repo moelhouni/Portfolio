@@ -34,7 +34,7 @@ const initials = (t: string) =>
         .join('')
         .slice(0, 3);
 
-type Props = { projects: Project[]; lang: Lang; onLang: (l: Lang) => void };
+type Props = { projects: Project[]; lang: Lang };
 
 type Lenis = {
     scrollTo: (t: string | number, o?: object) => void;
@@ -42,7 +42,7 @@ type Lenis = {
 };
 const lenis = () => (window as unknown as { lenis?: Lenis }).lenis;
 
-export default function StudioHome({ projects: raw, lang, onLang }: Props) {
+export default function StudioHome({ projects: raw, lang }: Props) {
     useSmoothScroll();
     const s = STUDIO[lang];
     const t = DICT[lang];
@@ -499,13 +499,6 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                     </a>
                 </div>
                 <div className="st-bar-end">
-                    <button
-                        type="button"
-                        className="st-lang"
-                        onClick={() => onLang(ar ? 'en' : 'ar')}
-                    >
-                        {ar ? 'EN' : 'ع'}
-                    </button>
                     <a
                         href="#contact"
                         onClick={go('#contact')}
