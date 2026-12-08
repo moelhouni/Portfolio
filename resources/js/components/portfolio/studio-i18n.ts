@@ -18,7 +18,7 @@ type Studio = {
     journeyTitle: [string, string];
     contactTitle: [string, string];
     contactLead: string;
-    stackLabel: string;
+    roles: string[];
     email: string;
     loading: string;
 };
@@ -34,11 +34,11 @@ export const STUDIO: Record<Lang, Studio> = {
         talk: 'Let’s talk',
         kicker: 'Software engineer · Benghazi, Libya',
         hero: ['Software products', 'by design.'],
-        lead: 'I design and build the systems teams rely on every day — clear on the surface, solid underneath.',
+        lead: 'I design and build the systems teams rely on every day، clear on the surface, solid underneath.',
         seeWork: 'See the work',
         scroll: 'Scroll',
         statement:
-            'I turn everyday processes into software people actually enjoy using — where design, product and engineering meet, owned end to end by one person.',
+            'I turn everyday processes into software people actually enjoy using، where design, product and engineering meet, owned end to end by one person.',
         servicesTitle: ['Four disciplines.', 'One engineer.'],
         workTitle: ['Selected', 'work.'],
         workLead: 'A few of the systems I have designed and built.',
@@ -47,9 +47,9 @@ export const STUDIO: Record<Lang, Studio> = {
         numbersTitle: ['Built with care.', 'Shipped to real teams.'],
         journeyTitle: ['The road', 'so far.'],
         contactTitle: ['Let’s build', 'something.'],
-        stackLabel: 'Languages & tools I work with',
+        roles: ['Software Engineer', 'Available for freelance & part-time'],
         contactLead:
-            'Have a project or a role in mind? Send a message — I usually reply within a day.',
+            'Have a project or a role in mind? Send a message، I usually reply within a day.',
         email: 'Email me',
         loading: 'Loading',
     },
@@ -63,11 +63,11 @@ export const STUDIO: Record<Lang, Studio> = {
         talk: 'لنتحدّث',
         kicker: 'مهندس برمجيات · بنغازي، ليبيا',
         hero: ['منتجات برمجية', 'بتصميم مدروس.'],
-        lead: 'أصمّم وأبني الأنظمة التي تعتمد عليها الفرق كل يوم — واضحة في الواجهة، ومتينة من الداخل.',
+        lead: 'أصمّم وأبني الأنظمة التي تعتمد عليها الفرق كل يوم، واضحة في الواجهة، ومتينة من الداخل.',
         seeWork: 'شاهد الأعمال',
         scroll: 'مرّر',
         statement:
-            'أحوّل الإجراءات اليومية إلى برمجيات يستمتع الناس باستخدامها — حيث يلتقي التصميم والمنتج والهندسة، بمسؤولية شخص واحد من البداية للنهاية.',
+            'أحوّل الإجراءات اليومية إلى برمجيات يستمتع الناس باستخدامها، حيث يلتقي التصميم والمنتج والهندسة، بمسؤولية شخص واحد من البداية للنهاية.',
         servicesTitle: ['أربعة تخصّصات.', 'مهندس واحد.'],
         workTitle: ['أعمال', 'مختارة.'],
         workLead: 'بعض الأنظمة التي صمّمتها وبنيتها.',
@@ -76,8 +76,8 @@ export const STUDIO: Record<Lang, Studio> = {
         numbersTitle: ['مبنية بعناية.', 'وتعمل لدى فرق حقيقية.'],
         journeyTitle: ['المسيرة', 'حتى الآن.'],
         contactTitle: ['لنبنِ', 'شيئاً معاً.'],
-        stackLabel: 'اللغات والأدوات التي أعمل بها',
-        contactLead: 'عندك مشروع أو فرصة عمل؟ أرسل رسالة — عادةً أرد خلال يوم.',
+        roles: ['مهندس برمجيات', 'متاح للعمل الحر والدوام الجزئي'],
+        contactLead: 'عندك مشروع أو فرصة عمل؟ أرسل رسالة، عادةً أرد خلال يوم.',
         email: 'راسلني بالبريد',
         loading: 'جارٍ التحميل',
     },

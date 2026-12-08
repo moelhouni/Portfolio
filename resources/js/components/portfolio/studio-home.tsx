@@ -16,7 +16,7 @@ import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
 import '../../../css/studio.css';
 
-// WhatsApp chat link — the number is only in the link, never shown on the page
+// WhatsApp chat link: the number is only in the link, never shown on the page
 const WHATSAPP = 'https://wa.me/218930202003';
 const EMAIL = 'mailto:moelhouni020@gmail.com';
 
@@ -71,7 +71,10 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
         return () => window.clearInterval(id);
     }, []);
     const work = projects.filter((p) => p.type === 'Work').length;
-    const text = (p: Project) => (ar && p.summary_ar) || p.summary;
+    // em dashes read as machine-written: swap them for plain punctuation
+    const plain = (v: string) => v.replace(/\s*—\s*/g, ar ? '، ' : ', ');
+    const text = (p: Project) => plain((ar && p.summary_ar) || p.summary);
+    const name = (p: Project) => p.title.replace(/\s*—\s*/g, ' · ');
 
     const go = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault();
@@ -255,7 +258,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                 },
             );
 
-            // services: no pinning — each row lights up when it reaches the middle of the screen
+            // services: no pinning; each row lights up when it reaches the middle of the screen
             gsap.utils.toArray<HTMLElement>('.st-svc-row').forEach((row, i) =>
                 ScrollTrigger.create({
                     trigger: row,
@@ -345,7 +348,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
             <Head title={ar ? 'محمد الهوني' : 'Mohamed Elhouni'}>
                 <link
                     rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
                 />
             </Head>
 
@@ -404,7 +407,13 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
             >
                 <a href="#top" onClick={go('#top')} className="st-logo">
                     <Mark size={26} />
-                    {ar ? 'محمد الهوني' : 'M. Elhouni'}
+                    <span className="st-flip" aria-label={s.roles.join(' · ')}>
+                        <span className="st-flip-track">
+                            {[...s.roles, s.roles[0]].map((x, k) => (
+                                <span key={k}>{x}</span>
+                            ))}
+                        </span>
+                    </span>
                 </a>
                 <div className="st-links">
                     <a href="#work" onClick={go('#work')}>
@@ -519,7 +528,9 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                         </span>
                     ))}
                 </p>
-                <p className="st-label st-stack-label">{s.stackLabel}</p>
+                <p className="st-label st-stack-label">
+                    {t.workedWith.replace('/', '')}
+                </p>
                 <div className="st-marquee" dir="ltr" aria-label={t.workedWith}>
                     <div className="st-marquee-track">
                         {[...STACK, ...STACK].map((name, i) => (
@@ -581,7 +592,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                                                 {String(i + 1).padStart(2, '0')}{' '}
                                                 · {t.type[p.type] ?? p.type}
                                             </span>
-                                            <h3>{p.title}</h3>
+                                            <h3>{name(p)}</h3>
                                             <p>{text(p)}</p>
                                             <ul>
                                                 {(p.stack ?? [])
@@ -631,16 +642,13 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                                     type="button"
                                     onClick={() => setOpen(i)}
                                 >
-                                    <span className="n">
-                                        {String(i + 1).padStart(2, '0')}
-                                    </span>
                                     <span
                                         className="badge"
                                         style={{ background: p.color }}
                                     >
                                         {initials(p.title)}
                                     </span>
-                                    <b>{p.title}</b>
+                                    <b>{name(p)}</b>
                                     <em>{text(p)}</em>
                                     <span className="go" aria-hidden>
                                         {ar ? '↖' : '↗'}
