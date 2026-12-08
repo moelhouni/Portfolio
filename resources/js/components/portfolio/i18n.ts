@@ -74,9 +74,9 @@ export const DICT: Record<Lang, Dict> = {
             facts: '/FACTS & FIGURES',
             services: '/WHAT I DO',
         },
-        caption: 'MOHAMED ELHOUNI — BENGHAZI, LIBYA',
+        caption: 'MOHAMED ELHOUNI · BENGHAZI, LIBYA',
         statement:
-            'I design and build web products where design meets engineering — from business platforms and online stores to apps people use every day. Fast, clear, and built around the people who use them.',
+            'I design and build web products where design meets engineering, from business platforms and online stores to apps people use every day. Fast, clear, and built around the people who use them.',
         strong: [
             'web',
             'products',
@@ -112,7 +112,7 @@ export const DICT: Record<Lang, Dict> = {
         principles: [
             {
                 t: 'Clarity first',
-                d: 'Interfaces people understand on the first try — no manual needed.',
+                d: 'Interfaces people understand on the first try, no manual needed.',
             },
             {
                 t: 'Built for real teams',
@@ -120,7 +120,7 @@ export const DICT: Record<Lang, Dict> = {
             },
             {
                 t: 'Performance',
-                d: 'Fast pages, lean queries and smooth motion — speed is part of the design.',
+                d: 'Fast pages, lean queries and smooth motion. Speed is part of the design.',
             },
             {
                 t: 'Ownership',
@@ -134,7 +134,7 @@ export const DICT: Record<Lang, Dict> = {
             },
             {
                 t: 'Internal tools & dashboards',
-                d: 'HR, ticketing, assets, approvals — systems that replace spreadsheets and paper.',
+                d: 'HR, ticketing, assets and approvals: systems that replace spreadsheets and paper.',
             },
             {
                 t: 'UI / UX design',
@@ -142,7 +142,7 @@ export const DICT: Record<Lang, Dict> = {
             },
             {
                 t: 'Integrations & real-time',
-                d: 'Microsoft SSO, REST APIs, Reverb websockets and the glue between systems.',
+                d: 'Microsoft SSO, REST APIs, real-time updates and the glue between systems.',
             },
         ],
         contactKicker: 'HAVE A PROJECT IN MIND?',
@@ -180,9 +180,9 @@ export const DICT: Record<Lang, Dict> = {
             facts: '/أرقام وحقائق',
             services: '/ماذا أقدّم',
         },
-        caption: 'محمد الهوني — بنغازي، ليبيا',
+        caption: 'محمد الهوني · بنغازي، ليبيا',
         statement:
-            'أصمّم وأبني منتجات ويب يلتقي فيها التصميم بالهندسة — من منصات الشركات والمتاجر الإلكترونية إلى تطبيقات يستخدمها الناس كل يوم. سريعة وواضحة، ومبنية حول من يستخدمها.',
+            'أصمّم وأبني منتجات ويب يلتقي فيها التصميم بالهندسة، من منصات الشركات والمتاجر الإلكترونية إلى تطبيقات يستخدمها الناس كل يوم. سريعة وواضحة، ومبنية حول من يستخدمها.',
         strong: [
             'منتجات',
             'ويب',
@@ -214,17 +214,12 @@ export const DICT: Record<Lang, Dict> = {
             {
                 d: 'فبراير 2026',
                 t: 'بكالوريوس هندسة البرمجيات',
-                p: 'الجامعة الليبية الدولية. مشروع التخرج «مهارات» — تصميم الواجهات والميزات الأساسية لتطبيق ويب.',
+                p: 'الجامعة الليبية الدولية. مشروع التخرج «مهارات»: تصميم الواجهات والميزات الأساسية لتطبيق ويب.',
             },
             {
-                d: 'أبريل 2026',
-                t: 'دعم فني — مجموعة O3',
-                p: 'بدأت متدرّباً ثم بدوام كامل في الدعم الفني: تجهيز الأجهزة، Microsoft Entra ID، ومراقبة Zabbix على Proxmox — مع بداية المساهمة في أنظمة الويب الداخلية.',
-            },
-            {
-                d: 'أكتوبر 2026 — الآن',
-                t: 'مهندس برمجيات — مجموعة O3',
-                p: 'أبني أنظمة داخلية متكاملة باستخدام Laravel وReact وInertia وTypeScript — منها بوابة موظفي O3 بتسجيل دخول Microsoft ونظام إدارة الموارد البشرية.',
+                d: 'سبتمبر 2026 · الآن',
+                t: 'مهندس برمجيات · مجموعة O3',
+                p: 'أبني أنظمة داخلية متكاملة باستخدام Laravel وReact وInertia وTypeScript، منها بوابة موظفي O3 بتسجيل دخول Microsoft ونظام إدارة الموارد البشرية.',
             },
         ],
         principlesTitle: 'مبادئ العمل',
@@ -232,7 +227,7 @@ export const DICT: Record<Lang, Dict> = {
         principles: [
             {
                 t: 'الوضوح أولاً',
-                d: 'واجهات يفهمها الناس من أول مرة — دون دليل استخدام.',
+                d: 'واجهات يفهمها الناس من أول مرة، دون دليل استخدام.',
             },
             {
                 t: 'لفرق عمل حقيقية',
@@ -240,7 +235,7 @@ export const DICT: Record<Lang, Dict> = {
             },
             {
                 t: 'الأداء',
-                d: 'صفحات سريعة واستعلامات خفيفة وحركة سلسة — السرعة جزء من التصميم.',
+                d: 'صفحات سريعة واستعلامات خفيفة وحركة سلسة. السرعة جزء من التصميم.',
             },
             {
                 t: 'المسؤولية',
@@ -254,7 +249,7 @@ export const DICT: Record<Lang, Dict> = {
             },
             {
                 t: 'أدوات ولوحات تحكم داخلية',
-                d: 'الموارد البشرية، التذاكر، الأصول، الموافقات — أنظمة تحلّ محلّ الجداول والأوراق.',
+                d: 'الموارد البشرية، التذاكر، الأصول، الموافقات: أنظمة تحلّ محلّ الجداول والأوراق.',
             },
             {
                 t: 'تصميم الواجهات وتجربة المستخدم',
@@ -262,7 +257,7 @@ export const DICT: Record<Lang, Dict> = {
             },
             {
                 t: 'تكاملات وتحديث فوري',
-                d: 'تسجيل دخول Microsoft وواجهات REST واتصالات Reverb المباشرة والربط بين الأنظمة.',
+                d: 'تسجيل دخول Microsoft وواجهات REST والتحديثات المباشرة والربط بين الأنظمة.',
             },
         ],
         contactKicker: 'عندك مشروع في بالك؟',
