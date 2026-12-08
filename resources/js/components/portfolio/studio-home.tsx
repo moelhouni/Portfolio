@@ -347,6 +347,24 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
                     scrub: 0.6,
                 },
             });
+
+            // ...and fills with colour, letter by letter, as you scroll down to it
+            gsap.utils.toArray<HTMLElement>('.st-giant .c').forEach((c, k) =>
+                gsap.fromTo(
+                    c,
+                    { '--fill': 0 },
+                    {
+                        '--fill': 1,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '.st-giant',
+                            start: `top ${85 - k * 4}%`,
+                            end: `bottom ${80 - k * 4}%`,
+                            scrub: 0.5,
+                        },
+                    },
+                ),
+            );
         }, root);
 
         return () => ctx.revert();
@@ -354,7 +372,11 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
 
     const split = (str: string) =>
         str.split('').map((c, i) => (
-            <span key={i} className="c">
+            <span
+                key={i}
+                className="c"
+                style={{ '--i': i } as React.CSSProperties}
+            >
                 {c === ' ' ? ' ' : c}
             </span>
         ));
@@ -364,7 +386,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
             <Head title={ar ? 'محمد الهوني' : 'Mohamed Elhouni'}>
                 <link
                     rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
                 />
             </Head>
 
@@ -785,6 +807,7 @@ export default function StudioHome({ projects: raw, lang, onLang }: Props) {
 
                 <p className="st-giant" dir="ltr" aria-hidden>
                     {split('DETCHH')}
+                    <i className="st-dot" />
                 </p>
                 <footer className="st-foot">
                     <span>
