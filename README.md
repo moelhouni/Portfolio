@@ -1,4 +1,4 @@
-<img src=".github/screenshot.png" width="100%" alt="Mohamed Elhouni portfolio" />
+<img src=".github/screenshot-v2.png" width="100%" alt="Mohamed Elhouni portfolio" />
 
 # Portfolio v2
 
