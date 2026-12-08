@@ -829,7 +829,8 @@
     margin: 80px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 540px));
+    justify-content: center;
     gap: 18px;
 }
 .st-journey li {
