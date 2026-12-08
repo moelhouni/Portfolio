@@ -23,8 +23,8 @@
         <meta name="twitter:description" content="{{ $shareText }}">
         <meta name="twitter:image" content="{{ url('/og-image.png') }}">
 
-        {{-- Inline script to detect system dark mode preference and apply it immediately --}}
-        <script>
+        {{-- Applies the system dark mode before the page paints --}}
+        <script nonce="{{ Vite::cspNonce() }}">
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
 

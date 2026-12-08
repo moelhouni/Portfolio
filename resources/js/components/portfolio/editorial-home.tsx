@@ -17,7 +17,7 @@ import type { Project } from '@/types/project';
 import '../../../css/portfolio.css';
 import '../../../css/editorial.css';
 
-// WhatsApp chat link — the number is only in the link, never shown on the page
+// WhatsApp chat link: the number is only in the link, never shown on the page
 const WHATSAPP = 'https://wa.me/218930202003';
 const PRINCIPLE_TONES = ['dark', 'light', 'ember', 'dark'] as const;
 
