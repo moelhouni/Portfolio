@@ -4,19 +4,19 @@
     --ink-2: #120606;
     --wine-950: #1a0606;
     --wine-900: #260808;
-    --wine-800: #330a0a;
-    --wine-700: #4d0e0e;
-    --wine: #6e1111;
-    --wine-500: #8f1a1a;
-    --rose: #d0453a;
-    --blush: #f0d9d2;
+    --wine-800: #2e0303;
+    --wine-700: #420404;
+    --wine: #5a0505;
+    --wine-500: #760606;
+    --rose: #b0101c;
+    --blush: #efd6d6;
     --paper: #f6f0ec;
     --paper-2: #ece3de;
     --text: #f4ecea;
     --muted: #b8a6a2;
     --line: rgba(244, 236, 234, 0.12);
-    --grad: linear-gradient(120deg, #e05a45 0%, #a3241c 38%, #6e1111 100%);
-    --grad-deep: linear-gradient(135deg, #330a0a 0%, #6e1111 55%, #a3241c 100%);
+    --grad: linear-gradient(120deg, #d0202c 0%, #a50a14 45%, #7a0606 100%);
+    --grad-deep: linear-gradient(135deg, #2e0303 0%, #5a0505 55%, #8a0303 100%);
 
     background: var(--ink);
     color: var(--text);
@@ -136,12 +136,12 @@
     background: var(--grad-deep);
     color: #fff;
     box-shadow:
-        0 14px 34px -14px rgba(163, 36, 28, 0.8),
+        0 14px 34px -14px rgba(138, 3, 3, 0.8),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .st-btn-wine:hover {
     box-shadow:
-        0 20px 44px -12px rgba(208, 69, 58, 0.85),
+        0 20px 44px -12px rgba(176, 16, 28, 0.85),
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .st-btn-ghost {
@@ -289,7 +289,7 @@
     height: 14px;
     border-radius: 50%;
     background: var(--grad-deep);
-    box-shadow: 0 0 18px rgba(208, 69, 58, 0.8);
+    box-shadow: 0 0 18px rgba(176, 16, 28, 0.8);
 }
 .st-links {
     display: flex;
@@ -306,7 +306,7 @@
 }
 .st-links a:hover {
     opacity: 1;
-    background: rgba(208, 69, 58, 0.16);
+    background: rgba(176, 16, 28, 0.16);
 }
 .st-bar-end {
     display: flex;
@@ -342,12 +342,12 @@
     background:
         radial-gradient(
             50% 60% at 70% 30%,
-            rgba(163, 36, 28, 0.42),
+            rgba(138, 3, 3, 0.42),
             transparent 70%
         ),
         radial-gradient(
             40% 50% at 20% 10%,
-            rgba(110, 17, 17, 0.55),
+            rgba(90, 5, 5, 0.55),
             transparent 70%
         );
     filter: blur(20px);
@@ -371,8 +371,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #e05a45;
-    box-shadow: 0 0 0 4px rgba(224, 90, 69, 0.18);
+    background: #c1121f;
+    box-shadow: 0 0 0 4px rgba(193, 18, 31, 0.18);
 }
 .st-hero .st-h1,
 .st-hero .st-lead,
@@ -396,7 +396,7 @@
     border: 1px solid rgba(244, 236, 234, 0.14);
     background: var(--wine-950);
     box-shadow:
-        0 80px 160px -60px rgba(163, 36, 28, 0.65),
+        0 80px 160px -60px rgba(138, 3, 3, 0.65),
         0 40px 80px -40px rgba(0, 0, 0, 0.9);
 }
 .st-browser {
@@ -526,7 +526,7 @@
     overflow: hidden;
     border: 1px solid var(--line);
     background: var(--wine-950);
-    box-shadow: 0 50px 100px -50px rgba(163, 36, 28, 0.7);
+    box-shadow: 0 50px 100px -50px rgba(138, 3, 3, 0.7);
 }
 .st-svc-shot img {
     position: absolute;
@@ -594,7 +594,7 @@
     border-color: transparent;
     color: var(--blush);
     transform: scale(1.02);
-    box-shadow: 0 30px 70px -30px rgba(163, 36, 28, 0.8);
+    box-shadow: 0 30px 70px -30px rgba(138, 3, 3, 0.8);
 }
 .st-svc-row.on .n {
     color: var(--blush);
@@ -624,8 +624,7 @@
     line-height: 1.55;
 }
 .st-case {
-    position: sticky;
-    padding-bottom: 40px;
+    flex: 0 0 min(1040px, 82vw);
 }
 .st-case-inner {
     display: grid;
@@ -650,7 +649,7 @@
     height: 90%;
     background: radial-gradient(
         closest-side,
-        rgba(163, 36, 28, 0.45),
+        rgba(138, 3, 3, 0.45),
         transparent
     );
     pointer-events: none;
@@ -837,11 +836,7 @@
     padding: 30px;
     border-radius: 26px;
     border: 1px solid var(--line);
-    background: linear-gradient(
-        180deg,
-        rgba(110, 17, 17, 0.16),
-        transparent 70%
-    );
+    background: linear-gradient(180deg, rgba(90, 5, 5, 0.16), transparent 70%);
 }
 .st-journey .d {
     font-size: 13px;
@@ -901,8 +896,8 @@
     top: 2%;
     right: 2.5%;
     width: 5vw;
-    fill: #e05a45;
-    filter: drop-shadow(0 0 22px rgba(224, 90, 69, 0.9));
+    fill: #c1121f;
+    filter: drop-shadow(0 0 22px rgba(193, 18, 31, 0.9));
     animation: stSpin 9s linear infinite;
 }
 @keyframes stSpin {
@@ -1003,11 +998,11 @@
 
 /* ===== round 2: logo, hero showcase, project art ===== */
 .st-logo svg {
-    color: #e05a45;
-    filter: drop-shadow(0 0 12px rgba(224, 90, 69, 0.55));
+    color: #c1121f;
+    filter: drop-shadow(0 0 12px rgba(193, 18, 31, 0.55));
 }
 .st-bar.is-light .st-logo svg {
-    color: #8f1a1a;
+    color: #760606;
     filter: none;
 }
 .st-intro-mark {
@@ -1058,7 +1053,7 @@
     inset: 0;
     background: linear-gradient(
         160deg,
-        rgba(110, 17, 17, 0.28),
+        rgba(90, 5, 5, 0.28),
         rgba(11, 5, 5, 0.1)
     );
     mix-blend-mode: multiply;
@@ -1100,7 +1095,7 @@
 }
 .st-show-dots button.on {
     width: 46px;
-    background: #e05a45;
+    background: #c1121f;
 }
 
 .st-case-art {
@@ -1135,8 +1130,8 @@
     border-radius: 50%;
     background: radial-gradient(
         circle at 35% 30%,
-        #e05a45,
-        #6e1111 60%,
+        #c1121f,
+        #5a0505 60%,
         transparent 70%
     );
     filter: blur(30px);
@@ -1169,5 +1164,58 @@
     .st-show .st-device,
     .st[dir='rtl'] .st-show .st-device {
         transform: none;
+    }
+}
+
+/* ---------- round 3: sideways work, calm services, stack label ---------- */
+.st-services-pin {
+    min-height: 0;
+    align-items: start;
+    padding-block: 120px 100px;
+}
+.st-svc-head {
+    position: sticky;
+    top: 120px;
+}
+.st-svc-row {
+    transition:
+        background 0.5s,
+        color 0.5s;
+}
+.st-work {
+    overflow-x: clip;
+}
+.st-hwrap {
+    height: 100svh;
+    display: flex;
+    align-items: center;
+}
+.st-cases {
+    display: flex;
+    gap: 28px;
+    width: 100%;
+    will-change: transform;
+}
+.st-case-inner {
+    min-height: 64vh;
+}
+.st-stack-label {
+    margin: 56px 0 18px;
+}
+@media (max-width: 960px) {
+    .st-hwrap {
+        height: auto;
+    }
+    .st-cases {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+    }
+    .st-case {
+        flex-basis: 86vw;
+        scroll-snap-align: start;
+    }
+    .st-svc-head {
+        position: static;
     }
 }
