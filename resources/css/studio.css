@@ -2001,3 +2001,14 @@
         padding: 18px;
     }
 }
+
+/* nav logo tilts on hover */
+.st-logo svg {
+    transition:
+        transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+        filter 0.3s;
+}
+.st-logo:hover svg {
+    transform: rotate(-10deg) scale(1.15);
+    filter: drop-shadow(0 0 14px rgba(193, 18, 31, 0.8));
+}
