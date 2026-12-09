@@ -2132,3 +2132,64 @@
         display: none !important;
     }
 }
+
+/* inside cover, left page: wine glow, fine dots, a thin frame and the logo in a ring */
+.st-cover-l {
+    flex-direction: column;
+    gap: 22px;
+    background:
+        radial-gradient(
+            circle at 50% 46%,
+            rgba(193, 18, 31, 0.28),
+            transparent 42%
+        ),
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(122, 20, 24, 0.55),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(90, 5, 5, 0.5),
+            transparent 50%
+        ),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.2px) 0 0 /
+            18px 18px,
+        linear-gradient(160deg, #24080a, #0e0304 70%);
+}
+.st-cover-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(246, 231, 231, 0.1);
+    border-radius: 16px;
+    pointer-events: none;
+}
+.st-cover-ring {
+    display: grid;
+    place-items: center;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    border: 1px solid rgba(193, 18, 31, 0.35);
+    background: radial-gradient(
+        circle,
+        rgba(193, 18, 31, 0.18),
+        transparent 70%
+    );
+    box-shadow:
+        0 0 0 14px rgba(193, 18, 31, 0.05),
+        0 0 60px rgba(193, 18, 31, 0.25);
+}
+.st-cover-name {
+    font-size: 12px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(246, 231, 231, 0.75);
+}
+.st-cover-year {
+    position: absolute;
+    bottom: 40px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(246, 231, 231, 0.4);
+}
