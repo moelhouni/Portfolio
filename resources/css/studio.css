@@ -1795,20 +1795,6 @@
     inset-inline-start: 28px;
     color: rgba(246, 231, 231, 0.85);
 }
-/* back of the turning page: black, with the logo in the middle */
-.st-back {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    color: #8a0303;
-    background: radial-gradient(circle at 50% 50%, #1a0505, #0b0404 70%);
-}
-.st[dir='rtl'] .st-back {
-    background: radial-gradient(circle at 50% 50%, #1a0505, #0b0404 70%);
-}
-.st-back svg {
-    filter: drop-shadow(0 0 24px rgba(193, 18, 31, 0.5));
-}
 
 /* contact buttons: one white logo before each label */
 .st-contact-links .st-btn {
@@ -1999,6 +1985,185 @@
         bottom: 12px;
         width: auto;
         padding: 18px;
+    }
+}
+
+/* page turn: deeper perspective so the page stays inside the book, plus soft shadows */
+@media (min-width: 961px) {
+    .st-case {
+        perspective: 6000px;
+        perspective-origin: 50% 50%;
+    }
+    .st-case-shade {
+        backface-visibility: hidden;
+        border-radius: inherit;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.25) 60%,
+            rgba(255, 255, 255, 0.04)
+        );
+    }
+    /* shadow the lifting page throws on the page below */
+    .st-cast {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        right: 0;
+        z-index: 1;
+        opacity: 0;
+        pointer-events: none;
+        border-radius: 0 26px 26px 0;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.35) 35%,
+            transparent 75%
+        );
+    }
+    /* shadow on the left page just before the turned page lands on it */
+    .st-drop {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        opacity: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        background: linear-gradient(
+            270deg,
+            rgba(0, 0, 0, 0.8),
+            rgba(0, 0, 0, 0.3) 40%,
+            transparent 80%
+        );
+    }
+}
+@media (max-width: 960px) {
+    .st-cast,
+    .st-drop {
+        display: none;
+    }
+}
+@media (min-width: 961px) {
+    .st-page-r .st-face,
+    .st-page-r .st-case-shade {
+        border-radius: 0 26px 26px 0;
+        overflow: hidden;
+    }
+    .st-page-r .st-case-shade {
+        transform: translateZ(1px);
+    }
+}
+@media (min-width: 961px) {
+    /* once turned, the back face sits on the left, so round its outer corners there */
+    .st-page-r .st-back {
+        border-radius: 26px 0 0 26px;
+    }
+}
+/* back of the turning page: the next project's left page */
+@media (min-width: 961px) {
+    .st-page-r .st-back {
+        display: flex;
+        align-items: center;
+        justify-items: initial;
+        padding: 48px 52px;
+        color: var(--text);
+        text-align: start;
+        background: linear-gradient(90deg, var(--ink) 80%, #1c0707 100%);
+    }
+    .st-back .st-folio {
+        inset-inline-end: auto;
+        inset-inline-start: 28px;
+    }
+}
+
+/* inside cover: black page with the logo, red page with the name */
+.st-cover-l {
+    flex-direction: column;
+    justify-content: center;
+    color: #c1121f;
+    background:
+        radial-gradient(rgba(193, 18, 31, 0.16) 1px, transparent 1.3px) 0 0 /
+            18px 18px,
+        #060303;
+}
+.st-cover-l svg {
+    filter: drop-shadow(0 0 28px rgba(193, 18, 31, 0.55));
+}
+/* a soft light follows the mouse over the black page */
+.st-cover-l::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(246, 231, 231, 0.09),
+        rgba(193, 18, 31, 0.06) 40%,
+        transparent 70%
+    );
+    transition: opacity 0.4s ease;
+}
+.st-cover-l:hover::before {
+    opacity: 1;
+}
+.st-cover-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(246, 231, 231, 0.07);
+    border-radius: 16px;
+    pointer-events: none;
+}
+.st-cover-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    border: 1px solid rgba(246, 231, 231, 0.12);
+}
+/* outer dashed ring */
+.st-cover-ring::before {
+    content: '';
+    position: absolute;
+    inset: -46px;
+    border-radius: 50%;
+    border: 1px dashed rgba(246, 231, 231, 0.1);
+    pointer-events: none;
+}
+.st-cover-r {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    background:
+        radial-gradient(circle at 45% 40%, #9b0b16 0%, transparent 60%),
+        linear-gradient(90deg, #160404 0%, #3a0404 14%, #5a0505 100%);
+}
+.st-cover-word {
+    font-family: 'Unbounded', 'Geist', sans-serif;
+    font-size: clamp(48px, 6.5vw, 104px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 30px rgba(0, 0, 0, 0.35));
+}
+.st-cover-sub {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(246, 231, 231, 0.7);
+}
+@media (max-width: 960px) {
+    .st-cover {
+        display: none !important;
     }
 }
 
