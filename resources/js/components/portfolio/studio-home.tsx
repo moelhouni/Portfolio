@@ -303,29 +303,56 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                         invalidateOnRefresh: true,
                     },
                 });
-                pages.slice(0, -1).forEach((pg) =>
-                    book
-                        .to(pg.querySelector('.st-page-r'), {
-                            rotateY: rtl ? 180 : -180,
-                            ease: 'power1.inOut',
-                            duration: 1,
-                        })
+                pages.slice(0, -1).forEach((pg) => {
+                    const page = pg.querySelector('.st-page-r');
+                    const shade = pg.querySelector('.st-case-shade');
+                    const cast = pg.querySelector('.st-cast');
+                    const drop = pg.querySelector('.st-drop');
+                    book.addLabel('turn')
+                        // the page lifts, bends a little at the middle and settles on the left
                         .to(
-                            pg.querySelector('.st-case-shade'),
-                            { opacity: 0.6, duration: 0.5, ease: 'none' },
-                            '<',
+                            page,
+                            {
+                                keyframes: {
+                                    rotateY: [
+                                        0,
+                                        rtl ? 90 : -90,
+                                        rtl ? 180 : -180,
+                                    ],
+                                    z: [0, 24, 0],
+                                    easeEach: 'sine.inOut',
+                                },
+                                duration: 1.2,
+                                ease: 'none',
+                            },
+                            'turn',
                         )
-                        .to(
-                            pg.querySelector('.st-case-shade'),
-                            { opacity: 0, duration: 0.5, ease: 'none' },
-                            '-=0.5',
+                        // light: the front darkens as it rises, the page below comes out of its shadow
+                        .fromTo(
+                            shade,
+                            { opacity: 0 },
+                            { opacity: 0.7, duration: 0.6, ease: 'sine.in' },
+                            'turn',
+                        )
+                        .set(shade, { opacity: 0 }, 'turn+=0.6')
+                        .fromTo(
+                            cast,
+                            { opacity: 0.8 },
+                            { opacity: 0, duration: 1, ease: 'sine.out' },
+                            'turn',
+                        )
+                        .fromTo(
+                            drop,
+                            { opacity: 0 },
+                            { opacity: 0.85, duration: 0.6, ease: 'sine.in' },
+                            'turn+=0.6',
                         )
                         // the black logo page rests a moment, then the spread fades into the next one
-                        .to({}, { duration: 0.15 })
+                        .to({}, { duration: 0.2 })
                         .to(pg, { opacity: 0, duration: 0.3, ease: 'none' })
                         .set(pg, { visibility: 'hidden' })
-                        .to({}, { duration: 0.15 }),
-                );
+                        .to({}, { duration: 0.15 });
+                });
             }
 
             // numbers count up
@@ -666,7 +693,9 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                                 <article key={p.id} className="st-case">
                                     <div className="st-page st-page-l">
                                         {leftPage(p, k)}
+                                        <span className="st-drop" aria-hidden />
                                     </div>
+                                    <span className="st-cast" aria-hidden />
                                     <div className="st-page st-page-r">
                                         <button
                                             type="button"

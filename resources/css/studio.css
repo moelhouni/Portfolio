@@ -2001,3 +2001,76 @@
         padding: 18px;
     }
 }
+
+/* page turn: deeper perspective so the page stays inside the book, plus soft shadows */
+@media (min-width: 961px) {
+    .st-case {
+        perspective: 6000px;
+        perspective-origin: 50% 50%;
+    }
+    .st-case-shade {
+        backface-visibility: hidden;
+        border-radius: inherit;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.25) 60%,
+            rgba(255, 255, 255, 0.04)
+        );
+    }
+    /* shadow the lifting page throws on the page below */
+    .st-cast {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        right: 0;
+        z-index: 1;
+        opacity: 0;
+        pointer-events: none;
+        border-radius: 0 26px 26px 0;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.35) 35%,
+            transparent 75%
+        );
+    }
+    /* shadow on the left page just before the turned page lands on it */
+    .st-drop {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        opacity: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        background: linear-gradient(
+            270deg,
+            rgba(0, 0, 0, 0.8),
+            rgba(0, 0, 0, 0.3) 40%,
+            transparent 80%
+        );
+    }
+}
+@media (max-width: 960px) {
+    .st-cast,
+    .st-drop {
+        display: none;
+    }
+}
+@media (min-width: 961px) {
+    .st-page-r .st-face,
+    .st-page-r .st-case-shade {
+        border-radius: 0 26px 26px 0;
+        overflow: hidden;
+    }
+    .st-page-r .st-case-shade {
+        transform: translateZ(1px);
+    }
+}
+@media (min-width: 961px) {
+    /* once turned, the back face sits on the left, so round its outer corners there */
+    .st-page-r .st-back {
+        border-radius: 26px 0 0 26px;
+    }
+}
