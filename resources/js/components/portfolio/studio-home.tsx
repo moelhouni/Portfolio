@@ -687,13 +687,24 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                     <div className="st-cases">
                         {/* the book opens on its inside cover */}
                         <article className="st-case st-cover">
-                            <div className="st-page st-page-l st-cover-l">
+                            <div
+                                className="st-page st-page-l st-cover-l"
+                                onPointerMove={(e) => {
+                                    const r =
+                                        e.currentTarget.getBoundingClientRect();
+                                    e.currentTarget.style.setProperty(
+                                        '--mx',
+                                        `${e.clientX - r.left}px`,
+                                    );
+                                    e.currentTarget.style.setProperty(
+                                        '--my',
+                                        `${e.clientY - r.top}px`,
+                                    );
+                                }}
+                            >
                                 <span className="st-cover-frame" aria-hidden />
                                 <span className="st-cover-ring">
                                     <Mark size={84} />
-                                </span>
-                                <span className="st-cover-name">
-                                    Mohamed Elhouni
                                 </span>
                                 <span className="st-cover-year">
                                     {new Date().getFullYear()}
