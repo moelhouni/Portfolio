@@ -706,9 +706,6 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                                 <span className="st-cover-ring">
                                     <Mark size={84} />
                                 </span>
-                                <span className="st-cover-year">
-                                    {new Date().getFullYear()}
-                                </span>
                                 <span className="st-drop" aria-hidden />
                             </div>
                             <span className="st-cast" aria-hidden />
