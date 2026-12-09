@@ -2107,3 +2107,184 @@
     flex: none;
     color: #fff;
 }
+
+/* Every project: panels that open on hover or tap */
+.st-acc {
+    display: flex;
+    gap: 12px;
+    height: 560px;
+}
+.st-acc-item {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 26px;
+    padding: 0;
+    background: #140405;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.st-acc-item.on {
+    flex: 6 1 0;
+}
+.st-acc-item img,
+.st-acc-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+        transform 0.8s ease,
+        filter 0.6s ease;
+}
+.st-acc-item img {
+    filter: brightness(0.45) saturate(0.9);
+}
+.st-acc-item.on img {
+    filter: brightness(0.8);
+    transform: scale(1.03);
+}
+.st-acc-art {
+    display: grid;
+    place-items: center;
+    font:
+        800 clamp(56px, 7vw, 120px) / 1 'Unbounded',
+        sans-serif;
+    color: transparent;
+    background:
+        radial-gradient(circle at 30% 25%, #7a1418, transparent 60%),
+        linear-gradient(160deg, #3a0a0d, #0d0203);
+}
+.st-acc-item.on .st-acc-art {
+    color: rgba(255, 255, 255, 0.12);
+}
+.st-acc-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 2, 3, 0.85), transparent 55%);
+    pointer-events: none;
+}
+.st-acc-num {
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    left: 18px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    font-size: 14px;
+    font-weight: 600;
+}
+.st-acc-label {
+    position: absolute;
+    z-index: 2;
+    top: 80px;
+    left: 50%;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 17px;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+}
+.st-acc-item.on .st-acc-label {
+    opacity: 0;
+}
+.st-acc-card {
+    position: absolute;
+    z-index: 2;
+    left: 22px;
+    bottom: 22px;
+    width: min(460px, calc(100% - 44px));
+    display: grid;
+    gap: 10px;
+    padding: 26px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(40, 8, 10, 0.45);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition:
+        opacity 0.35s ease,
+        transform 0.5s ease;
+}
+.st-acc-item.on .st-acc-card {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+}
+.st-acc-type {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ff8a8f;
+}
+.st-acc-card b {
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.15;
+}
+.st-acc-sum {
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.75);
+}
+.st-acc-open {
+    justify-self: start;
+    margin-top: 4px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+}
+
+@media (max-width: 960px) {
+    .st-acc {
+        flex-direction: column;
+        height: auto;
+        gap: 10px;
+    }
+    .st-acc-item {
+        flex: none;
+        height: 72px;
+        border-radius: 20px;
+        transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .st-acc-item.on {
+        flex: none;
+        height: 440px;
+    }
+    .st-acc-num {
+        top: 14px;
+        left: 14px;
+    }
+    .st-acc-label {
+        top: 50%;
+        left: 74px;
+        writing-mode: horizontal-tb;
+        transform: translateY(-50%);
+        max-width: calc(100% - 90px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 15px;
+    }
+    .st-acc-card {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        padding: 18px;
+    }
+}
