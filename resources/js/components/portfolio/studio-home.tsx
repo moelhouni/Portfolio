@@ -24,6 +24,12 @@ const EMAIL = 'mailto:moelhouni020@gmail.com';
 // contact logos, all drawn in the button's text colour
 const LINKEDIN =
     'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
+// Clean shots for the projects that have one.
+const SHOTS: Record<string, string> = {
+    'O3 Employee Portal': '/images/work/portal-red.webp',
+    'O3 Suppliers': '/images/work/suppliers-red.webp',
+};
+
 const ContactIcon = ({ d }: { d: string }) => (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d={d} />
@@ -59,7 +65,7 @@ export default function StudioHome({ projects: raw, lang }: Props) {
     const ar = lang === 'ar';
     const root = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState<number | null>(null);
-    const [showAll, setShowAll] = useState(false);
+    const [pick, setPick] = useState(0);
     const [intro, setIntro] = useState(() => !introDone);
     const [active, setActive] = useState(0);
     const [light, setLight] = useState(false);
@@ -694,50 +700,58 @@ export default function StudioHome({ projects: raw, lang }: Props) {
 
                 <div className="st-all">
                     <h3>{s.allTitle}</h3>
-                    <div className="st-grid">
-                        {projects
-                            .slice(0, showAll ? projects.length : 3)
-                            .map((p, i) => (
+                    <div className="st-acc">
+                        {projects.map((p, i) => {
+                            const img = p.image ?? SHOTS[p.title];
+                            const on = i === pick;
+
+                            return (
                                 <button
                                     type="button"
                                     key={p.id}
-                                    className="st-tile"
-                                    onClick={() => setOpen(i)}
+                                    className={
+                                        'st-acc-item' + (on ? ' on' : '')
+                                    }
+                                    onPointerEnter={(e) =>
+                                        e.pointerType === 'mouse' && setPick(i)
+                                    }
+                                    onFocus={() => setPick(i)}
+                                    onClick={() =>
+                                        on ? setOpen(i) : setPick(i)
+                                    }
                                 >
-                                    <span className="st-tile-media">
-                                        <span className="grid" aria-hidden />
-                                        <b>{initials(p.title)}</b>
-                                        <span className="st-tile-open">
-                                            {s.viewCase}
+                                    {img ? (
+                                        <img src={img} alt="" loading="lazy" />
+                                    ) : (
+                                        <span
+                                            className="st-acc-art"
+                                            aria-hidden
+                                        >
+                                            {initials(p.title)}
+                                        </span>
+                                    )}
+                                    <span className="st-acc-num">
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    <span className="st-acc-label" dir="ltr">
+                                        {name(p)}
+                                    </span>
+                                    <span className="st-acc-card">
+                                        <span className="st-acc-type">
+                                            {t.type[p.type] ?? p.type}
+                                        </span>
+                                        <b dir="ltr">{name(p)}</b>
+                                        <span className="st-acc-sum">
+                                            {text(p)}
+                                        </span>
+                                        <span className="st-acc-open">
+                                            {s.viewCase} →
                                         </span>
                                     </span>
-                                    <span className="st-tile-meta">
-                                        <b dir="ltr">{name(p)}</b>
-                                        <span>{t.type[p.type] ?? p.type}</span>
-                                    </span>
-                                    <span className="st-tile-sum">
-                                        {text(p)}
-                                    </span>
                                 </button>
-                            ))}
+                            );
+                        })}
                     </div>
-                    {projects.length > 3 && (
-                        <div className="st-more">
-                            <button
-                                type="button"
-                                className="st-btn st-btn-wine"
-                                onClick={() => {
-                                    setShowAll((v) => !v);
-                                    window.setTimeout(
-                                        () => ScrollTrigger.refresh(),
-                                        60,
-                                    );
-                                }}
-                            >
-                                {showAll ? t.showLess : t.viewAll}
-                            </button>
-                        </div>
-                    )}
                 </div>
             </section>
 
