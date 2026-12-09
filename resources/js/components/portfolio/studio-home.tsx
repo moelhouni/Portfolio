@@ -685,6 +685,30 @@ export default function StudioHome({ projects: raw, lang }: Props) {
 
                 <div className="st-hwrap">
                     <div className="st-cases">
+                        {/* the book opens on its inside cover */}
+                        <article className="st-case st-cover">
+                            <div className="st-page st-page-l st-cover-l">
+                                <Mark size={96} />
+                                <span className="st-drop" aria-hidden />
+                            </div>
+                            <span className="st-cast" aria-hidden />
+                            <div className="st-page st-page-r">
+                                <div className="st-face st-cover-r">
+                                    <b className="st-cover-word">DETCHH</b>
+                                    <span className="st-cover-sub">
+                                        {s.workTitle.join(' ')}
+                                    </span>
+                                </div>
+                                <div
+                                    className="st-face st-back"
+                                    aria-hidden
+                                    inert
+                                >
+                                    {cases[0] && leftPage(cases[0], 0)}
+                                </div>
+                                <span className="st-case-shade" aria-hidden />
+                            </div>
+                        </article>
                         {cases.map((p, k) => {
                             const i = projects.indexOf(p);
                             return (
