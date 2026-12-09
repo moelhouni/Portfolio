@@ -347,11 +347,9 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                             { opacity: 0.85, duration: 0.6, ease: 'sine.in' },
                             'turn+=0.6',
                         )
-                        // the black logo page rests a moment, then the spread fades into the next one
-                        .to({}, { duration: 0.2 })
-                        .to(pg, { opacity: 0, duration: 0.3, ease: 'none' })
+                        // the back of the page is the next project's left page, so the swap is invisible
                         .set(pg, { visibility: 'hidden' })
-                        .to({}, { duration: 0.15 });
+                        .to({}, { duration: 0.3 });
                 });
             }
 
@@ -710,12 +708,14 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                                                 {k * 2 + 2} / {cases.length * 2}
                                             </span>
                                         </button>
-                                        <span
+                                        <div
                                             className="st-face st-back"
                                             aria-hidden
+                                            inert
                                         >
-                                            <Mark size={64} />
-                                        </span>
+                                            {cases[k + 1] &&
+                                                leftPage(cases[k + 1], k + 1)}
+                                        </div>
                                         <span
                                             className="st-case-shade"
                                             aria-hidden

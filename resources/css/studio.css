@@ -2074,3 +2074,19 @@
         border-radius: 26px 0 0 26px;
     }
 }
+/* back of the turning page: the next project's left page */
+@media (min-width: 961px) {
+    .st-page-r .st-back {
+        display: flex;
+        align-items: center;
+        place-items: initial;
+        padding: 48px 52px;
+        color: var(--text);
+        text-align: start;
+        background: linear-gradient(90deg, var(--ink) 80%, #1c0707 100%);
+    }
+    .st-back .st-folio {
+        inset-inline-end: auto;
+        inset-inline-start: 28px;
+    }
+}
