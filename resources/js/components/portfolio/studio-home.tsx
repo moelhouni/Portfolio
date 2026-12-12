@@ -461,7 +461,7 @@ export default function StudioHome({ projects: raw, lang }: Props) {
 
     return (
         <div ref={root} className="st" lang={lang} dir={ar ? 'rtl' : 'ltr'}>
-            <Head title={ar ? 'محمد الهوني' : 'Mohamed Elhouni'}>
+            <Head title="Software Engineer">
                 <link
                     rel="stylesheet"
                     href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
