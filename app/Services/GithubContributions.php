@@ -8,7 +8,7 @@ use Throwable;
 
 /**
  * Daily contribution counts for the last year, from GitHub's GraphQL API.
- * Cached for a few hours so the home page doesn't call GitHub on every visit.
+ * Cached for an hour so the home page doesn't call GitHub on every visit.
  */
 class GithubContributions
 {
@@ -36,7 +36,7 @@ class GithubContributions
             return null;
         }
 
-        return Cache::remember("github-contributions:{$login}", now()->addHours(6), function () use ($token, $login) {
+        return Cache::remember("github-contributions:{$login}", now()->addHour(), function () use ($token, $login) {
             try {
                 $weeks = Http::withToken($token)
                     ->timeout(8)
