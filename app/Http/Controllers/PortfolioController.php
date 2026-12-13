@@ -15,6 +15,7 @@ class PortfolioController extends Controller
             'projects' => Project::orderBy('sort')->get(),
             // loaded after the page so a slow GitHub never holds it up
             'contributions' => Inertia::defer(fn () => $github->get()),
+            'contact' => config('portfolio.contact'),
         ]);
     }
 
