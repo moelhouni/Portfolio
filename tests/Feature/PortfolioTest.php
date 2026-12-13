@@ -20,6 +20,15 @@ class PortfolioTest extends TestCase
         $this->get('/')->assertOk()->assertSee('O3 Employee Portal');
     }
 
+    public function test_home_page_gets_contact_links_from_config(): void
+    {
+        config(['portfolio.contact' => ['whatsapp' => '100200300', 'email' => 'me@example.com']]);
+
+        $this->get('/')->assertOk()->assertInertia(fn ($page) => $page
+            ->where('contact.whatsapp', '100200300')
+            ->where('contact.email', 'me@example.com'));
+    }
+
     public function test_project_page_loads(): void
     {
         $project = Project::create(['title' => 'Test Project', 'summary' => 'Summary', 'color' => '#7c6cff']);

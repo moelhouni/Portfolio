@@ -12,6 +12,7 @@ class PortfolioController extends Controller
     {
         return Inertia::render('public/home', [
             'projects' => Project::orderBy('sort')->get(),
+            'contact' => config('portfolio.contact'),
         ]);
     }
 

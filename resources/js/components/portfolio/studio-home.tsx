@@ -18,8 +18,6 @@ import '../../../css/portfolio.css';
 import '../../../css/studio.css';
 
 // WhatsApp chat link: the number is only in the link, never shown on the page
-const WHATSAPP = 'https://wa.me/218930202003';
-const EMAIL = 'mailto:moelhouni020@gmail.com';
 
 // contact logos, all drawn in the button's text colour
 const LINKEDIN =
@@ -50,7 +48,9 @@ const initials = (t: string) =>
         .join('')
         .slice(0, 3);
 
-type Props = { projects: Project[]; lang: Lang };
+export type Contact = { whatsapp: string | null; email: string | null };
+
+type Props = { projects: Project[]; contact: Contact; lang: Lang };
 
 type Lenis = {
     scrollTo: (t: string | number, o?: object) => void;
@@ -58,7 +58,7 @@ type Lenis = {
 };
 const lenis = () => (window as unknown as { lenis?: Lenis }).lenis;
 
-export default function StudioHome({ projects: raw, lang }: Props) {
+export default function StudioHome({ projects: raw, contact, lang }: Props) {
     useSmoothScroll();
     const s = STUDIO[lang];
     const t = DICT[lang];
@@ -891,19 +891,26 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                 </h2>
                 <p className="st-lead st-reveal">{s.contactLead}</p>
                 <div className="st-actions st-contact-links st-reveal">
-                    <a
-                        href={WHATSAPP}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="st-btn st-btn-wine"
-                    >
-                        <ContactIcon d={siWhatsapp.path} />
-                        {t.whatsapp}
-                    </a>
-                    <a href={EMAIL} className="st-btn st-btn-ghost">
-                        <ContactIcon d={siGmail.path} />
-                        {s.email}
-                    </a>
+                    {contact.whatsapp && (
+                        <a
+                            href={`https://wa.me/${contact.whatsapp}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="st-btn st-btn-wine"
+                        >
+                            <ContactIcon d={siWhatsapp.path} />
+                            {t.whatsapp}
+                        </a>
+                    )}
+                    {contact.email && (
+                        <a
+                            href={`mailto:${contact.email}`}
+                            className="st-btn st-btn-ghost"
+                        >
+                            <ContactIcon d={siGmail.path} />
+                            {s.email}
+                        </a>
+                    )}
                     <a
                         href="https://www.linkedin.com/in/moelhouni"
                         target="_blank"
