@@ -7,6 +7,8 @@ import ProjectModal from '@/components/portfolio/project-modal';
 import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
 import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
+import ContributionSkyline from '@/components/ui/contribution-skyline';
+import type { ContributionDay } from '@/components/ui/contribution-skyline';
 import {
     gsap,
     ScrollTrigger,
@@ -30,6 +32,12 @@ const SHOTS: Record<string, string> = {
     'O3 Suppliers': '/images/work/suppliers-red.webp',
 };
 
+// GitHub activity in the site's reds, darkest to brightest
+const ACTIVITY_PALETTE = {
+    light: ['#f3b7bb', '#e0606a', '#b3121e', '#6e0a10'],
+    dark: ['#3d0a0e', '#76101a', '#b3121e', '#ff4d5a'],
+};
+
 const ContactIcon = ({ d }: { d: string }) => (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d={d} />
@@ -50,7 +58,11 @@ const initials = (t: string) =>
         .join('')
         .slice(0, 3);
 
-type Props = { projects: Project[]; lang: Lang };
+type Props = {
+    projects: Project[];
+    contributions?: ContributionDay[] | null;
+    lang: Lang;
+};
 
 type Lenis = {
     scrollTo: (t: string | number, o?: object) => void;
@@ -58,7 +70,11 @@ type Lenis = {
 };
 const lenis = () => (window as unknown as { lenis?: Lenis }).lenis;
 
-export default function StudioHome({ projects: raw, lang }: Props) {
+export default function StudioHome({
+    projects: raw,
+    contributions,
+    lang,
+}: Props) {
     useSmoothScroll();
     const s = STUDIO[lang];
     const t = DICT[lang];
@@ -878,6 +894,24 @@ export default function StudioHome({ projects: raw, lang }: Props) {
                         </li>
                     ))}
                 </ol>
+                {/* real GitHub activity, refreshed from the API every few hours */}
+                {contributions && contributions.length > 0 && (
+                    <div className="st-activity st-reveal">
+                        <ContributionSkyline
+                            data={contributions}
+                            palette={ACTIVITY_PALETTE}
+                            footer={
+                                <a
+                                    href="https://github.com/moelhouni"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    github.com/moelhouni
+                                </a>
+                            }
+                        />
+                    </div>
+                )}
             </section>
 
             {/* Contact */}
