@@ -3,15 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Services\GithubContributions;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PortfolioController extends Controller
 {
-    public function home(): Response
+    public function home(GithubContributions $github): Response
     {
         return Inertia::render('public/home', [
             'projects' => Project::orderBy('sort')->get(),
+            // loaded after the page so a slow GitHub never holds it up
+            'contributions' => Inertia::defer(fn () => $github->get()),
         ]);
     }
 

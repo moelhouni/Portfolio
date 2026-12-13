@@ -16,6 +16,7 @@ Set these on the host (never commit `.env`):
 | `DB_CONNECTION` + DB credentials | MySQL or Postgres from the host                                                                   |
 | `ADMIN_EMAIL`                    | the email you will log in with                                                                    |
 | `ADMIN_PASSWORD`                 | a strong password (16+ characters), **required in production**                                    |
+| `GITHUB_TOKEN`                   | optional: a GitHub token with `read:user`, shows your real activity on the home page             |
 | `PORTFOLIO_IMAGES_DISK`          | `s3` on hosts whose disk is wiped on deploy (Laravel Cloud, Railway); `public` on a normal server |
 | `SESSION_SECURE_COOKIE`          | `true` (cookies are only sent over https)                                                         |
 | `AWS_*` / bucket settings        | only when `PORTFOLIO_IMAGES_DISK=s3` (Laravel Cloud fills these when you attach a bucket)         |
