@@ -1407,8 +1407,6 @@
 .st-foot a:hover {
     color: #e0303a;
 }
-
-/* ---------- round 7: DETCHH as a living wordmark ---------- */
 .st-giant {
     font-family: 'Unbounded', 'Geist', sans-serif;
     font-weight: 800;
@@ -1416,30 +1414,6 @@
     line-height: 0.9;
     letter-spacing: -0.05em;
     padding-block: 0.08em 0.04em;
-}
-.st-giant .c {
-    /* dark at the top, glowing towards the bottom, and the light keeps moving */
-    background-image: linear-gradient(
-        180deg,
-        #3a0404 0%,
-        #8a0303 30%,
-        #d0202c 60%,
-        #f4c4c4 85%,
-        #8a0303 100%
-    );
-    background-size: 100% 220%;
-    animation:
-        st-sheen 5s ease-in-out infinite alternate,
-        st-wave 4.2s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -0.6s), calc(var(--i) * -0.35s);
-}
-@keyframes st-sheen {
-    from {
-        background-position: 50% 0%;
-    }
-    to {
-        background-position: 50% 100%;
-    }
 }
 @keyframes st-wave {
     0%,
@@ -1455,68 +1429,6 @@
         translate: 0 -0.9vw;
         scale: 1.12;
     }
-}
-@media (prefers-reduced-motion: reduce) {
-    .st-giant .c {
-        animation: none;
-    }
-}
-/* empty outline first; the colour rises from the bottom as you scroll */
-.st-giant .c {
-    --fill: 0;
-    -webkit-text-stroke: 0;
-    background-image:
-        linear-gradient(
-            to top,
-            transparent calc(var(--fill) * 100%),
-            rgba(18, 4, 4, 0.86) calc(var(--fill) * 100%)
-        ),
-        linear-gradient(
-            180deg,
-            #3a0404 0%,
-            #8a0303 30%,
-            #d0202c 60%,
-            #f4c4c4 85%,
-            #8a0303 100%
-        );
-    background-size:
-        100% 100%,
-        100% 220%;
-    background-repeat: no-repeat;
-}
-@keyframes st-sheen {
-    from {
-        background-position:
-            0 0,
-            50% 0%;
-    }
-    to {
-        background-position:
-            0 0,
-            50% 100%;
-    }
-}
-/* final: one red gradient across the whole word (like "something."), filled by a level */
-.st-giant {
-    --fill: 0;
-    color: transparent;
-    background-image:
-        linear-gradient(
-            to top,
-            transparent calc(var(--fill) * 100%),
-            rgba(24, 6, 6, 0.9) calc(var(--fill) * 100%)
-        ),
-        linear-gradient(to top, var(--fill-edge, transparent) 0, transparent 0),
-        var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-}
-.st-giant .c {
-    background: none;
-    -webkit-text-stroke: 0;
-    color: transparent;
-    animation: st-wave 4.2s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -0.35s);
 }
 /* real macOS window buttons: the symbols show when you hover the bar */
 .st-browser .dots i {
@@ -1543,66 +1455,6 @@
 }
 .st-browser:hover .dots i {
     color: rgba(0, 0, 0, 0.55);
-}
-/* DETCHH: a soft light sweeps across it, like the red buttons */
-.st-giant {
-    background-image:
-        linear-gradient(
-            to top,
-            transparent calc(var(--fill) * 100%),
-            rgba(24, 6, 6, 0.9) calc(var(--fill) * 100%)
-        ),
-        linear-gradient(
-            100deg,
-            transparent 42%,
-            rgba(255, 220, 220, 0.45) 50%,
-            transparent 58%
-        ),
-        var(--grad);
-    background-size:
-        100% 100%,
-        250% 100%,
-        100% 100%;
-    background-repeat: no-repeat;
-    animation: st-giant-sweep 4.5s ease-in-out infinite;
-}
-@keyframes st-giant-sweep {
-    from {
-        background-position:
-            0 0,
-            150% 0,
-            0 0;
-    }
-    70%,
-    to {
-        background-position:
-            0 0,
-            -60% 0,
-            0 0;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .st-giant {
-        animation: none;
-    }
-}
-/* the sweep keeps going, one pass after another */
-.st-giant {
-    animation: st-giant-loop 2.8s linear infinite;
-}
-@keyframes st-giant-loop {
-    from {
-        background-position:
-            0 0,
-            160% 0,
-            0 0;
-    }
-    to {
-        background-position:
-            0 0,
-            -60% 0,
-            0 0;
-    }
 }
 /* back to top: soft light text with a red line growing under it */
 .st-foot a {
@@ -1662,35 +1514,6 @@
 }
 .st-foot > a {
     justify-self: end;
-}
-/* DETCHH: no automatic sweep; a white light sits under the mouse instead */
-.st-giant {
-    --glow: 0;
-    animation: none;
-    background-image:
-        linear-gradient(
-            to top,
-            transparent calc(var(--fill) * 100%),
-            rgba(24, 6, 6, 0.9) calc(var(--fill) * 100%)
-        ),
-        radial-gradient(
-            calc(var(--glow) * 16vw) circle at var(--mx, 50%) var(--my, 50%),
-            rgba(255, 240, 240, 0.95),
-            rgba(255, 200, 200, 0.4) 45%,
-            transparent 100%
-        ),
-        var(--grad);
-    background-size: 100% 100%;
-    background-position: 0 0;
-    transition: --glow 0.4s;
-}
-@property --glow {
-    syntax: '<number>';
-    inherits: true;
-    initial-value: 0;
-}
-.st-giant:hover {
-    --glow: 1;
 }
 
 /* ---------- phones: the book becomes a swipeable deck of single cards ---------- */
@@ -2200,5 +2023,64 @@
 @media (max-width: 480px) {
     .st-activity .grid-cols-2 {
         grid-template-columns: 1fr;
+    }
+}
+
+/* DETCHH fills like liquid: a wavy surface rises as you scroll down and drains as you scroll up.
+   --fill is set by the scroll; the two waves drift sideways so the surface keeps moving. */
+@property --glow {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+.st-giant {
+    --fill: 0;
+    --glow: 0;
+    --wave-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V200C366 186 334 186 300 200S234 214 200 200S134 186 100 200S34 214 0 200Z' fill='%23140505' fill-opacity='.93'/%3E%3C/svg%3E");
+    --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V196C350 212 300 212 200 196S50 180 0 196Z' fill='%23140505' fill-opacity='.55'/%3E%3C/svg%3E");
+    background-image:
+        var(--wave-a), var(--wave-b),
+        radial-gradient(
+            calc(var(--glow) * 16vw) circle at var(--mx, 50%) var(--my, 50%),
+            rgba(255, 240, 240, 0.95),
+            rgba(255, 200, 200, 0.4) 45%,
+            transparent 100%
+        ),
+        var(--grad);
+    background-repeat: repeat-x, repeat-x, no-repeat, no-repeat;
+    background-size:
+        50% 200%,
+        70% 200%,
+        100% 100%,
+        100% 100%;
+    background-position-y:
+        calc(var(--fill) * 100%), calc(var(--fill) * 100%), 0, 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: st-liquid 5s linear infinite;
+    transition: --glow 0.4s;
+}
+.st-giant:hover {
+    --glow: 1;
+}
+.st-giant .c {
+    background: none;
+    color: transparent;
+    animation: st-wave 4.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.35s);
+}
+@keyframes st-liquid {
+    from {
+        background-position-x: 0%, 100%, 0, 0;
+    }
+    to {
+        background-position-x: 100%, 0%, 0, 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-giant,
+    .st-giant .c {
+        animation: none;
     }
 }
