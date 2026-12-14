@@ -84,6 +84,26 @@ export default function StudioHome({
     const root = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState<number | null>(null);
     const [pick, setPick] = useState(0);
+    // the GitHub chart arrives late and grows when it turns 3D, so re-measure scroll positions whenever the page height changes
+    useEffect(() => {
+        let id = 0;
+        let last = document.body.scrollHeight;
+        const ro = new ResizeObserver(() => {
+            if (document.body.scrollHeight === last) {
+                return;
+            }
+
+            last = document.body.scrollHeight;
+            window.clearTimeout(id);
+            id = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+        });
+        ro.observe(document.body);
+
+        return () => {
+            ro.disconnect();
+            window.clearTimeout(id);
+        };
+    }, []);
     const [intro, setIntro] = useState(() => !introDone);
     const [active, setActive] = useState(0);
     const [light, setLight] = useState(false);
@@ -415,12 +435,12 @@ export default function StudioHome({
                 },
             });
 
-            // ...and fills like a rising level: full at the very bottom of the page, draining as you scroll back up
+            // ...and fills like liquid once it is on screen: full at the very bottom, draining as you scroll back up
             gsap.fromTo(
                 '.st-giant',
-                { '--fill': 0 },
+                { '--fill': -0.08 },
                 {
-                    '--fill': 1,
+                    '--fill': 1.08,
                     ease: 'none',
                     scrollTrigger: {
                         trigger: '.st-giant',
