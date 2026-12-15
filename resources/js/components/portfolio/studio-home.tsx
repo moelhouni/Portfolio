@@ -475,21 +475,32 @@ export default function StudioHome({
                             <i /> {s.roles[1]}
                         </p>
                         <p className="st-lead">{s.lead}</p>
-                        <a
-                            href="#work"
-                            onClick={go('#work')}
-                            className="st-btn st-btn-wine"
-                        >
-                            {s.seeWork}
-                            <span aria-hidden>{ar ? '←' : '→'}</span>
-                        </a>
+                        <div className="st-hero-btns">
+                            <a
+                                href="#work"
+                                onClick={go('#work')}
+                                className="st-btn st-btn-wine"
+                            >
+                                {s.seeWork}
+                                <span aria-hidden>{ar ? '←' : '→'}</span>
+                            </a>
+                            <a
+                                href="/cv.pdf"
+                                download
+                                className="st-btn st-btn-ghost"
+                            >
+                                {t.cv}
+                            </a>
+                        </div>
                     </div>
                     <a
-                        href="/cv.pdf"
-                        download
+                        href="https://github.com/moelhouni"
+                        target="_blank"
+                        rel="noreferrer"
                         className="st-btn st-btn-ghost fade"
                     >
-                        {t.cv}
+                        <ContactIcon d={siGithub.path} />
+                        GitHub
                     </a>
                 </div>
             </header>
