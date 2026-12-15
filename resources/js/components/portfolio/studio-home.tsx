@@ -7,7 +7,7 @@ import CaseSheet from '@/components/portfolio/case-sheet';
 import { cardCover, initials } from '@/components/portfolio/covers';
 import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
-import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
+import { STUDIO } from '@/components/portfolio/studio-i18n';
 import ContributionSkyline from '@/components/ui/contribution-skyline';
 import ImageStreamHero from '@/components/portfolio/corridor';
 import type { ContributionDay } from '@/components/ui/contribution-skyline';
@@ -38,8 +38,11 @@ const ContactIcon = ({ d }: { d: string }) => (
     </svg>
 );
 
+// the opening intro (red wave + name). Off for now; set to true to bring it back.
+const SHOW_INTRO = false;
+
 // set once the intro has played in this page load; a language switch re-mounts the page but skips it
-let introDone = false;
+let introDone = !SHOW_INTRO;
 
 export type Contact = { whatsapp: string | null; email: string | null };
 
@@ -95,14 +98,6 @@ export default function StudioHome({
     const [light, setLight] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    const [shot, setShot] = useState(0);
-    useEffect(() => {
-        const id = window.setInterval(
-            () => setShot((n) => (n + 1) % SHOWCASE.length),
-            3800,
-        );
-        return () => window.clearInterval(id);
-    }, []);
     const work = projects.filter((p) => p.type === 'Work').length;
     // em dashes read as machine-written: swap them for plain punctuation
     const plain = (v: string) => v.replace(/\s*—\s*/g, ar ? '، ' : ', ');
@@ -243,14 +238,7 @@ export default function StudioHome({
         if (reduce) return;
 
         const ctx = gsap.context(() => {
-            // hero text rises in after the curtain
-            gsap.from('.st-hero .rise', {
-                yPercent: 105,
-                duration: 1.2,
-                stagger: 0.08,
-                ease: 'expo.out',
-                delay: introDone ? 0.15 : 3.7,
-            });
+            // hero fades in after the curtain
             gsap.from('.st-hero .fade', {
                 opacity: 0,
                 y: 18,
@@ -259,11 +247,9 @@ export default function StudioHome({
                 delay: introDone ? 0.4 : 4,
             });
 
-            // the showcase leans back a little as the page scrolls away
-            gsap.to('.st-device', {
-                rotateY: -10,
-                rotateX: 8,
-                y: 60,
+            // the name opens as you scroll down: first line goes left, second goes right.
+            // scrolling back up brings them together again.
+            const open = {
                 ease: 'none',
                 scrollTrigger: {
                     trigger: '.st-hero',
@@ -271,7 +257,9 @@ export default function StudioHome({
                     end: 'bottom top',
                     scrub: true,
                 },
-            });
+            };
+            gsap.to('.st-name-1', { xPercent: -25, ...open });
+            gsap.to('.st-name-2', { xPercent: 25, ...open });
 
             // statement words light up one by one
             gsap.fromTo(
@@ -469,71 +457,54 @@ export default function StudioHome({
             {/* Hero */}
             <header id="top" className="st-hero">
                 <div className="st-glow" aria-hidden />
-                <div className="st-hero-text">
-                    <p className="st-avail fade">
-                        <i /> {s.roles[1]}
-                    </p>
-                    <h1 className="st-h1">
-                        <span className="ln">
-                            <span className="rise">{t.name[0]}</span>
-                        </span>
-                        <span className="ln">
-                            <span className="rise st-grad">{t.name[1]}</span>
-                        </span>
+                <div className="st-hero-art fade">
+                    <img
+                        src="/images/hero.webp"
+                        alt=""
+                        width={1812}
+                        height={1558}
+                        fetchPriority="high"
+                    />
+                    {/* white text with difference blend: dark on the wall, light on the suit */}
+                    <h1 className="st-hero-name">
+                        <span className="st-name-1">{t.name[0]}</span>
+                        <span className="st-name-2 st-grad">{t.name[1]}</span>
                     </h1>
-                    <p className="st-lead fade">{s.lead}</p>
-                    <div className="st-actions fade">
-                        <a
-                            href="#work"
-                            onClick={go('#work')}
-                            className="st-btn st-btn-wine"
-                        >
-                            {s.seeWork}
-                            <span aria-hidden>{ar ? '←' : '→'}</span>
-                        </a>
-                        <a
-                            href="/cv.pdf"
-                            download
-                            className="st-btn st-btn-ghost"
-                        >
-                            {t.cv}
-                        </a>
-                    </div>
                 </div>
 
-                {/* two systems, one frame: it switches between them on its own */}
-                <div className="st-show fade">
-                    <div className="st-device">
-                        <div className="st-browser">
-                            <span className="dots" dir="ltr">
-                                <i className="close">×</i>
-                                <i className="min">−</i>
-                                <i className="max">+</i>
-                            </span>
-                            <span className="url">{SHOWCASE[shot].label}</span>
-                        </div>
-                        <div className="st-device-screen">
-                            {SHOWCASE.map((x, i) => (
-                                <img
-                                    key={x.src}
-                                    src={x.src}
-                                    alt=""
-                                    className={i === shot ? 'on' : ''}
-                                />
-                            ))}
+                <div className="st-hero-foot">
+                    <div className="fade">
+                        <p className="st-avail">
+                            <i /> {s.roles[1]}
+                        </p>
+                        <p className="st-lead">{s.lead}</p>
+                        <div className="st-hero-btns">
+                            <a
+                                href="#work"
+                                onClick={go('#work')}
+                                className="st-btn st-btn-wine"
+                            >
+                                {s.seeWork}
+                                <span aria-hidden>{ar ? '←' : '→'}</span>
+                            </a>
+                            <a
+                                href="/cv.pdf"
+                                download
+                                className="st-btn st-btn-ghost"
+                            >
+                                {t.cv}
+                            </a>
                         </div>
                     </div>
-                    <div className="st-show-dots">
-                        {SHOWCASE.map((x, i) => (
-                            <button
-                                key={x.src}
-                                type="button"
-                                aria-label={x.label}
-                                className={i === shot ? 'on' : ''}
-                                onClick={() => setShot(i)}
-                            />
-                        ))}
-                    </div>
+                    <a
+                        href="https://github.com/moelhouni"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="st-btn st-btn-ghost fade"
+                    >
+                        <ContactIcon d={siGithub.path} />
+                        GitHub
+                    </a>
                 </div>
             </header>
 

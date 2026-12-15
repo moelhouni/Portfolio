@@ -67,9 +67,3 @@ export const STUDIO: Record<Lang, Studio> = {
         loading: 'جارٍ التحميل',
     },
 };
-
-// Login pages of two systems, re-tinted red to match the site (no internal data is shown in them).
-export const SHOWCASE = [
-    { src: '/images/work/portal-red.webp', label: 'staff-portal' },
-    { src: '/images/work/suppliers-red.webp', label: 'vendor-hub' },
-];
