@@ -2451,3 +2451,42 @@
     object-fit: contain;
     border-radius: 12px;
 }
+
+/* no focus ring in the sheet, hover shows by colour instead */
+.cs button,
+.cs a {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.cs-tabs button:hover {
+    background: rgba(179, 18, 30, 0.22);
+    color: #ffd9dc;
+}
+.cs-tabs button:focus-visible {
+    background: rgba(179, 18, 30, 0.35);
+}
+.cs-nav button:hover,
+.cs-nav button:focus-visible {
+    color: #ff6b76;
+}
+.cs-nav button span {
+    transition: transform 0.3s;
+}
+.cs-nav button:hover span:first-child {
+    transform: translateX(-4px);
+}
+.cs-nav button:hover span:last-child {
+    transform: translateX(4px);
+}
+.cs-close {
+    transition:
+        background 0.25s,
+        border-color 0.25s,
+        transform 0.3s;
+}
+.cs-close:hover,
+.cs-close:focus-visible {
+    background: #b3121e;
+    border-color: #b3121e;
+    transform: rotate(90deg);
+}
