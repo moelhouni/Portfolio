@@ -1,13 +1,15 @@
 import { Head } from '@inertiajs/react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { STACK } from '@/components/portfolio/data';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
-import ProjectModal from '@/components/portfolio/project-modal';
+import CaseSheet from '@/components/portfolio/case-sheet';
+import { cardCover, initials } from '@/components/portfolio/covers';
 import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
 import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
 import ContributionSkyline from '@/components/ui/contribution-skyline';
+import ImageStreamHero from '@/components/portfolio/corridor';
 import type { ContributionDay } from '@/components/ui/contribution-skyline';
 import {
     gsap,
@@ -24,12 +26,6 @@ import '../../../css/studio.css';
 // contact logos, all drawn in the button's text colour
 const LINKEDIN =
     'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
-// Clean shots for the projects that have one.
-const SHOTS: Record<string, string> = {
-    'O3 Employee Portal': '/images/work/portal-red.webp',
-    'O3 Suppliers': '/images/work/suppliers-red.webp',
-};
-
 // GitHub activity in the site's reds, darkest to brightest
 const ACTIVITY_PALETTE = {
     light: ['#f3b7bb', '#e0606a', '#b3121e', '#6e0a10'],
@@ -42,19 +38,8 @@ const ContactIcon = ({ d }: { d: string }) => (
     </svg>
 );
 
-// burgundy shades used as each project's own colour (cards and the project popup)
-const WINES = ['#7a0a0a', '#8a0303', '#5a0505', '#9b0b16', '#6b0505'];
-
 // set once the intro has played in this page load; a language switch re-mounts the page but skips it
 let introDone = false;
-
-const initials = (t: string) =>
-    t
-        .split(/\s+/)
-        .filter((w) => /\w/.test(w))
-        .map((w) => w[0])
-        .join('')
-        .slice(0, 3);
 
 export type Contact = { whatsapp: string | null; email: string | null };
 
@@ -72,7 +57,7 @@ type Lenis = {
 const lenis = () => (window as unknown as { lenis?: Lenis }).lenis;
 
 export default function StudioHome({
-    projects: raw,
+    projects,
     contact,
     contributions,
     lang,
@@ -83,7 +68,8 @@ export default function StudioHome({
     const ar = lang === 'ar';
     const root = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState<number | null>(null);
-    const [pick, setPick] = useState(0);
+    // the corridor card that was clicked, so the sheet grows out of it
+    const from = useRef<HTMLElement | null>(null);
     // the GitHub chart arrives late and grows when it turns 3D, so re-measure scroll positions whenever the page height changes
     useEffect(() => {
         let id = 0;
@@ -109,14 +95,6 @@ export default function StudioHome({
     const [light, setLight] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    const projects = useMemo(
-        () => raw.map((p, i) => ({ ...p, color: WINES[i % WINES.length] })),
-        [raw],
-    );
-    // projects with a screenshot are shown as large stacked cards, the rest in a list
-    const cases = projects.filter(
-        (p) => p.featured || p.title === 'O3 Suppliers',
-    );
     const [shot, setShot] = useState(0);
     useEffect(() => {
         const id = window.setInterval(
@@ -128,7 +106,6 @@ export default function StudioHome({
     const work = projects.filter((p) => p.type === 'Work').length;
     // em dashes read as machine-written: swap them for plain punctuation
     const plain = (v: string) => v.replace(/\s*—\s*/g, ar ? '، ' : ', ');
-    const text = (p: Project) => plain((ar && p.summary_ar) || p.summary);
     const name = (p: Project) => p.title.replace(/\s*—\s*/g, ' · ');
 
     const go = (id: string) => (e: React.MouseEvent) => {
@@ -323,74 +300,6 @@ export default function StudioHome({
                 }),
             );
 
-            // selected work: an open book. The section holds and each page turns over to show the next
-            const pages = gsap.utils.toArray<HTMLElement>('.st-case');
-            const rtl = document.documentElement.dir === 'rtl';
-            if (pages.length > 1 && window.innerWidth > 960) {
-                pages.forEach((pg, k) =>
-                    gsap.set(pg, { zIndex: pages.length - k }),
-                );
-                const book = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: '.st-hwrap',
-                        start: 'top top',
-                        end: () =>
-                            `+=${(pages.length - 1) * window.innerHeight}`,
-                        pin: true,
-                        scrub: 0.8,
-                        invalidateOnRefresh: true,
-                    },
-                });
-                pages.slice(0, -1).forEach((pg) => {
-                    const page = pg.querySelector('.st-page-r');
-                    const shade = pg.querySelector('.st-case-shade');
-                    const cast = pg.querySelector('.st-cast');
-                    const drop = pg.querySelector('.st-drop');
-                    book.addLabel('turn')
-                        // the page lifts, bends a little at the middle and settles on the left
-                        .to(
-                            page,
-                            {
-                                keyframes: {
-                                    rotateY: [
-                                        0,
-                                        rtl ? 90 : -90,
-                                        rtl ? 180 : -180,
-                                    ],
-                                    z: [0, 24, 0],
-                                    easeEach: 'sine.inOut',
-                                },
-                                duration: 1.2,
-                                ease: 'none',
-                            },
-                            'turn',
-                        )
-                        // light: the front darkens as it rises, the page below comes out of its shadow
-                        .fromTo(
-                            shade,
-                            { opacity: 0 },
-                            { opacity: 0.7, duration: 0.6, ease: 'sine.in' },
-                            'turn',
-                        )
-                        .set(shade, { opacity: 0 }, 'turn+=0.6')
-                        .fromTo(
-                            cast,
-                            { opacity: 0.8 },
-                            { opacity: 0, duration: 1, ease: 'sine.out' },
-                            'turn',
-                        )
-                        .fromTo(
-                            drop,
-                            { opacity: 0 },
-                            { opacity: 0.85, duration: 0.6, ease: 'sine.in' },
-                            'turn+=0.6',
-                        )
-                        // the back of the page is the next project's left page, so the swap is invisible
-                        .set(pg, { visibility: 'hidden' })
-                        .to({}, { duration: 0.3 });
-                });
-            }
-
             // numbers count up
             gsap.utils
                 .toArray<HTMLElement>('.st-num b[data-to]')
@@ -465,37 +374,6 @@ export default function StudioHome({
                 {c === ' ' ? ' ' : c}
             </span>
         ));
-
-    // the words side of a spread; the back of each turning page shows the next one, so it lands seamlessly
-    const leftPage = (p: Project, k: number) => {
-        const i = projects.indexOf(p);
-        return (
-            <>
-                <div className="st-case-text">
-                    <span className="st-case-n">
-                        {t.type[p.type] ?? p.type}
-                    </span>
-                    <h3>{name(p)}</h3>
-                    <p>{text(p)}</p>
-                    <ul>
-                        {(p.stack ?? []).slice(0, 5).map((x) => (
-                            <li key={x}>{x}</li>
-                        ))}
-                    </ul>
-                    <button
-                        type="button"
-                        className="st-btn st-btn-wine"
-                        onClick={() => setOpen(i)}
-                    >
-                        {s.viewCase}
-                        <span aria-hidden>{ar ? '↖' : '↗'}</span>
-                    </button>
-                </div>
-                <Mark size={30} className="st-page-mark" />
-                <span className="st-folio">{k * 2 + 1}</span>
-            </>
-        );
-    };
 
     return (
         <div ref={root} className="st" lang={lang} dir={ar ? 'rtl' : 'ltr'}>
@@ -721,145 +599,80 @@ export default function StudioHome({
                     <p>{s.workLead}</p>
                 </div>
 
-                <div className="st-hwrap">
-                    <div className="st-cases">
-                        {/* the book opens on its inside cover */}
-                        <article className="st-case st-cover">
-                            <div
-                                className="st-page st-page-l st-cover-l"
-                                onPointerMove={(e) => {
-                                    const r =
-                                        e.currentTarget.getBoundingClientRect();
-                                    e.currentTarget.style.setProperty(
-                                        '--mx',
-                                        `${e.clientX - r.left}px`,
-                                    );
-                                    e.currentTarget.style.setProperty(
-                                        '--my',
-                                        `${e.clientY - r.top}px`,
-                                    );
-                                }}
-                            >
-                                <span className="st-cover-frame" aria-hidden />
-                                <span className="st-cover-ring">
-                                    <Mark size={84} />
-                                </span>
-                                <span className="st-drop" aria-hidden />
-                            </div>
-                            <span className="st-cast" aria-hidden />
-                            <div className="st-page st-page-r">
-                                <div className="st-face st-cover-r">
-                                    <b className="st-cover-word">DETCHH</b>
-                                    <span className="st-cover-sub">
-                                        {s.workTitle.join(' ')}
-                                    </span>
-                                </div>
-                                <div
-                                    className="st-face st-back"
-                                    aria-hidden
-                                    inert
-                                >
-                                    {cases[0] && leftPage(cases[0], 0)}
-                                </div>
-                                <span className="st-case-shade" aria-hidden />
-                            </div>
-                        </article>
-                        {cases.map((p, k) => {
-                            const i = projects.indexOf(p);
-                            return (
-                                <article key={p.id} className="st-case">
-                                    <div className="st-page st-page-l">
-                                        {leftPage(p, k)}
-                                        <span className="st-drop" aria-hidden />
-                                    </div>
-                                    <span className="st-cast" aria-hidden />
-                                    <div className="st-page st-page-r">
-                                        <button
-                                            type="button"
-                                            className="st-face st-case-art"
-                                            onClick={() => setOpen(i)}
-                                            aria-label={p.title}
-                                        >
-                                            <span className="orb" aria-hidden />
-                                            <b>{initials(p.title)}</b>
-                                            <Mark size={30} className="mark" />
-                                            <span className="st-folio">
-                                                {k * 2 + 2} / {cases.length * 2}
-                                            </span>
-                                        </button>
-                                        <div
-                                            className="st-face st-back"
-                                            aria-hidden
-                                            inert
-                                        >
-                                            {cases[k + 1] &&
-                                                leftPage(cases[k + 1], k + 1)}
-                                        </div>
-                                        <span
-                                            className="st-case-shade"
-                                            aria-hidden
-                                        />
-                                    </div>
-                                </article>
-                            );
-                        })}
-                    </div>
-                </div>
+                {/* trial: projects hang on a rail instead of the book */}
+                {/* projects fly toward you down a corridor; hover pauses it, click opens one */}
+                <ImageStreamHero
+                    className="st-rail st-reveal"
+                    cards={projects.length}
+                    speed={34}
+                    onPick={(i, el) => {
+                        from.current = el;
+                        setOpen(i);
+                    }}
+                    images={projects.map((p) => {
+                        const c = cardCover(p);
 
-                <div className="st-all">
-                    <h3>{s.allTitle}</h3>
-                    <div className="st-acc">
-                        {projects.map((p, i) => {
-                            const img = p.image ?? SHOTS[p.title];
-                            const on = i === pick;
-
-                            return (
-                                <button
-                                    type="button"
-                                    key={p.id}
-                                    className={
-                                        'st-acc-item' + (on ? ' on' : '')
-                                    }
-                                    onPointerEnter={(e) =>
-                                        e.pointerType === 'mouse' && setPick(i)
-                                    }
-                                    onFocus={() => setPick(i)}
-                                    onClick={() =>
-                                        on ? setOpen(i) : setPick(i)
-                                    }
-                                >
-                                    {img ? (
-                                        <img src={img} alt="" loading="lazy" />
-                                    ) : (
-                                        <span
-                                            className="st-acc-art"
-                                            aria-hidden
-                                        >
-                                            {initials(p.title)}
-                                        </span>
-                                    )}
-                                    <span className="st-acc-num">
-                                        {String(i + 1).padStart(2, '0')}
+                        return {
+                            alt: name(p),
+                            preview: (
+                                <span className="st-stream-peek">
+                                    <span
+                                        className={
+                                            'st-stream-card' +
+                                            (c.stock ? ' is-cover' : '')
+                                        }
+                                    >
+                                        {c.src && <img src={c.src} alt="" />}
                                     </span>
-                                    <span className="st-acc-label" dir="ltr">
-                                        {name(p)}
-                                    </span>
-                                    <span className="st-acc-card">
-                                        <span className="st-acc-type">
-                                            {t.type[p.type] ?? p.type}
-                                        </span>
+                                    <span className="st-peek-text">
                                         <b dir="ltr">{name(p)}</b>
-                                        <span className="st-acc-sum">
-                                            {text(p)}
-                                        </span>
-                                        <span className="st-acc-open">
-                                            {s.viewCase} →
-                                        </span>
+                                        <small>
+                                            {plain(
+                                                (ar && p.summary_ar) ||
+                                                    p.summary,
+                                            )}
+                                        </small>
                                     </span>
-                                </button>
-                            );
-                        })}
-                    </div>
+                                </span>
+                            ),
+                            node: (
+                                <span
+                                    className={
+                                        'st-stream-card' +
+                                        (c.stock ? ' is-cover' : '')
+                                    }
+                                >
+                                    {c.src ? (
+                                        <img
+                                            src={c.src}
+                                            alt=""
+                                            loading="lazy"
+                                        />
+                                    ) : (
+                                        <b>{initials(p.title)}</b>
+                                    )}
+                                    <span dir="ltr">{name(p)}</span>
+                                </span>
+                            ),
+                        };
+                    })}
+                >
+                    <p className="st-stream-hint">{s.workLead}</p>
+                </ImageStreamHero>
+                {/* on phones the cards are too small to tap, so the names sit under it */}
+                <div className="st-stream-list">
+                    {projects.map((p, i) => (
+                        <button
+                            type="button"
+                            key={p.id}
+                            onClick={(e) => {
+                                from.current = e.currentTarget;
+                                setOpen(i);
+                            }}
+                        >
+                            {name(p)}
+                        </button>
+                    ))}
                 </div>
             </section>
 
@@ -1017,12 +830,16 @@ export default function StudioHome({
             </section>
 
             {open !== null && (
-                <ProjectModal
+                <CaseSheet
                     projects={projects}
                     index={open}
+                    from={() =>
+                        from.current?.isConnected
+                            ? from.current.getBoundingClientRect()
+                            : null
+                    }
                     onChange={setOpen}
                     onClose={() => setOpen(null)}
-                    lang={lang}
                 />
             )}
         </div>
