@@ -169,6 +169,9 @@ export function ImageStreamHero({
   const card = `ish-c-${id}`;
 
   const p = React.useMemo(() => ({ ...PATH, ...path }), [path]);
+  // the hovered card is shown big in the middle so its name is readable; shown keeps the last one while it fades out
+  const [hovered, setHovered] = React.useState<number | null>(null);
+  const [shown, setShown] = React.useState(0);
 
   const css = React.useMemo(
     () =>
@@ -216,6 +219,8 @@ export function ImageStreamHero({
                   tabIndex={onPick && name === right ? 0 : onPick ? -1 : undefined}
                   aria-label={onPick ? img?.alt : undefined}
                   onClick={onPick ? (e) => onPick(at, e.currentTarget) : undefined}
+                  onMouseEnter={onPick ? () => { setHovered(at); setShown(at); } : undefined}
+                  onMouseLeave={onPick ? () => setHovered(null) : undefined}
                   onKeyDown={onPick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(at, e.currentTarget); } } : undefined}
                   style={{
                     left: "50%",
@@ -250,6 +255,23 @@ export function ImageStreamHero({
           )}
         </div>
       </div>
+
+      {onPick && images[shown] && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 overflow-hidden shadow-2xl transition-[opacity,transform] duration-300 ease-out"
+          style={{
+            top: `${axis}%`,
+            width: `${p.cardWidth * 1.15}cqw`,
+            height: `${p.cardHeight * 1.15}cqw`,
+            borderRadius: `${p.cardRadius * 3}cqw`,
+            opacity: hovered === null ? 0 : 1,
+            transform: `translate(-50%, -50%) scale(${hovered === null ? 0.6 : 1})`,
+          }}
+        >
+          {images[shown].node ?? <img src={images[shown].src} alt="" className="h-full w-full object-cover" />}
+        </div>
+      )}
 
       {children}
     </div>
