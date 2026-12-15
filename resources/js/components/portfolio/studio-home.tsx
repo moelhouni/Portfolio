@@ -38,8 +38,11 @@ const ContactIcon = ({ d }: { d: string }) => (
     </svg>
 );
 
+// the opening intro (red wave + name). Off for now; set to true to bring it back.
+const SHOW_INTRO = false;
+
 // set once the intro has played in this page load; a language switch re-mounts the page but skips it
-let introDone = false;
+let introDone = !SHOW_INTRO;
 
 export type Contact = { whatsapp: string | null; email: string | null };
 
