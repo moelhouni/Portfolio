@@ -7,12 +7,12 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Mark } from '@/components/portfolio/brand';
+import { initials, sheetCover } from '@/components/portfolio/covers';
 import type { Project } from '@/types/project';
 
 type Props = {
     projects: Project[];
     index: number;
-    shots: Record<string, string>;
     // where the card was hanging, so the sheet can grow out of it
     from: () => DOMRect | null;
     onChange: (i: number) => void;
@@ -26,21 +26,12 @@ const TABS = [
     ['result', 'Result'],
 ] as const;
 
-const initials = (t: string) =>
-    t
-        .split(/\s+/)
-        .filter((w) => /\w/.test(w))
-        .map((w) => w[0])
-        .join('')
-        .slice(0, 3);
-
 const plain = (v: string) => v.replace(/\s*—\s*/g, ', ');
 
 // the card comes off the rail, flips over and opens into a sheet with tabs
 export default function CaseSheet({
     projects,
     index,
-    shots,
     from,
     onChange,
     onClose,
@@ -157,7 +148,7 @@ export default function CaseSheet({
         return null;
     }
 
-    const img = p.image ?? shots[p.title];
+    const cover = sheetCover(p);
     const prev = projects[(index - 1 + projects.length) % projects.length];
     const next = projects[(index + 1) % projects.length];
     const body = current ? p[current] : null;
@@ -202,13 +193,12 @@ export default function CaseSheet({
 
                 <div
                     className={
-                        'cs-shot' +
-                        (img?.includes('/covers/') ? ' is-cover' : ' is-shot')
+                        'cs-shot' + (cover.stock ? ' is-cover' : ' is-shot')
                     }
                     key={`s${p.id}`}
                 >
-                    {img ? (
-                        <img src={img} alt="" />
+                    {cover.src ? (
+                        <img src={cover.src} alt="" />
                     ) : (
                         <span className="cs-art">{initials(p.title)}</span>
                     )}
