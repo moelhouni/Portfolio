@@ -2504,3 +2504,18 @@
 .st-stream-list button {
     cursor: pointer;
 }
+
+/* prev/next: white text with a red underline on hover */
+.cs-nav button b {
+    background: linear-gradient(#ff4d5a, #ff4d5a) left bottom / 0 2px no-repeat;
+    padding-bottom: 3px;
+    transition: background-size 0.3s;
+}
+.cs-nav button:hover,
+.cs-nav button:focus-visible {
+    color: #fff;
+}
+.cs-nav button:hover b,
+.cs-nav button:focus-visible b {
+    background-size: 100% 2px;
+}
