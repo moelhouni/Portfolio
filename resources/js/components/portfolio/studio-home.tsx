@@ -4,6 +4,7 @@ import { STACK } from '@/components/portfolio/data';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
 import CaseSheet from '@/components/portfolio/case-sheet';
+import { cardCover, initials } from '@/components/portfolio/covers';
 import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
 import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
@@ -25,25 +26,6 @@ import '../../../css/studio.css';
 // contact logos, all drawn in the button's text colour
 const LINKEDIN =
     'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
-// Clean shots for the projects that have one.
-const CARD_ONLY: Record<string, string> = {
-    'O3 Employee Portal': '/images/work/portal-cover.webp',
-    'O3 Suppliers': '/images/work/suppliers-cover.webp',
-};
-
-const SHOTS: Record<string, string> = {
-    'O3 Employee Portal': '/images/work/portal-red.webp',
-    'O3 Suppliers': '/images/work/suppliers-red.webp',
-    // stock covers from Unsplash for systems without a public screenshot
-    'Internal Ticketing System': '/images/covers/ticketing.jpg',
-    'HR Management System': '/images/covers/hr.jpg',
-    'Employee & Visitor ID Cards': '/images/covers/id-cards.jpg',
-    'IT Asset Management': '/images/covers/assets.jpg',
-    'Community Staff Portal': '/images/covers/community.jpg',
-    'Al-Masdar E-Commerce': '/images/covers/printer.webp',
-    'Vitali — Gym Tracker': '/images/covers/gym.png',
-};
-
 // GitHub activity in the site's reds, darkest to brightest
 const ACTIVITY_PALETTE = {
     light: ['#f3b7bb', '#e0606a', '#b3121e', '#6e0a10'],
@@ -61,14 +43,6 @@ const WINES = ['#7a0a0a', '#8a0303', '#5a0505', '#9b0b16', '#6b0505'];
 
 // set once the intro has played in this page load; a language switch re-mounts the page but skips it
 let introDone = false;
-
-const initials = (t: string) =>
-    t
-        .split(/\s+/)
-        .filter((w) => /\w/.test(w))
-        .map((w) => w[0])
-        .join('')
-        .slice(0, 3);
 
 export type Contact = { whatsapp: string | null; email: string | null };
 
@@ -338,74 +312,6 @@ export default function StudioHome({
                 }),
             );
 
-            // selected work: an open book. The section holds and each page turns over to show the next
-            const pages = gsap.utils.toArray<HTMLElement>('.st-case');
-            const rtl = document.documentElement.dir === 'rtl';
-            if (pages.length > 1 && window.innerWidth > 960) {
-                pages.forEach((pg, k) =>
-                    gsap.set(pg, { zIndex: pages.length - k }),
-                );
-                const book = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: '.st-hwrap',
-                        start: 'top top',
-                        end: () =>
-                            `+=${(pages.length - 1) * window.innerHeight}`,
-                        pin: true,
-                        scrub: 0.8,
-                        invalidateOnRefresh: true,
-                    },
-                });
-                pages.slice(0, -1).forEach((pg) => {
-                    const page = pg.querySelector('.st-page-r');
-                    const shade = pg.querySelector('.st-case-shade');
-                    const cast = pg.querySelector('.st-cast');
-                    const drop = pg.querySelector('.st-drop');
-                    book.addLabel('turn')
-                        // the page lifts, bends a little at the middle and settles on the left
-                        .to(
-                            page,
-                            {
-                                keyframes: {
-                                    rotateY: [
-                                        0,
-                                        rtl ? 90 : -90,
-                                        rtl ? 180 : -180,
-                                    ],
-                                    z: [0, 24, 0],
-                                    easeEach: 'sine.inOut',
-                                },
-                                duration: 1.2,
-                                ease: 'none',
-                            },
-                            'turn',
-                        )
-                        // light: the front darkens as it rises, the page below comes out of its shadow
-                        .fromTo(
-                            shade,
-                            { opacity: 0 },
-                            { opacity: 0.7, duration: 0.6, ease: 'sine.in' },
-                            'turn',
-                        )
-                        .set(shade, { opacity: 0 }, 'turn+=0.6')
-                        .fromTo(
-                            cast,
-                            { opacity: 0.8 },
-                            { opacity: 0, duration: 1, ease: 'sine.out' },
-                            'turn',
-                        )
-                        .fromTo(
-                            drop,
-                            { opacity: 0 },
-                            { opacity: 0.85, duration: 0.6, ease: 'sine.in' },
-                            'turn+=0.6',
-                        )
-                        // the back of the page is the next project's left page, so the swap is invisible
-                        .set(pg, { visibility: 'hidden' })
-                        .to({}, { duration: 0.3 });
-                });
-            }
-
             // numbers count up
             gsap.utils
                 .toArray<HTMLElement>('.st-num b[data-to]')
@@ -480,37 +386,6 @@ export default function StudioHome({
                 {c === ' ' ? ' ' : c}
             </span>
         ));
-
-    // the words side of a spread; the back of each turning page shows the next one, so it lands seamlessly
-    const leftPage = (p: Project, k: number) => {
-        const i = projects.indexOf(p);
-        return (
-            <>
-                <div className="st-case-text">
-                    <span className="st-case-n">
-                        {t.type[p.type] ?? p.type}
-                    </span>
-                    <h3>{name(p)}</h3>
-                    <p>{text(p)}</p>
-                    <ul>
-                        {(p.stack ?? []).slice(0, 5).map((x) => (
-                            <li key={x}>{x}</li>
-                        ))}
-                    </ul>
-                    <button
-                        type="button"
-                        className="st-btn st-btn-wine"
-                        onClick={() => setOpen(i)}
-                    >
-                        {s.viewCase}
-                        <span aria-hidden>{ar ? '↖' : '↗'}</span>
-                    </button>
-                </div>
-                <Mark size={30} className="st-page-mark" />
-                <span className="st-folio">{k * 2 + 1}</span>
-            </>
-        );
-    };
 
     return (
         <div ref={root} className="st" lang={lang} dir={ar ? 'rtl' : 'ltr'}>
@@ -747,9 +622,7 @@ export default function StudioHome({
                         setOpen(i);
                     }}
                     images={projects.map((p) => {
-                        // the corridor shows only the photo half of the two real screenshots
-                        const img =
-                            CARD_ONLY[p.title] ?? p.image ?? SHOTS[p.title];
+                        const c = cardCover(p);
 
                         return {
                             alt: name(p),
@@ -757,13 +630,15 @@ export default function StudioHome({
                                 <span
                                     className={
                                         'st-stream-card' +
-                                        (img?.includes('/covers/')
-                                            ? ' is-cover'
-                                            : '')
+                                        (c.stock ? ' is-cover' : '')
                                     }
                                 >
-                                    {img ? (
-                                        <img src={img} alt="" loading="lazy" />
+                                    {c.src ? (
+                                        <img
+                                            src={c.src}
+                                            alt=""
+                                            loading="lazy"
+                                        />
                                     ) : (
                                         <b>{initials(p.title)}</b>
                                     )}
@@ -949,7 +824,6 @@ export default function StudioHome({
                 <CaseSheet
                     projects={projects}
                     index={open}
-                    shots={SHOTS}
                     from={() =>
                         from.current?.isConnected
                             ? from.current.getBoundingClientRect()
