@@ -1,22 +1,22 @@
 /* ===== Portfolio v2 — burgundy studio ===== */
 .st {
     --ink: #0b0505;
-    --ink-2: #120606;
-    --wine-950: #1a0606;
-    --wine-900: #260808;
-    --wine-800: #2e0303;
-    --wine-700: #420404;
-    --wine: #5a0505;
-    --wine-500: #760606;
-    --rose: #b0101c;
+    --ink-2: #110708;
+    --wine-950: #18080a;
+    --wine-900: #240a0e;
+    --wine-800: #2b060c;
+    --wine-700: #3d0911;
+    --wine: #540b16;
+    --wine-500: #6e0e1d;
+    --rose: #801626;
     --blush: #efd6d6;
     --paper: #f6f0ec;
     --paper-2: #ece3de;
     --text: #f4ecea;
     --muted: #b8a6a2;
     --line: rgba(244, 236, 234, 0.12);
-    --grad: linear-gradient(120deg, #d0202c 0%, #a50a14 45%, #7a0606 100%);
-    --grad-deep: linear-gradient(135deg, #2e0303 0%, #5a0505 55%, #8a0303 100%);
+    --grad: linear-gradient(120deg, #982335 0%, #991629 45%, #710f1d 100%);
+    --grad-deep: linear-gradient(135deg, #2b060c 0%, #540b16 55%, #800d1e 100%);
 
     background: var(--ink);
     color: var(--text);
@@ -136,12 +136,12 @@
     background: var(--grad-deep);
     color: #fff;
     box-shadow:
-        0 14px 34px -14px rgba(138, 3, 3, 0.8),
+        0 14px 34px -14px rgba(128, 13, 30, 0.8),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .st-btn-wine:hover {
     box-shadow:
-        0 20px 44px -12px rgba(176, 16, 28, 0.85),
+        0 20px 44px -12px rgba(128, 22, 38, 0.85),
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .st-btn-ghost {
@@ -267,7 +267,7 @@
     padding: 8px 22px 8px 8px;
 }
 .st-bar.is-scrolled {
-    background: rgba(20, 8, 8, 0.62);
+    background: rgba(19, 9, 10, 0.62);
     border-color: var(--line);
     backdrop-filter: blur(18px) saturate(1.4);
 }
@@ -289,7 +289,7 @@
     height: 14px;
     border-radius: 50%;
     background: var(--grad-deep);
-    box-shadow: 0 0 18px rgba(176, 16, 28, 0.8);
+    box-shadow: 0 0 18px rgba(128, 22, 38, 0.8);
 }
 .st-links {
     display: flex;
@@ -306,7 +306,7 @@
 }
 .st-links a:hover {
     opacity: 1;
-    background: rgba(176, 16, 28, 0.16);
+    background: rgba(128, 22, 38, 0.16);
 }
 .st-bar-end {
     display: flex;
@@ -328,12 +328,12 @@
     background:
         radial-gradient(
             50% 60% at 70% 30%,
-            rgba(138, 3, 3, 0.42),
+            rgba(128, 13, 30, 0.42),
             transparent 70%
         ),
         radial-gradient(
             40% 50% at 20% 10%,
-            rgba(90, 5, 5, 0.55),
+            rgba(84, 11, 22, 0.55),
             transparent 70%
         );
     filter: blur(20px);
@@ -356,7 +356,7 @@
     border: 1px solid rgba(244, 236, 234, 0.14);
     background: var(--wine-950);
     box-shadow:
-        0 80px 160px -60px rgba(138, 3, 3, 0.65),
+        0 80px 160px -60px rgba(128, 13, 30, 0.65),
         0 40px 80px -40px rgba(0, 0, 0, 0.9);
 }
 .st-browser {
@@ -365,7 +365,7 @@
     gap: 16px;
     height: 40px;
     padding: 0 16px;
-    background: linear-gradient(#1f0c0c, #160909);
+    background: linear-gradient(#1e0d10, #150a0c);
     border-bottom: 1px solid var(--line);
 }
 .st-browser .dots {
@@ -526,7 +526,7 @@
     border-color: transparent;
     color: var(--blush);
     transform: scale(1.02);
-    box-shadow: 0 30px 70px -30px rgba(138, 3, 3, 0.8);
+    box-shadow: 0 30px 70px -30px rgba(128, 13, 30, 0.8);
 }
 .st-svc-row.on .n {
     color: var(--blush);
@@ -610,7 +610,11 @@
     padding: 30px;
     border-radius: 26px;
     border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(90, 5, 5, 0.16), transparent 70%);
+    background: linear-gradient(
+        180deg,
+        rgba(84, 11, 22, 0.16),
+        transparent 70%
+    );
 }
 .st-journey .d {
     font-size: 13px;
@@ -743,11 +747,11 @@
 
 /* ===== round 2: logo, hero showcase, project art ===== */
 .st-logo svg {
-    color: #c1121f;
-    filter: drop-shadow(0 0 12px rgba(193, 18, 31, 0.55));
+    color: #8c182a;
+    filter: drop-shadow(0 0 12px rgba(140, 24, 42, 0.55));
 }
 .st-bar.is-light .st-logo svg {
-    color: #760606;
+    color: #6e0e1d;
     filter: none;
 }
 .st-intro-mark {
@@ -798,7 +802,7 @@
     inset: 0;
     background: linear-gradient(
         160deg,
-        rgba(90, 5, 5, 0.28),
+        rgba(84, 11, 22, 0.28),
         rgba(11, 5, 5, 0.1)
     );
     mix-blend-mode: multiply;
@@ -840,7 +844,7 @@
 }
 .st-show-dots button.on {
     width: 46px;
-    background: #c1121f;
+    background: #8c182a;
 }
 
 @media (max-width: 960px) {
@@ -886,11 +890,11 @@
 .st-grad {
     background-image: linear-gradient(
         110deg,
-        #d0202c 0%,
-        #8a0303 25%,
-        #e0303a 50%,
-        #7a0606 75%,
-        #d0202c 100%
+        #982335 0%,
+        #800d1e 25%,
+        #ad273b 50%,
+        #710f1d 75%,
+        #982335 100%
     );
     background-size: 300% 100%;
     animation: st-drift 7s linear infinite;
@@ -978,8 +982,8 @@
     margin: 0 0 18px;
     padding: 8px 16px;
     border-radius: 99px;
-    border: 1px solid rgba(193, 18, 31, 0.35);
-    background: rgba(138, 3, 3, 0.12);
+    border: 1px solid rgba(140, 24, 42, 0.35);
+    background: rgba(128, 13, 30, 0.12);
     font-size: 14px;
     font-weight: 500;
 }
@@ -987,13 +991,13 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #e0303a;
-    box-shadow: 0 0 0 0 rgba(224, 48, 58, 0.6);
+    background: #ad273b;
+    box-shadow: 0 0 0 0 rgba(173, 39, 59, 0.6);
     animation: st-ping 1.8s ease-out infinite;
 }
 @keyframes st-ping {
     to {
-        box-shadow: 0 0 0 10px rgba(224, 48, 58, 0);
+        box-shadow: 0 0 0 10px rgba(173, 39, 59, 0);
     }
 }
 
@@ -1005,7 +1009,7 @@
     transition: color 0.3s;
 }
 .st-foot a:hover {
-    color: #e0303a;
+    color: #ad273b;
 }
 .st-giant {
     font-family: 'Unbounded', 'Geist', sans-serif;
@@ -1039,7 +1043,7 @@
     transition: color 0.2s;
 }
 .st-browser .dots .close {
-    background: #ff5f57;
+    background: #ed1e3d;
 }
 .st-browser .dots .min {
     background: #febc2e;
@@ -1087,14 +1091,14 @@
     z-index: -1;
     background: radial-gradient(
         380px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(193, 18, 31, 0.28),
+        rgba(140, 24, 42, 0.28),
         transparent 60%
     );
     opacity: 0;
     transition: opacity 0.4s;
 }
 .st-journey li:hover {
-    border-color: rgba(193, 18, 31, 0.45);
+    border-color: rgba(140, 24, 42, 0.45);
     transform: translateY(-4px);
 }
 .st-journey li:hover::before {
@@ -1149,14 +1153,14 @@
 }
 .st-logo:hover svg {
     transform: rotate(-10deg) scale(1.15);
-    filter: drop-shadow(0 0 14px rgba(193, 18, 31, 0.8));
+    filter: drop-shadow(0 0 14px rgba(140, 24, 42, 0.8));
 }
 
 /* GitHub activity under the journey cards */
 .st-activity {
     max-width: 1100px;
     margin: 72px auto 0;
-    --color-background: #120607;
+    --color-background: #110708;
     --color-foreground: #f6e7e7;
     --color-border: rgba(246, 231, 231, 0.1);
     --color-muted-foreground: rgba(246, 231, 231, 0.55);
@@ -1169,7 +1173,7 @@
     text-decoration: none;
 }
 .st-activity a:hover {
-    color: #ff4d5a;
+    color: #ec1737;
 }
 @media (max-width: 480px) {
     .st-activity .grid-cols-2 {
@@ -1187,8 +1191,8 @@
 .st-giant {
     --fill: 0;
     --glow: 0;
-    --wave-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V200C366 186 334 186 300 200S234 214 200 200S134 186 100 200S34 214 0 200Z' fill='%23140505' fill-opacity='.93'/%3E%3C/svg%3E");
-    --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V196C350 212 300 212 200 196S50 180 0 196Z' fill='%23140505' fill-opacity='.55'/%3E%3C/svg%3E");
+    --wave-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V200C366 186 334 186 300 200S234 214 200 200S134 186 100 200S34 214 0 200Z' fill='%23130608' fill-opacity='.93'/%3E%3C/svg%3E");
+    --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V196C350 212 300 212 200 196S50 180 0 196Z' fill='%23130608' fill-opacity='.55'/%3E%3C/svg%3E");
     background-image:
         var(--wave-a), var(--wave-b),
         radial-gradient(
@@ -1244,7 +1248,7 @@
     background:
         radial-gradient(
             60% 50% at 50% 55%,
-            rgba(179, 18, 30, 0.25),
+            rgba(130, 23, 39, 0.25),
             transparent 70%
         ),
         var(--ink);
@@ -1318,7 +1322,7 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, #a3242c, #5a0a0e);
+        background: linear-gradient(135deg, #782430, #54101a);
         opacity: 0.8;
         /* colour blend keeps whites white */
         mix-blend-mode: color;
@@ -1329,8 +1333,8 @@
 /* case sheet: the picked card flips over and opens into this */
 .cs {
     --cs-text: #f6e7e7;
-    --cs-red: #ff4d5a;
-    --cs-soft: rgba(179, 18, 30, 0.32);
+    --cs-red: #ec1737;
+    --cs-soft: rgba(130, 23, 39, 0.32);
 
     position: fixed;
     inset: 0;
@@ -1376,10 +1380,10 @@
     background:
         radial-gradient(
             90% 70% at 0% 0%,
-            rgba(179, 18, 30, 0.28),
+            rgba(130, 23, 39, 0.28),
             transparent 60%
         ),
-        #120607;
+        #110708;
     color: var(--cs-text);
     box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
 }
@@ -1399,8 +1403,8 @@
         transform 0.3s;
 
     &:hover {
-        background: #b3121e;
-        border-color: #b3121e;
+        background: #821727;
+        border-color: #821727;
         transform: rotate(90deg);
     }
 }
@@ -1475,7 +1479,7 @@
     font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #ff8a92;
+    color: #f0435d;
 }
 .cs-sum {
     color: rgba(246, 231, 231, 0.75);
@@ -1489,7 +1493,7 @@
     & li {
         padding: 4px 10px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 138, 146, 0.35);
+        border: 1px solid rgba(240, 67, 93, 0.35);
         font-size: 11.5px;
     }
 }
@@ -1513,7 +1517,7 @@
             color 0.25s;
 
         &:is(:hover, :focus-visible) {
-            background: rgba(179, 18, 30, 0.22);
+            background: rgba(130, 23, 39, 0.22);
             color: #ffd9dc;
         }
         &.on {

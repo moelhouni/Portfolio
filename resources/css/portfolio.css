@@ -13,7 +13,7 @@
     --code-bg: #111114;
     --tk-kw: #c792ea;
     --tk-cls: #ffcb6b;
-    --tk-var: #f07178;
+    --tk-var: #da3951;
     --tk-str: #c3e88d;
     --tk-fn: #82aaff;
     background: var(--bg);
@@ -41,7 +41,7 @@
     --code-bg: #ffffff;
     --tk-kw: #8b3fd1;
     --tk-cls: #b06a00;
-    --tk-var: #d1384c;
+    --tk-var: #9e3041;
     --tk-str: #2f8a1f;
     --tk-fn: #2758d6;
 }
