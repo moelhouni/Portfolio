@@ -28,8 +28,8 @@ const LINKEDIN =
     'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
 // GitHub activity in the site's reds, darkest to brightest
 const ACTIVITY_PALETTE = {
-    light: ['#f3b7bb', '#e0606a', '#b3121e', '#6e0a10'],
-    dark: ['#3d0a0e', '#76101a', '#b3121e', '#ff4d5a'],
+    light: ['#dc7080', '#c4354b', '#821727', '#67111e'],
+    dark: ['#390e14', '#6e1825', '#821727', '#ec1737'],
 };
 
 const ContactIcon = ({ d }: { d: string }) => (
@@ -400,9 +400,9 @@ export default function StudioHome({
                                     x2="1"
                                     y2="1"
                                 >
-                                    <stop offset="0" stopColor="#1f0202" />
-                                    <stop offset="0.55" stopColor="#5a0505" />
-                                    <stop offset="1" stopColor="#8a0303" />
+                                    <stop offset="0" stopColor="#1d0408" />
+                                    <stop offset="0.55" stopColor="#540b16" />
+                                    <stop offset="1" stopColor="#800d1e" />
                                 </linearGradient>
                             </defs>
                             <path className="st-wave" fill="url(#st-wine)" />
