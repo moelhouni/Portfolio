@@ -9,7 +9,6 @@ import { Mark } from '@/components/portfolio/brand';
 import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
 import ContributionSkyline from '@/components/ui/contribution-skyline';
 import ImageStreamHero from '@/components/ui/image-stream-hero';
-import ClothingRailHero from '@/components/ui/product-rail-gallery';
 import type { ContributionDay } from '@/components/ui/contribution-skyline';
 import {
     gsap,
@@ -85,6 +84,8 @@ export default function StudioHome({
     const ar = lang === 'ar';
     const root = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState<number | null>(null);
+    // the corridor card that was clicked, so the sheet grows out of it
+    const from = useRef<HTMLElement | null>(null);
     // the GitHub chart arrives late and grows when it turns 3D, so re-measure scroll positions whenever the page height changes
     useEffect(() => {
         let id = 0;
@@ -723,81 +724,50 @@ export default function StudioHome({
                 </div>
 
                 {/* trial: projects hang on a rail instead of the book */}
+                {/* projects fly toward you down a corridor; hover pauses it, click opens one */}
                 <ImageStreamHero
                     className="st-rail st-reveal"
-                    cards={9}
-                    speed={26}
+                    cards={projects.length}
+                    speed={34}
+                    onPick={(i, el) => {
+                        from.current = el;
+                        setOpen(i);
+                    }}
                     images={projects.map((p) => {
                         const img = p.image ?? SHOTS[p.title];
 
-                        return img
-                            ? { src: img }
-                            : {
-                                  node: (
-                                      <span className="st-stream-card">
-                                          {initials(p.title)}
-                                      </span>
-                                  ),
-                              };
+                        return {
+                            alt: name(p),
+                            node: (
+                                <span className="st-stream-card">
+                                    {img ? (
+                                        <img src={img} alt="" loading="lazy" />
+                                    ) : (
+                                        <b>{initials(p.title)}</b>
+                                    )}
+                                    <span dir="ltr">{name(p)}</span>
+                                </span>
+                            ),
+                        };
                     })}
                 >
-                    <ClothingRailHero
-                        items={projects.map((p) => {
-                            const img = p.image ?? SHOTS[p.title];
-
-                            return {
-                                id: String(p.id),
-                                name: name(p),
-                                description: text(p),
-                                tag: t.type[p.type] ?? p.type,
-                                card: (
-                                    <span className="st-rcard">
-                                        {img ? (
-                                            <img
-                                                src={img}
-                                                alt=""
-                                                loading="lazy"
-                                            />
-                                        ) : (
-                                            <span className="st-rcard-art">
-                                                {initials(p.title)}
-                                            </span>
-                                        )}
-                                        <span className="st-rcard-body">
-                                            <span className="st-rcard-type">
-                                                {t.type[p.type] ?? p.type}
-                                            </span>
-                                            <b dir="ltr">{name(p)}</b>
-                                        </span>
-                                        <Mark
-                                            size={18}
-                                            className="st-rcard-mark"
-                                        />
-                                    </span>
-                                ),
-                                cardBack: (
-                                    <span className="st-rcard st-rcard-back">
-                                        <span className="st-rcard-sum">
-                                            {text(p)}
-                                        </span>
-                                        <span className="st-rcard-stack">
-                                            {(p.stack ?? [])
-                                                .slice(0, 4)
-                                                .join(' · ')}
-                                        </span>
-                                    </span>
-                                ),
-                            };
-                        })}
-                        hanger="matte"
-                        caption={s.workLead}
-                        onPick={(i) => setOpen(i)}
-                        className="st-rail-front"
-                        action={
-                            <span className="st-rail-hint">{s.viewCase} ↗</span>
-                        }
-                    />
+                    <p className="st-stream-hint">{s.workLead}</p>
                 </ImageStreamHero>
+                {/* on phones the cards are too small to tap, so the names sit under it */}
+                <div className="st-stream-list">
+                    {projects.map((p, i) => (
+                        <button
+                            type="button"
+                            key={p.id}
+                            onClick={(e) => {
+                                from.current = e.currentTarget;
+                                setOpen(i);
+                            }}
+                        >
+                            {name(p)}
+                        </button>
+                    ))}
+                </div>
             </section>
 
             {/* Numbers */}
@@ -959,11 +929,9 @@ export default function StudioHome({
                     index={open}
                     shots={SHOTS}
                     from={() =>
-                        document
-                            .querySelector(
-                                `.st-rail [data-garment="${open}"] [data-turn]`,
-                            )
-                            ?.getBoundingClientRect() ?? null
+                        from.current?.isConnected
+                            ? from.current.getBoundingClientRect()
+                            : null
                     }
                     onChange={setOpen}
                     onClose={() => setOpen(null)}

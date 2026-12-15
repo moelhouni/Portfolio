@@ -2085,126 +2085,93 @@
     }
 }
 
-/* trial: projects hang on a rail, dark panel in the site colours */
+/* selected work: projects fly toward you down a corridor */
 .st-rail {
-    --color-background: transparent;
-    --color-foreground: #f6e7e7;
-    --color-muted-foreground: #8f7c7a;
-    --color-card: #b3121e;
-    --color-card-foreground: #fff;
-    --color-border: rgba(246, 231, 231, 0.12);
-    --color-ring: #e0303a;
+    height: clamp(460px, 48vw, 680px);
     margin-top: 40px;
     border-radius: 26px;
     background:
         radial-gradient(
-            80% 60% at 50% 0%,
-            rgba(179, 18, 30, 0.22),
+            60% 50% at 50% 55%,
+            rgba(179, 18, 30, 0.25),
             transparent 70%
         ),
         var(--ink);
-    color: var(--color-foreground);
-    overflow: hidden;
-}
-.st-rcard {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    background: var(--grad-deep);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: inherit;
-    color: #f6e7e7;
-    text-align: start;
-}
-.st-rcard img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: top;
-}
-.st-rcard-art {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    background: var(--grad);
-    font-family: 'Unbounded', sans-serif;
-    font-size: 2.2em;
-    font-weight: 800;
-}
-.st-rcard-body {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 12px;
-}
-.st-rcard-type {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #ff8a92;
-}
-.st-rcard-body b {
-    font-size: 15px;
-    line-height: 1.2;
-}
-.st-rcard-mark {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    opacity: 0.6;
-}
-.st-rcard-back {
-    justify-content: space-between;
-    padding: 16px;
-    background: var(--grad);
-}
-.st-rcard-sum {
-    font-size: 12.5px;
-    line-height: 1.5;
-}
-.st-rcard-stack {
-    font-size: 10.5px;
-    opacity: 0.8;
-}
-.st-rail-hint {
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #ff8a92;
-}
-
-/* the project screenshots stream past behind the rail */
-.st-rail > [aria-hidden] {
-    opacity: 0.32;
-    filter: saturate(0.7);
 }
 .st-rail::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(
-        60% 70% at 50% 45%,
-        rgba(11, 5, 5, 0.85),
-        rgba(11, 5, 5, 0.2) 75%,
-        transparent
-    );
-}
-.st-rail-front {
-    position: relative;
-    z-index: 2;
+    box-shadow: inset 0 0 120px 40px rgba(11, 5, 5, 0.9);
+    border-radius: inherit;
 }
 .st-stream-card {
-    display: grid;
-    place-items: center;
+    position: relative;
+    display: block;
     width: 100%;
     height: 100%;
     background: var(--grad);
     color: #fff;
+    transition: filter 0.3s;
+}
+.st-stream-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+}
+.st-stream-card b {
+    display: grid;
+    place-items: center;
+    height: 100%;
     font-family: 'Unbounded', sans-serif;
     font-weight: 800;
     font-size: 4cqw;
+}
+.st-stream-card span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.4cqw 1.2cqw 1cqw;
+    background: linear-gradient(transparent, rgba(11, 5, 5, 0.9));
+    font-size: 1.25cqw;
+    font-weight: 600;
+}
+.st-stream-card:hover {
+    filter: brightness(1.15);
+}
+.st-stream-hint {
+    position: absolute;
+    inset: auto 0 28px;
+    z-index: 2;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(246, 231, 231, 0.7);
+    pointer-events: none;
+}
+
+.st-stream-list {
+    display: none;
+}
+@media (max-width: 760px) {
+    .st-rail {
+        height: 300px;
+    }
+    .st-stream-list {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .st-stream-list button {
+        flex: none;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #f6e7e7;
+        font-size: 13px;
+    }
 }
 
 /* case sheet: the hung card flips over and opens into this */
