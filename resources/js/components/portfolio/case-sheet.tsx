@@ -200,7 +200,13 @@ export default function CaseSheet({
                     ✕
                 </button>
 
-                <div className="cs-shot" key={`s${p.id}`}>
+                <div
+                    className={
+                        'cs-shot' +
+                        (img?.includes('/covers/') ? ' is-cover' : ' is-shot')
+                    }
+                    key={`s${p.id}`}
+                >
                     {img ? (
                         <img src={img} alt="" />
                     ) : (

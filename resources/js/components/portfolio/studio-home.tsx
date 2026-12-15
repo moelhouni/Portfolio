@@ -39,25 +39,6 @@ const SHOTS: Record<string, string> = {
     'Vitali — Gym Tracker': '/images/covers/gym.jpg',
 };
 
-// the portal goes indigo and suppliers amber, so the two red shots look different
-const HUES: Record<string, string> = {
-    'O3 Employee Portal': '235deg',
-    'O3 Suppliers': '35deg',
-};
-
-// each system gets its own colour so the corridor isn't all red
-const TINTS: Record<string, string> = {
-    'O3 Employee Portal': '#4338ca',
-    'O3 Suppliers': '#d97706',
-    'Internal Ticketing System': '#1d4ed8',
-    'HR Management System': '#a16207',
-    'Employee & Visitor ID Cards': '#1e3a8a',
-    'IT Asset Management': '#0f766e',
-    'Community Staff Portal': '#b45309',
-    'Al-Masdar E-Commerce': '#c2410c',
-    'Vitali — Gym Tracker': '#334155',
-};
-
 // GitHub activity in the site's reds, darkest to brightest
 const ACTIVITY_PALETTE = {
     light: ['#f3b7bb', '#e0606a', '#b3121e', '#6e0a10'],
@@ -767,12 +748,11 @@ export default function StudioHome({
                             alt: name(p),
                             node: (
                                 <span
-                                    className="st-stream-card"
-                                    style={
-                                        {
-                                            '--tint':
-                                                TINTS[p.title] ?? '#7a0606',
-                                        } as React.CSSProperties
+                                    className={
+                                        'st-stream-card' +
+                                        (img?.includes('/covers/')
+                                            ? ' is-cover'
+                                            : '')
                                     }
                                 >
                                     {img ? (
