@@ -9,7 +9,7 @@ import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
 import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
 import ContributionSkyline from '@/components/ui/contribution-skyline';
-import ImageStreamHero from '@/components/ui/image-stream-hero';
+import ImageStreamHero from '@/components/portfolio/corridor';
 import type { ContributionDay } from '@/components/ui/contribution-skyline';
 import {
     gsap,
