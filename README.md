@@ -10,10 +10,14 @@ My personal website, with a small admin panel to manage projects.
 
 **Public site**
 
-- One page home: hero, selected work as an open book that turns its pages, services, journey, stack and contact.
-- Every project has its own page, loaded from the database.
-- Smooth scrolling with Lenis, scroll and page turn animations with GSAP and ScrollTrigger.
-- Works on phones: the book turns into a swipeable deck of cards.
+- One page home: hero, selected work, services, journey, GitHub activity, stack and contact.
+- Hero: a black and white photo with the name over it. The name changes colour with what is behind it and opens to the sides on scroll.
+- Selected work as a moving corridor of project covers. Hover shows a preview, click opens a case sheet with the problem, role, challenge and result.
+- GitHub contributions drawn as a skyline, pulled from the GitHub API.
+- English and Arabic, with full right to left layout.
+- Smooth scrolling with Lenis, scroll animations with GSAP and ScrollTrigger.
+- Works on phones and tablets.
+- Every project also has its own page, loaded from the database.
 - Error pages (404, 500 and the rest) in the same style as the site.
 
 **Admin**
@@ -36,7 +40,15 @@ php artisan db:seed
 composer dev
 ```
 
-Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding to log in at `/login`.
+Set these in `.env` before seeding:
+
+| Key | What it is for |
+| --- | --- |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The admin account, to log in at `/login` |
+| `GITHUB_USERNAME`, `GITHUB_TOKEN` | The contributions skyline (optional, the section hides without it) |
+| `CONTACT_EMAIL`, `CONTACT_WHATSAPP` | The contact buttons |
+
+The opening intro animation is off. Set `SHOW_INTRO` to `true` in `resources/js/components/portfolio/studio-home.tsx` to bring it back.
 
 ## Checks
 
