@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { STACK } from '@/components/portfolio/data';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
-import { HeroFigure, HeroSmear } from '@/components/portfolio/hero-figure';
 import CaseSheet from '@/components/portfolio/case-sheet';
 import { cardCover, initials } from '@/components/portfolio/covers';
 import { StackLogo } from '@/components/portfolio/stack-logos';
@@ -236,14 +235,7 @@ export default function StudioHome({
         if (reduce) return;
 
         const ctx = gsap.context(() => {
-            // hero text rises in after the curtain
-            gsap.from('.st-hero .rise', {
-                yPercent: 105,
-                duration: 1.2,
-                stagger: 0.08,
-                ease: 'expo.out',
-                delay: introDone ? 0.15 : 3.7,
-            });
+            // hero fades in after the curtain
             gsap.from('.st-hero .fade', {
                 opacity: 0,
                 y: 18,
@@ -252,8 +244,9 @@ export default function StudioHome({
                 delay: introDone ? 0.4 : 4,
             });
 
-            // the name opens as you scroll: first line slides left, second slides right
-            const open = {
+            // the picture, and the name in it, sinks slowly as you scroll
+            gsap.to('.st-hero-art img', {
+                yPercent: 22,
                 ease: 'none',
                 scrollTrigger: {
                     trigger: '.st-hero',
@@ -261,9 +254,7 @@ export default function StudioHome({
                     end: 'bottom top',
                     scrub: true,
                 },
-            };
-            gsap.to('.st-open-l', { xPercent: -14, ...open });
-            gsap.to('.st-open-r', { xPercent: 14, ...open });
+            });
 
             // statement words light up one by one
             gsap.fromTo(
@@ -461,17 +452,19 @@ export default function StudioHome({
             {/* Hero */}
             <header id="top" className="st-hero">
                 <div className="st-glow" aria-hidden />
-                {/* photo in the middle, the name across it, a motion trail over both */}
-                <HeroFigure />
-                <h1 className="st-h1 st-hero-name">
-                    <span className="ln st-open-l">
-                        <span className="rise">{t.name[0]}</span>
-                    </span>
-                    <span className="ln st-open-r">
-                        <span className="rise st-grad">{t.name[1]}</span>
-                    </span>
+                {/* the name is part of the picture, so the heading is for screen readers and search only */}
+                <h1 className="sr-only">
+                    {t.name[0]} {t.name[1]}
                 </h1>
-                <HeroSmear />
+                <div className="st-hero-art fade">
+                    <img
+                        src="/images/hero.webp"
+                        alt=""
+                        width={1812}
+                        height={1558}
+                        fetchPriority="high"
+                    />
+                </div>
 
                 <div className="st-hero-foot">
                     <div className="fade">
