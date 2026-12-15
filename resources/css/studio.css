@@ -2419,15 +2419,17 @@
 /* every cover gets the same red wash as the portal and suppliers shots */
 .st-stream-card.is-cover img,
 .cs-shot.is-cover img {
-    filter: grayscale(1) brightness(1.45) contrast(1.05);
+    filter: grayscale(1) brightness(0.85) contrast(1.05);
 }
 .st-stream-card.is-cover::after,
 .cs-shot.is-cover::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #ff5a66, #c0141f);
-    mix-blend-mode: multiply;
+    background: linear-gradient(135deg, #a3242c, #5a0a0e);
+    opacity: 0.8;
+    /* colour keeps the lights light, so white text in a photo stays white */
+    mix-blend-mode: color;
     pointer-events: none;
 }
 .st-stream-card span,
