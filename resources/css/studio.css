@@ -2519,3 +2519,11 @@
 .cs-nav button:focus-visible b {
     background-size: 100% 2px;
 }
+
+/* the open tab always keeps its red fill, hover or not */
+.cs-tabs button.on,
+.cs-tabs button.on:hover,
+.cs-tabs button.on:focus-visible {
+    background: var(--grad);
+    color: #fff;
+}
