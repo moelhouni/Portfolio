@@ -3,11 +3,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { STACK } from '@/components/portfolio/data';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
-import ProjectModal from '@/components/portfolio/project-modal';
+import CaseSheet from '@/components/portfolio/case-sheet';
 import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
 import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
 import ContributionSkyline from '@/components/ui/contribution-skyline';
+import ImageStreamHero from '@/components/ui/image-stream-hero';
 import ClothingRailHero from '@/components/ui/product-rail-gallery';
 import type { ContributionDay } from '@/components/ui/contribution-skyline';
 import {
@@ -84,7 +85,6 @@ export default function StudioHome({
     const ar = lang === 'ar';
     const root = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState<number | null>(null);
-    const [pick, setPick] = useState(0);
     // the GitHub chart arrives late and grows when it turns 3D, so re-measure scroll positions whenever the page height changes
     useEffect(() => {
         let id = 0;
@@ -723,7 +723,24 @@ export default function StudioHome({
                 </div>
 
                 {/* trial: projects hang on a rail instead of the book */}
-                <div className="st-rail st-reveal">
+                <ImageStreamHero
+                    className="st-rail st-reveal"
+                    cards={9}
+                    speed={26}
+                    images={projects.map((p) => {
+                        const img = p.image ?? SHOTS[p.title];
+
+                        return img
+                            ? { src: img }
+                            : {
+                                  node: (
+                                      <span className="st-stream-card">
+                                          {initials(p.title)}
+                                      </span>
+                                  ),
+                              };
+                    })}
+                >
                     <ClothingRailHero
                         items={projects.map((p) => {
                             const img = p.image ?? SHOTS[p.title];
@@ -775,67 +792,12 @@ export default function StudioHome({
                         hanger="matte"
                         caption={s.workLead}
                         onPick={(i) => setOpen(i)}
+                        className="st-rail-front"
                         action={
                             <span className="st-rail-hint">{s.viewCase} ↗</span>
                         }
                     />
-                </div>
-
-                <div className="st-all">
-                    <h3>{s.allTitle}</h3>
-                    <div className="st-acc">
-                        {projects.map((p, i) => {
-                            const img = p.image ?? SHOTS[p.title];
-                            const on = i === pick;
-
-                            return (
-                                <button
-                                    type="button"
-                                    key={p.id}
-                                    className={
-                                        'st-acc-item' + (on ? ' on' : '')
-                                    }
-                                    onPointerEnter={(e) =>
-                                        e.pointerType === 'mouse' && setPick(i)
-                                    }
-                                    onFocus={() => setPick(i)}
-                                    onClick={() =>
-                                        on ? setOpen(i) : setPick(i)
-                                    }
-                                >
-                                    {img ? (
-                                        <img src={img} alt="" loading="lazy" />
-                                    ) : (
-                                        <span
-                                            className="st-acc-art"
-                                            aria-hidden
-                                        >
-                                            {initials(p.title)}
-                                        </span>
-                                    )}
-                                    <span className="st-acc-num">
-                                        {String(i + 1).padStart(2, '0')}
-                                    </span>
-                                    <span className="st-acc-label" dir="ltr">
-                                        {name(p)}
-                                    </span>
-                                    <span className="st-acc-card">
-                                        <span className="st-acc-type">
-                                            {t.type[p.type] ?? p.type}
-                                        </span>
-                                        <b dir="ltr">{name(p)}</b>
-                                        <span className="st-acc-sum">
-                                            {text(p)}
-                                        </span>
-                                        <span className="st-acc-open">
-                                            {s.viewCase} →
-                                        </span>
-                                    </span>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
+                </ImageStreamHero>
             </section>
 
             {/* Numbers */}
@@ -992,12 +954,19 @@ export default function StudioHome({
             </section>
 
             {open !== null && (
-                <ProjectModal
+                <CaseSheet
                     projects={projects}
                     index={open}
+                    shots={SHOTS}
+                    from={() =>
+                        document
+                            .querySelector(
+                                `.st-rail [data-garment="${open}"] [data-turn]`,
+                            )
+                            ?.getBoundingClientRect() ?? null
+                    }
                     onChange={setOpen}
                     onClose={() => setOpen(null)}
-                    lang={lang}
                 />
             )}
         </div>
