@@ -2524,6 +2524,44 @@
 .cs-tabs button.on,
 .cs-tabs button.on:hover,
 .cs-tabs button.on:focus-visible {
-    background: var(--grad);
-    color: #fff;
+    background: rgba(179, 18, 30, 0.32);
+    color: #ffd9dc;
+}
+
+/* smoky red glow behind the corridor, drifting slowly like an old console error screen */
+.st-rail {
+    isolation: isolate;
+}
+.st-rail::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(22% 30% at 50% 50%, rgba(255, 70, 85, 0.55), transparent 70%),
+        radial-gradient(30% 22% at 38% 58%, rgba(190, 20, 35, 0.5), transparent 70%),
+        radial-gradient(26% 34% at 62% 42%, rgba(140, 10, 25, 0.55), transparent 70%),
+        radial-gradient(18% 14% at 46% 36%, rgba(255, 140, 150, 0.25), transparent 70%);
+    filter: blur(40px);
+    animation: st-smoke 14s ease-in-out infinite alternate;
+}
+@keyframes st-smoke {
+    0% {
+        transform: translate(-3%, 2%) rotate(0deg) scale(1);
+        opacity: 0.75;
+    }
+    50% {
+        transform: translate(2%, -2%) rotate(8deg) scale(1.12);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(4%, 3%) rotate(-6deg) scale(0.95);
+        opacity: 0.8;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-rail::before {
+        animation: none;
+    }
 }
