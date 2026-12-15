@@ -610,7 +610,11 @@
     padding: 30px;
     border-radius: 26px;
     border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(84, 11, 22, 0.16), transparent 70%);
+    background: linear-gradient(
+        180deg,
+        rgba(84, 11, 22, 0.16),
+        transparent 70%
+    );
 }
 .st-journey .d {
     font-size: 13px;
