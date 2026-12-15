@@ -55,7 +55,7 @@ export const DICT: Record<Lang, Dict> = {
             journey: 'Journey',
             contact: 'Contact',
         },
-        name: ['MOHAMED', 'ELHOUNI'],
+        name: ['Mohamed', 'Elhouni.'],
         available: 'AVAILABLE FOR WORK',
         github: 'GITHUB',
         linkedin: 'LINKEDIN',

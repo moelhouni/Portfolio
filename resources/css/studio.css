@@ -1564,6 +1564,8 @@
         height: 100svh;
         object-fit: cover;
         object-position: 50% 30%;
+        /* nudged right so the person sits under the middle of the name */
+        translate: 4vw 0;
     }
     /* dark band at the top so the menu stays readable */
     &::before {
@@ -1584,13 +1586,22 @@
     flex-direction: column;
     align-items: center;
     font-size: clamp(44px, 9vw, 170px);
-    font-weight: 900;
-    line-height: 0.84;
+    line-height: 0.95;
     letter-spacing: -0.03em;
-    text-transform: uppercase;
-    color: #fff;
-    mix-blend-mode: difference;
     pointer-events: none;
+
+    /* heavy first line, flips dark or light with what is behind it */
+    & .st-name-1 {
+        font-weight: 900;
+        text-transform: uppercase;
+        color: #fff;
+        mix-blend-mode: difference;
+    }
+    /* same heavy letters, in the red gradient */
+    & .st-name-2 {
+        font-weight: 900;
+        text-transform: uppercase;
+    }
 }
 /* never on top of the picture, so nothing covers it */
 .st-hero-foot {

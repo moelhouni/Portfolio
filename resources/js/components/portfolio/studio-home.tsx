@@ -255,8 +255,8 @@ export default function StudioHome({
                     scrub: true,
                 },
             };
-            gsap.to('.st-open-l', { xPercent: -30, ...open });
-            gsap.to('.st-open-r', { xPercent: 30, ...open });
+            gsap.to('.st-name-1', { xPercent: -25, ...open });
+            gsap.to('.st-name-2', { xPercent: 25, ...open });
 
             // statement words light up one by one
             gsap.fromTo(
@@ -464,8 +464,8 @@ export default function StudioHome({
                     />
                     {/* white text with difference blend: dark on the wall, light on the suit */}
                     <h1 className="st-hero-name">
-                        <span className="st-open-l">{t.name[0]}</span>
-                        <span className="st-open-r">{t.name[1]}</span>
+                        <span className="st-name-1">{t.name[0]}</span>
+                        <span className="st-name-2 st-grad">{t.name[1]}</span>
                     </h1>
                 </div>
 
