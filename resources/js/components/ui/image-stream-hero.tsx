@@ -145,6 +145,8 @@ export type ImageStreamHeroProps = {
   axis?: number;
   /** Override any part of the corridor geometry. Merged over the defaults. */
   path?: CorridorPath;
+  /** When set, cards become buttons; the corridor pauses while hovered. Gets the image index and the card's element. */
+  onPick?: (index: number, el: HTMLElement) => void;
   /** Content rendered above the corridor. */
   children?: React.ReactNode;
   className?: string;
@@ -158,6 +160,7 @@ export function ImageStreamHero({
   path,
   children,
   className,
+  onPick,
   ...props
 }: React.ComponentProps<"div"> & ImageStreamHeroProps) {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -173,20 +176,22 @@ export function ImageStreamHero({
       // Pausing rather than disabling keeps the corridor whole: every card is
       // already dropped mid-flight by its negative delay, so it freezes as a
       // finished still instead of collapsing onto the axis.
+      `[data-ish="${id}"]:hover .${card},[data-ish="${id}"]:focus-within .${card}{animation-play-state:paused}` +
       `@media(prefers-reduced-motion:reduce){.${card}{animation-play-state:paused}}`,
-    [right, left, card, p],
+    [right, left, card, p, id],
   );
 
   return (
     <div
       className={cn("relative overflow-hidden", className)}
       {...props}
+      data-ish={id}
       style={{ containerType: "inline-size", ...props.style }}
     >
       <style>{css}</style>
 
       <div
-        aria-hidden
+        aria-hidden={onPick ? undefined : true}
         className="pointer-events-none absolute inset-0"
         style={{
           perspective: `${p.perspective}cqw`,
@@ -194,18 +199,24 @@ export function ImageStreamHero({
         }}
       >
         <div
-          className="absolute inset-0"
+          className="pointer-events-none absolute inset-0"
           style={{ transformStyle: "preserve-3d" }}
         >
           {[right, left].map((name) =>
             Array.from({ length: cards }, (_, i) => {
               // Both rails walk the same sequence, so the left side mirrors
               // the right at every depth.
-              const img = images[i % Math.max(images.length, 1)];
+              const at = i % Math.max(images.length, 1);
+              const img = images[at];
               return (
                 <div
                   key={`${name}-${i}`}
-                  className={cn(card, "absolute overflow-hidden")}
+                  className={cn(card, "absolute overflow-hidden", onPick && "pointer-events-auto cursor-pointer")}
+                  role={onPick ? "button" : undefined}
+                  tabIndex={onPick && name === right ? 0 : onPick ? -1 : undefined}
+                  aria-label={onPick ? img?.alt : undefined}
+                  onClick={onPick ? (e) => onPick(at, e.currentTarget) : undefined}
+                  onKeyDown={onPick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(at, e.currentTarget); } } : undefined}
                   style={{
                     left: "50%",
                     top: `${axis}%`,
