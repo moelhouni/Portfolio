@@ -115,6 +115,8 @@ export type StreamImage = {
   src?: string;
   /** Drawn instead of a photo when there is no src. */
   node?: React.ReactNode;
+  /** Shown big in the middle while the card is hovered; falls back to node or src. */
+  preview?: React.ReactNode;
   /** Only used if you drop the decorative treatment; the corridor is aria-hidden. */
   alt?: string;
 };
@@ -262,14 +264,14 @@ export function ImageStreamHero({
           className="pointer-events-none absolute left-1/2 overflow-hidden shadow-2xl transition-[opacity,transform] duration-300 ease-out"
           style={{
             top: `${axis}%`,
-            width: `${p.cardWidth * 1.15}cqw`,
-            height: `${p.cardHeight * 1.15}cqw`,
+            width: "26cqw",
+            height: "26cqw",
             borderRadius: `${p.cardRadius * 3}cqw`,
             opacity: hovered === null ? 0 : 1,
             transform: `translate(-50%, -50%) scale(${hovered === null ? 0.6 : 1})`,
           }}
         >
-          {images[shown].node ?? <img src={images[shown].src} alt="" className="h-full w-full object-cover" />}
+          {images[shown].preview ?? images[shown].node ?? <img src={images[shown].src} alt="" className="h-full w-full object-cover" />}
         </div>
       )}
 

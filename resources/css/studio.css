@@ -1643,3 +1643,39 @@
         animation: none;
     }
 }
+
+/* hover preview: square, name and a short line over the photo */
+.st-stream-peek {
+    position: relative;
+    display: block;
+    height: 100%;
+
+    & .st-stream-card {
+        position: absolute;
+        inset: 0;
+    }
+}
+.st-peek-text {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: grid;
+    gap: 0.5cqw;
+    padding: 4cqw 1.6cqw 1.5cqw;
+    background: linear-gradient(transparent, rgba(11, 5, 5, 0.92) 45%);
+    color: #fff;
+
+    & b {
+        font-size: 1.7cqw;
+        font-weight: 600;
+    }
+    & small {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        font-size: 1.05cqw;
+        line-height: 1.45;
+        color: rgba(246, 231, 231, 0.8);
+    }
+}

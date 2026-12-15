@@ -614,6 +614,27 @@ export default function StudioHome({
 
                         return {
                             alt: name(p),
+                            preview: (
+                                <span className="st-stream-peek">
+                                    <span
+                                        className={
+                                            'st-stream-card' +
+                                            (c.stock ? ' is-cover' : '')
+                                        }
+                                    >
+                                        {c.src && <img src={c.src} alt="" />}
+                                    </span>
+                                    <span className="st-peek-text">
+                                        <b dir="ltr">{name(p)}</b>
+                                        <small>
+                                            {plain(
+                                                (ar && p.summary_ar) ||
+                                                    p.summary,
+                                            )}
+                                        </small>
+                                    </span>
+                                </span>
+                            ),
                             node: (
                                 <span
                                     className={
