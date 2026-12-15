@@ -19,8 +19,8 @@ const STOCK: Record<string, string> = {
     'Employee & Visitor ID Cards': '/images/covers/id-cards.jpg',
     'IT Asset Management': '/images/covers/assets.jpg',
     'Community Staff Portal': '/images/covers/community.jpg',
-    'Al-Masdar E-Commerce': '/images/covers/printer.webp',
-    'Vitali — Gym Tracker': '/images/covers/gym.png',
+    'Al-Masdar E-Commerce': '/images/covers/printer.jpg',
+    'Vitali — Gym Tracker': '/images/covers/gym.jpg',
 };
 
 export type Cover = { src?: string; stock: boolean };
