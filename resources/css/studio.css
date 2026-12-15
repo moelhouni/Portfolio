@@ -1274,7 +1274,9 @@
         background: #0b0505;
 
         & img {
-            height: auto;
+            height: 100svh;
+            object-fit: cover;
+            object-position: 50% 8%;
             max-height: 100%;
             object-fit: contain;
             border-radius: 12px;
@@ -1540,7 +1542,7 @@
     color: #c1121f !important;
 }
 
-/* ---------- hero: the designed picture, faded into the page, text row under it ---------- */
+/* ---------- hero: full width photo, the name over it, text row under it ---------- */
 .st-hero {
     display: flex;
     flex-direction: column;
@@ -1552,27 +1554,54 @@
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     overflow: hidden;
-    /* full width, only the bottom fades into the text row */
-    mask-image: linear-gradient(#000 75%, transparent);
+    background: #fff;
+    /* only the bottom fades into the dark page */
+    mask-image: linear-gradient(#000 80%, transparent);
 
     & img {
         display: block;
         width: 100%;
         height: 100svh;
         object-fit: cover;
-        object-position: 50% 45%;
-        filter: grayscale(1) contrast(1.05);
+        object-position: 50% 30%;
     }
-    /* the same red wash as the project covers */
+    /* red tint over the photo and the name, in the site colour */
     &::after {
         content: '';
         position: absolute;
         inset: 0;
+        z-index: 2;
         background: linear-gradient(135deg, #a3242c, #5a0a0e);
-        opacity: 0.8;
+        opacity: 0.75;
         mix-blend-mode: color;
         pointer-events: none;
     }
+    /* dark band at the top so the menu stays readable */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 3;
+        height: 140px;
+        background: linear-gradient(rgba(10, 4, 5, 0.7), transparent);
+        pointer-events: none;
+    }
+}
+.st-hero-name {
+    position: absolute;
+    inset: 38% 0 auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(60px, 14vw, 270px);
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
 }
 /* never on top of the picture, so nothing covers it */
 .st-hero-foot {
@@ -1597,10 +1626,8 @@
     .st-hero {
         padding: 0 16px 80px;
     }
-    .st-hero-art {
-        & img {
-            height: 70svh;
-        }
+    .st-hero-art img {
+        height: 70svh;
     }
     .st-hero-foot {
         margin-top: 0;

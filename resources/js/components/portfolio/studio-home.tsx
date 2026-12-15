@@ -244,9 +244,9 @@ export default function StudioHome({
                 delay: introDone ? 0.4 : 4,
             });
 
-            // the picture, and the name in it, sinks slowly as you scroll
-            gsap.to('.st-hero-art img', {
-                yPercent: 22,
+            // the name slides down as you scroll and comes back when you scroll up
+            gsap.to('.st-hero-name', {
+                yPercent: 120,
                 ease: 'none',
                 scrollTrigger: {
                     trigger: '.st-hero',
@@ -452,10 +452,6 @@ export default function StudioHome({
             {/* Hero */}
             <header id="top" className="st-hero">
                 <div className="st-glow" aria-hidden />
-                {/* the name is part of the picture, so the heading is for screen readers and search only */}
-                <h1 className="sr-only">
-                    {t.name[0]} {t.name[1]}
-                </h1>
                 <div className="st-hero-art fade">
                     <img
                         src="/images/hero.webp"
@@ -464,6 +460,11 @@ export default function StudioHome({
                         height={1558}
                         fetchPriority="high"
                     />
+                    {/* white text with difference blend: dark on the wall, light on the suit */}
+                    <h1 className="st-hero-name">
+                        <span>{t.name[0]}</span>
+                        <span>{t.name[1]}</span>
+                    </h1>
                 </div>
 
                 <div className="st-hero-foot">
