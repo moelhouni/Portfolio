@@ -1679,3 +1679,8 @@
         color: rgba(246, 231, 231, 0.8);
     }
 }
+
+/* skyline stats: big numbers in the DETCHH red, beats the inline colour */
+.st-activity .skyline-num {
+    color: #c1121f !important;
+}
