@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { STACK } from '@/components/portfolio/data';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
-import HeroFigure from '@/components/portfolio/hero-figure';
+import { HeroFigure, HeroSmear } from '@/components/portfolio/hero-figure';
 import CaseSheet from '@/components/portfolio/case-sheet';
 import { cardCover, initials } from '@/components/portfolio/covers';
 import { StackLogo } from '@/components/portfolio/stack-logos';
@@ -252,22 +252,18 @@ export default function StudioHome({
                 delay: introDone ? 0.4 : 4,
             });
 
-            // the photo drifts up and its smear stretches as the hero scrolls away
-            gsap.fromTo(
-                '.st-figure',
-                { '--smear': 0.7 },
-                {
-                    '--smear': 1.8,
-                    y: -90,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: '.st-hero',
-                        start: 'top top',
-                        end: 'bottom top',
-                        scrub: true,
-                    },
+            // the name opens as you scroll: first line slides left, second slides right
+            const open = {
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.st-hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true,
                 },
-            );
+            };
+            gsap.to('.st-open-l', { xPercent: -14, ...open });
+            gsap.to('.st-open-r', { xPercent: 14, ...open });
 
             // statement words light up one by one
             gsap.fromTo(
@@ -465,20 +461,24 @@ export default function StudioHome({
             {/* Hero */}
             <header id="top" className="st-hero">
                 <div className="st-glow" aria-hidden />
-                <div className="st-hero-text">
-                    <p className="st-avail fade">
-                        <i /> {s.roles[1]}
-                    </p>
-                    <h1 className="st-h1">
-                        <span className="ln">
-                            <span className="rise">{t.name[0]}</span>
-                        </span>
-                        <span className="ln">
-                            <span className="rise st-grad">{t.name[1]}</span>
-                        </span>
-                    </h1>
-                    <p className="st-lead fade">{s.lead}</p>
-                    <div className="st-actions fade">
+                {/* photo in the middle, the name across it, a motion trail over both */}
+                <HeroFigure />
+                <h1 className="st-h1 st-hero-name">
+                    <span className="ln st-open-l">
+                        <span className="rise">{t.name[0]}</span>
+                    </span>
+                    <span className="ln st-open-r">
+                        <span className="rise st-grad">{t.name[1]}</span>
+                    </span>
+                </h1>
+                <HeroSmear />
+
+                <div className="st-hero-foot">
+                    <div className="fade">
+                        <p className="st-avail">
+                            <i /> {s.roles[1]}
+                        </p>
+                        <p className="st-lead">{s.lead}</p>
                         <a
                             href="#work"
                             onClick={go('#work')}
@@ -487,17 +487,15 @@ export default function StudioHome({
                             {s.seeWork}
                             <span aria-hidden>{ar ? '←' : '→'}</span>
                         </a>
-                        <a
-                            href="/cv.pdf"
-                            download
-                            className="st-btn st-btn-ghost"
-                        >
-                            {t.cv}
-                        </a>
                     </div>
+                    <a
+                        href="/cv.pdf"
+                        download
+                        className="st-btn st-btn-ghost fade"
+                    >
+                        {t.cv}
+                    </a>
                 </div>
-
-                <HeroFigure />
             </header>
 
             {/* Statement */}
