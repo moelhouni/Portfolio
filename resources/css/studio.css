@@ -2490,3 +2490,17 @@
     border-color: #b3121e;
     transform: rotate(90deg);
 }
+
+/* every sheet is the same size, long text scrolls inside */
+@media (min-width: 761px) {
+    .cs-sheet {
+        height: min(600px, calc(100svh - 48px));
+    }
+}
+/* hand cursor on anything you can press */
+.cs button,
+.cs a,
+.st-rail [role='button'],
+.st-stream-list button {
+    cursor: pointer;
+}
