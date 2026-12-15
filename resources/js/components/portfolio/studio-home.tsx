@@ -35,8 +35,8 @@ const SHOTS: Record<string, string> = {
     'Employee & Visitor ID Cards': '/images/covers/id-cards.jpg',
     'IT Asset Management': '/images/covers/assets.jpg',
     'Community Staff Portal': '/images/covers/community.jpg',
-    'Al-Masdar E-Commerce': '/images/covers/ecommerce.jpg',
-    'Vitali — Gym Tracker': '/images/covers/gym.jpg',
+    'Al-Masdar E-Commerce': '/images/covers/printer.webp',
+    'Vitali — Gym Tracker': '/images/covers/gym.png',
 };
 
 // GitHub activity in the site's reds, darkest to brightest
