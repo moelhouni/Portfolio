@@ -42,11 +42,11 @@ composer dev
 
 Set these in `.env` before seeding:
 
-| Key | What it is for |
-| --- | --- |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The admin account, to log in at `/login` |
-| `GITHUB_USERNAME`, `GITHUB_TOKEN` | The contributions skyline (optional, the section hides without it) |
-| `CONTACT_EMAIL`, `CONTACT_WHATSAPP` | The contact buttons |
+| Key                                 | What it is for                                                     |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD`     | The admin account, to log in at `/login`                           |
+| `GITHUB_USERNAME`, `GITHUB_TOKEN`   | The contributions skyline (optional, the section hides without it) |
+| `CONTACT_EMAIL`, `CONTACT_WHATSAPP` | The contact buttons                                                |
 
 The opening intro animation is off. Set `SHOW_INTRO` to `true` in `resources/js/components/portfolio/studio-home.tsx` to bring it back.
 
