@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { STACK } from '@/components/portfolio/data';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
@@ -38,9 +38,6 @@ const ContactIcon = ({ d }: { d: string }) => (
     </svg>
 );
 
-// burgundy shades used as each project's own colour (cards and the project popup)
-const WINES = ['#7a0a0a', '#8a0303', '#5a0505', '#9b0b16', '#6b0505'];
-
 // set once the intro has played in this page load; a language switch re-mounts the page but skips it
 let introDone = false;
 
@@ -60,7 +57,7 @@ type Lenis = {
 const lenis = () => (window as unknown as { lenis?: Lenis }).lenis;
 
 export default function StudioHome({
-    projects: raw,
+    projects,
     contact,
     contributions,
     lang,
@@ -98,14 +95,6 @@ export default function StudioHome({
     const [light, setLight] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    const projects = useMemo(
-        () => raw.map((p, i) => ({ ...p, color: WINES[i % WINES.length] })),
-        [raw],
-    );
-    // projects with a screenshot are shown as large stacked cards, the rest in a list
-    const cases = projects.filter(
-        (p) => p.featured || p.title === 'O3 Suppliers',
-    );
     const [shot, setShot] = useState(0);
     useEffect(() => {
         const id = window.setInterval(
@@ -117,7 +106,6 @@ export default function StudioHome({
     const work = projects.filter((p) => p.type === 'Work').length;
     // em dashes read as machine-written: swap them for plain punctuation
     const plain = (v: string) => v.replace(/\s*—\s*/g, ar ? '، ' : ', ');
-    const text = (p: Project) => plain((ar && p.summary_ar) || p.summary);
     const name = (p: Project) => p.title.replace(/\s*—\s*/g, ' · ');
 
     const go = (id: string) => (e: React.MouseEvent) => {
