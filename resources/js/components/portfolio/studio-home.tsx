@@ -244,9 +244,9 @@ export default function StudioHome({
                 delay: introDone ? 0.4 : 4,
             });
 
-            // the name slides down as you scroll and comes back when you scroll up
-            gsap.to('.st-hero-name', {
-                yPercent: 120,
+            // the name opens as you scroll down: first line goes left, second goes right.
+            // scrolling back up brings them together again.
+            const open = {
                 ease: 'none',
                 scrollTrigger: {
                     trigger: '.st-hero',
@@ -254,7 +254,9 @@ export default function StudioHome({
                     end: 'bottom top',
                     scrub: true,
                 },
-            });
+            };
+            gsap.to('.st-open-l', { xPercent: -30, ...open });
+            gsap.to('.st-open-r', { xPercent: 30, ...open });
 
             // statement words light up one by one
             gsap.fromTo(
@@ -462,8 +464,8 @@ export default function StudioHome({
                     />
                     {/* white text with difference blend: dark on the wall, light on the suit */}
                     <h1 className="st-hero-name">
-                        <span>{t.name[0]}</span>
-                        <span>{t.name[1]}</span>
+                        <span className="st-open-l">{t.name[0]}</span>
+                        <span className="st-open-r">{t.name[1]}</span>
                     </h1>
                 </div>
 

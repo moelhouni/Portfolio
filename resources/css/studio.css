@@ -1556,7 +1556,7 @@
     overflow: hidden;
     background: #fff;
     /* only the bottom fades into the dark page */
-    mask-image: linear-gradient(#000 80%, transparent);
+    mask-image: linear-gradient(#000 50%, transparent 85%);
 
     & img {
         display: block;
@@ -1565,23 +1565,12 @@
         object-fit: cover;
         object-position: 50% 30%;
     }
-    /* red tint over the photo and the name, in the site colour */
-    &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        background: linear-gradient(135deg, #a3242c, #5a0a0e);
-        opacity: 0.75;
-        mix-blend-mode: color;
-        pointer-events: none;
-    }
     /* dark band at the top so the menu stays readable */
     &::before {
         content: '';
         position: absolute;
         inset: 0 0 auto;
-        z-index: 3;
+        z-index: 1;
         height: 140px;
         background: linear-gradient(rgba(10, 4, 5, 0.7), transparent);
         pointer-events: none;
@@ -1594,7 +1583,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: clamp(60px, 14vw, 270px);
+    font-size: clamp(44px, 9vw, 170px);
     font-weight: 900;
     line-height: 0.84;
     letter-spacing: -0.03em;
@@ -1607,7 +1596,9 @@
 .st-hero-foot {
     position: relative;
     z-index: 1;
-    margin-top: -40px;
+    width: 100%;
+    max-width: none;
+    margin-top: -330px;
     display: flex;
     align-items: end;
     justify-content: space-between;
