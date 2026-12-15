@@ -8,6 +8,7 @@ import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
 import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
 import ContributionSkyline from '@/components/ui/contribution-skyline';
+import ClothingRailHero from '@/components/ui/product-rail-gallery';
 import type { ContributionDay } from '@/components/ui/contribution-skyline';
 import {
     gsap,
@@ -721,89 +722,63 @@ export default function StudioHome({
                     <p>{s.workLead}</p>
                 </div>
 
-                <div className="st-hwrap">
-                    <div className="st-cases">
-                        {/* the book opens on its inside cover */}
-                        <article className="st-case st-cover">
-                            <div
-                                className="st-page st-page-l st-cover-l"
-                                onPointerMove={(e) => {
-                                    const r =
-                                        e.currentTarget.getBoundingClientRect();
-                                    e.currentTarget.style.setProperty(
-                                        '--mx',
-                                        `${e.clientX - r.left}px`,
-                                    );
-                                    e.currentTarget.style.setProperty(
-                                        '--my',
-                                        `${e.clientY - r.top}px`,
-                                    );
-                                }}
-                            >
-                                <span className="st-cover-frame" aria-hidden />
-                                <span className="st-cover-ring">
-                                    <Mark size={84} />
-                                </span>
-                                <span className="st-drop" aria-hidden />
-                            </div>
-                            <span className="st-cast" aria-hidden />
-                            <div className="st-page st-page-r">
-                                <div className="st-face st-cover-r">
-                                    <b className="st-cover-word">DETCHH</b>
-                                    <span className="st-cover-sub">
-                                        {s.workTitle.join(' ')}
-                                    </span>
-                                </div>
-                                <div
-                                    className="st-face st-back"
-                                    aria-hidden
-                                    inert
-                                >
-                                    {cases[0] && leftPage(cases[0], 0)}
-                                </div>
-                                <span className="st-case-shade" aria-hidden />
-                            </div>
-                        </article>
-                        {cases.map((p, k) => {
-                            const i = projects.indexOf(p);
-                            return (
-                                <article key={p.id} className="st-case">
-                                    <div className="st-page st-page-l">
-                                        {leftPage(p, k)}
-                                        <span className="st-drop" aria-hidden />
-                                    </div>
-                                    <span className="st-cast" aria-hidden />
-                                    <div className="st-page st-page-r">
-                                        <button
-                                            type="button"
-                                            className="st-face st-case-art"
-                                            onClick={() => setOpen(i)}
-                                            aria-label={p.title}
-                                        >
-                                            <span className="orb" aria-hidden />
-                                            <b>{initials(p.title)}</b>
-                                            <Mark size={30} className="mark" />
-                                            <span className="st-folio">
-                                                {k * 2 + 2} / {cases.length * 2}
+                {/* trial: projects hang on a rail instead of the book */}
+                <div className="st-rail st-reveal">
+                    <ClothingRailHero
+                        items={projects.map((p) => {
+                            const img = p.image ?? SHOTS[p.title];
+
+                            return {
+                                id: String(p.id),
+                                name: name(p),
+                                description: text(p),
+                                tag: t.type[p.type] ?? p.type,
+                                card: (
+                                    <span className="st-rcard">
+                                        {img ? (
+                                            <img
+                                                src={img}
+                                                alt=""
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <span className="st-rcard-art">
+                                                {initials(p.title)}
                                             </span>
-                                        </button>
-                                        <div
-                                            className="st-face st-back"
-                                            aria-hidden
-                                            inert
-                                        >
-                                            {cases[k + 1] &&
-                                                leftPage(cases[k + 1], k + 1)}
-                                        </div>
-                                        <span
-                                            className="st-case-shade"
-                                            aria-hidden
+                                        )}
+                                        <span className="st-rcard-body">
+                                            <span className="st-rcard-type">
+                                                {t.type[p.type] ?? p.type}
+                                            </span>
+                                            <b dir="ltr">{name(p)}</b>
+                                        </span>
+                                        <Mark
+                                            size={18}
+                                            className="st-rcard-mark"
                                         />
-                                    </div>
-                                </article>
-                            );
+                                    </span>
+                                ),
+                                cardBack: (
+                                    <span className="st-rcard st-rcard-back">
+                                        <span className="st-rcard-sum">
+                                            {text(p)}
+                                        </span>
+                                        <span className="st-rcard-stack">
+                                            {(p.stack ?? [])
+                                                .slice(0, 4)
+                                                .join(' · ')}
+                                        </span>
+                                    </span>
+                                ),
+                            };
                         })}
-                    </div>
+                        hanger="matte"
+                        caption={s.workLead}
+                        onPick={(i) => setOpen(i)}
+                        action={
+                            <span className="st-rail-hint">{s.viewCase} ↗</span>
+                        }
+                    />
                 </div>
 
                 <div className="st-all">
