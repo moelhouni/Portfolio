@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { STACK } from '@/components/portfolio/data';
 import { DICT } from '@/components/portfolio/i18n';
 import type { Lang } from '@/components/portfolio/i18n';
+import HeroFigure from '@/components/portfolio/hero-figure';
 import CaseSheet from '@/components/portfolio/case-sheet';
 import { cardCover, initials } from '@/components/portfolio/covers';
 import { StackLogo } from '@/components/portfolio/stack-logos';
 import { Mark } from '@/components/portfolio/brand';
-import { SHOWCASE, STUDIO } from '@/components/portfolio/studio-i18n';
+import { STUDIO } from '@/components/portfolio/studio-i18n';
 import ContributionSkyline from '@/components/ui/contribution-skyline';
 import ImageStreamHero from '@/components/portfolio/corridor';
 import type { ContributionDay } from '@/components/ui/contribution-skyline';
@@ -95,14 +96,6 @@ export default function StudioHome({
     const [light, setLight] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    const [shot, setShot] = useState(0);
-    useEffect(() => {
-        const id = window.setInterval(
-            () => setShot((n) => (n + 1) % SHOWCASE.length),
-            3800,
-        );
-        return () => window.clearInterval(id);
-    }, []);
     const work = projects.filter((p) => p.type === 'Work').length;
     // em dashes read as machine-written: swap them for plain punctuation
     const plain = (v: string) => v.replace(/\s*—\s*/g, ar ? '، ' : ', ');
@@ -259,19 +252,22 @@ export default function StudioHome({
                 delay: introDone ? 0.4 : 4,
             });
 
-            // the showcase leans back a little as the page scrolls away
-            gsap.to('.st-device', {
-                rotateY: -10,
-                rotateX: 8,
-                y: 60,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '.st-hero',
-                    start: 'top top',
-                    end: 'bottom top',
-                    scrub: true,
+            // the photo drifts up and its smear stretches as the hero scrolls away
+            gsap.fromTo(
+                '.st-figure',
+                { '--smear': 0.7 },
+                {
+                    '--smear': 1.8,
+                    y: -90,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.st-hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true,
+                    },
                 },
-            });
+            );
 
             // statement words light up one by one
             gsap.fromTo(
@@ -501,40 +497,7 @@ export default function StudioHome({
                     </div>
                 </div>
 
-                {/* two systems, one frame: it switches between them on its own */}
-                <div className="st-show fade">
-                    <div className="st-device">
-                        <div className="st-browser">
-                            <span className="dots" dir="ltr">
-                                <i className="close">×</i>
-                                <i className="min">−</i>
-                                <i className="max">+</i>
-                            </span>
-                            <span className="url">{SHOWCASE[shot].label}</span>
-                        </div>
-                        <div className="st-device-screen">
-                            {SHOWCASE.map((x, i) => (
-                                <img
-                                    key={x.src}
-                                    src={x.src}
-                                    alt=""
-                                    className={i === shot ? 'on' : ''}
-                                />
-                            ))}
-                        </div>
-                    </div>
-                    <div className="st-show-dots">
-                        {SHOWCASE.map((x, i) => (
-                            <button
-                                key={x.src}
-                                type="button"
-                                aria-label={x.label}
-                                className={i === shot ? 'on' : ''}
-                                onClick={() => setShot(i)}
-                            />
-                        ))}
-                    </div>
-                </div>
+                <HeroFigure />
             </header>
 
             {/* Statement */}

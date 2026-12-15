@@ -349,48 +349,6 @@
 .st-hero .st-lead {
     margin-top: 30px;
 }
-.st-device {
-    transform-origin: 50% 0;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid rgba(244, 236, 234, 0.14);
-    background: var(--wine-950);
-    box-shadow:
-        0 80px 160px -60px rgba(138, 3, 3, 0.65),
-        0 40px 80px -40px rgba(0, 0, 0, 0.9);
-}
-.st-browser {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    height: 40px;
-    padding: 0 16px;
-    background: linear-gradient(#1f0c0c, #160909);
-    border-bottom: 1px solid var(--line);
-}
-.st-browser .dots {
-    display: flex;
-    gap: 7px;
-}
-.st-browser .dots i {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(244, 236, 234, 0.2);
-}
-.st-browser .url {
-    margin-inline: auto;
-    padding: 4px 40px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    font-size: 12px;
-    color: var(--muted);
-}
-.st-device img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
 
 /* ---------- light sections ---------- */
 .st-sec {
@@ -772,85 +730,11 @@
 .st-hero .st-h1 {
     font-size: clamp(52px, 8.6vw, 168px);
 }
-.st-show {
-    position: relative;
-    perspective: 1800px;
-}
-.st-show .st-device {
-    transform: rotateY(-14deg) rotateX(6deg);
-    transform-origin: 60% 50%;
-    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.st[dir='rtl'] .st-show .st-device {
-    transform: rotateY(14deg) rotateX(6deg);
-}
-.st-show:hover .st-device {
-    transform: rotateY(-4deg) rotateX(2deg);
-}
-.st-device-screen {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-}
-.st-device-screen::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        160deg,
-        rgba(90, 5, 5, 0.28),
-        rgba(11, 5, 5, 0.1)
-    );
-    mix-blend-mode: multiply;
-    pointer-events: none;
-}
-.st-device-screen img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    opacity: 0;
-    transform: scale(1.06);
-    transition:
-        opacity 0.9s ease,
-        transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.st-device-screen img.on {
-    opacity: 1;
-    transform: none;
-}
-.st-show-dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 22px;
-}
-.st-show-dots button {
-    width: 26px;
-    height: 4px;
-    border: 0;
-    border-radius: 99px;
-    background: rgba(244, 236, 234, 0.2);
-    cursor: pointer;
-    transition:
-        width 0.4s,
-        background 0.4s;
-}
-.st-show-dots button.on {
-    width: 46px;
-    background: #c1121f;
-}
 
 @media (max-width: 960px) {
     .st-hero {
         grid-template-columns: 1fr;
         padding-bottom: 80px;
-    }
-    .st-show .st-device,
-    .st[dir='rtl'] .st-show .st-device {
-        transform: none;
     }
 }
 
@@ -1025,31 +909,6 @@
     }
 }
 /* real macOS window buttons: the symbols show when you hover the bar */
-.st-browser .dots i {
-    display: grid;
-    place-items: center;
-    width: 12px;
-    height: 12px;
-    font-style: normal;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
-    color: transparent;
-    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
-    transition: color 0.2s;
-}
-.st-browser .dots .close {
-    background: #ff5f57;
-}
-.st-browser .dots .min {
-    background: #febc2e;
-}
-.st-browser .dots .max {
-    background: #28c840;
-}
-.st-browser:hover .dots i {
-    color: rgba(0, 0, 0, 0.55);
-}
 /* back to top: soft light text with a red line growing under it */
 .st-foot a {
     position: relative;
@@ -1683,4 +1542,60 @@
 /* skyline stats: big numbers in the DETCHH red, beats the inline colour */
 .st-activity .skyline-num {
     color: #c1121f !important;
+}
+
+/* hero photo: a red glow sits behind the dark suit so it reads on the dark page */
+.st-figure {
+    --smear: 0.7;
+    position: relative;
+    align-self: end;
+    justify-self: center;
+    height: min(78vh, 720px);
+    aspect-ratio: 375 / 708;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 8% -40% 10%;
+        z-index: -1;
+        background: radial-gradient(
+            50% 50% at 50% 45%,
+            rgba(208, 32, 44, 0.45),
+            transparent 70%
+        );
+        filter: blur(30px);
+    }
+    & img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        /* the photo is cut at the knees, so fade the bottom out */
+        mask-image: linear-gradient(#000 78%, transparent);
+    }
+}
+.st-figure-smear {
+    filter: url(#st-smear-blur);
+    opacity: min(1, var(--smear) * 1.6);
+    /* only a band across the chest and arms is smeared */
+    mask-image: linear-gradient(
+        transparent 18%,
+        #000 30%,
+        #000 52%,
+        transparent 64%
+    ) !important;
+    transform: translateX(calc(var(--smear) * -90px))
+        scaleX(calc(1 + var(--smear) * 0.18));
+    animation: st-drift 2.6s ease-in-out infinite alternate;
+}
+@keyframes st-drift {
+    to {
+        translate: -14px 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-figure-smear {
+        animation: none;
+    }
 }
