@@ -1683,3 +1683,11 @@
         color: rgba(246, 231, 231, 0.8);
     }
 }
+
+/* skyline stats: big numbers in the same red as the DETCHH title */
+.st-activity .skyline-num {
+    background: linear-gradient(120deg, #e0303a, #a50a14);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

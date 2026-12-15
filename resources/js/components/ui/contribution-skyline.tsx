@@ -355,7 +355,7 @@ function Stat({
         </div>
         <div className="mt-1 flex items-baseline gap-1.5">
           <span
-            className="font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
+            className="skyline-num font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
             style={{ color: accent, fontSize: size, lineHeight: 1, letterSpacing: "-0.02em" }}
           >
             {value}
@@ -383,7 +383,7 @@ function Stat({
         </div>
       )}
       <div
-        className="text-right font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
+        className="skyline-num text-right font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
         style={{ color: accent, fontSize: size, lineHeight: 0.95, letterSpacing: "-0.02em" }}
       >
         {value}
