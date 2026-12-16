@@ -721,8 +721,12 @@
     .st-btn-sm {
         display: none;
     }
-    .st-foot {
-        flex-direction: column;
+    /* phones: copyright on the left, back to top on the right */
+    .st .st-foot {
+        grid-template-columns: 1fr auto;
+    }
+    .st-foot > span[aria-hidden] {
+        display: none;
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1426,23 +1430,39 @@
 }
 
 @media (max-width: 760px) {
+    /* the 3D corridor is too small on a phone, so cards scroll sideways instead */
     .st-rail {
-        height: 300px;
+        display: none;
     }
     .st-stream-list {
         display: flex;
-        gap: 8px;
-        margin-top: 14px;
+        gap: 12px;
+        margin: 28px -16px 0;
+        padding: 0 16px 6px;
         overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 16px;
         scrollbar-width: none;
 
         & button {
             flex: none;
-            padding: 9px 14px;
-            border-radius: 999px;
+            width: 72%;
+            display: grid;
+            gap: 10px;
+            text-align: start;
+            scroll-snap-align: start;
+            color: inherit;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        & .st-stream-card {
+            position: relative;
+            display: grid;
+            place-items: center;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 16px;
             background: var(--ink);
-            color: #f6e7e7;
-            font-size: 13px;
         }
     }
     .cs {
@@ -1632,5 +1652,18 @@
         margin-top: -16svh;
         flex-direction: column;
         align-items: start;
+
+        & .st-hero-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+        }
+        & .st-btn {
+            justify-content: center;
+        }
+    }
+    /* GitHub is already in the contact section, no need for its own row here */
+    .st-hero-gh {
+        display: none;
     }
 }

@@ -506,7 +506,7 @@ export default function StudioHome({
                         href="https://github.com/moelhouni"
                         target="_blank"
                         rel="noreferrer"
-                        className="st-btn st-btn-ghost fade"
+                        className="st-btn st-btn-ghost fade st-hero-gh"
                     >
                         <ContactIcon d={siGithub.path} />
                         GitHub
@@ -620,11 +620,7 @@ export default function StudioHome({
                                     }
                                 >
                                     {c.src ? (
-                                        <img
-                                            src={c.src}
-                                            alt=""
-                                            loading="lazy"
-                                        />
+                                        <img src={c.src} alt="" />
                                     ) : (
                                         <b>{initials(p.title)}</b>
                                     )}
@@ -636,20 +632,36 @@ export default function StudioHome({
                 >
                     <p className="st-stream-hint">{s.workLead}</p>
                 </ImageStreamHero>
-                {/* on phones the cards are too small to tap, so the names sit under it */}
+                {/* phones get a row of cards to swipe instead of the corridor */}
                 <div className="st-stream-list">
-                    {projects.map((p, i) => (
-                        <button
-                            type="button"
-                            key={p.id}
-                            onClick={(e) => {
-                                from.current = e.currentTarget;
-                                setOpen(i);
-                            }}
-                        >
-                            {name(p)}
-                        </button>
-                    ))}
+                    {projects.map((p, i) => {
+                        const c = cardCover(p);
+
+                        return (
+                            <button
+                                type="button"
+                                key={p.id}
+                                onClick={(e) => {
+                                    from.current = e.currentTarget;
+                                    setOpen(i);
+                                }}
+                            >
+                                <span
+                                    className={
+                                        'st-stream-card' +
+                                        (c.stock ? ' is-cover' : '')
+                                    }
+                                >
+                                    {c.src ? (
+                                        <img src={c.src} alt="" />
+                                    ) : (
+                                        <b>{initials(p.title)}</b>
+                                    )}
+                                </span>
+                                <span dir="ltr">{name(p)}</span>
+                            </button>
+                        );
+                    })}
                 </div>
             </section>
 
@@ -801,7 +813,7 @@ export default function StudioHome({
                         © {new Date().getFullYear()} {t.copyright}
                     </span>
                     <a href="#top" onClick={go('#top')}>
-                        {t.backToTop} {ar ? '↑' : '↑'}
+                        {t.backToTop} ↑
                     </a>
                 </footer>
             </section>

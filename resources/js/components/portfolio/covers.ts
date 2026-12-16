@@ -14,13 +14,13 @@ const CARD_CROPS: Record<string, string> = {
 
 // stock photos (Unsplash or our own) for systems without a public screenshot
 const STOCK: Record<string, string> = {
-    'Internal Ticketing System': '/images/covers/ticketing.jpg',
-    'HR Management System': '/images/covers/hr.jpg',
-    'Employee & Visitor ID Cards': '/images/covers/id-cards.jpg',
-    'IT Asset Management': '/images/covers/assets.jpg',
-    'Community Staff Portal': '/images/covers/community.jpg',
-    'Al-Masdar E-Commerce': '/images/covers/printer.jpg',
-    'Vitali — Gym Tracker': '/images/covers/gym.jpg',
+    'Internal Ticketing System': '/images/covers/ticketing.webp',
+    'HR Management System': '/images/covers/hr.webp',
+    'Employee & Visitor ID Cards': '/images/covers/id-cards.webp',
+    'IT Asset Management': '/images/covers/assets.webp',
+    'Community Staff Portal': '/images/covers/community.webp',
+    'Al-Masdar E-Commerce': '/images/covers/printer.webp',
+    'Vitali — Gym Tracker': '/images/covers/gym.webp',
 };
 
 export type Cover = { src?: string; stock: boolean };
