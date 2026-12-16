@@ -636,7 +636,8 @@
 
 /* ---------- responsive ---------- */
 /* small screens: the links open from a menu button under the bar */
-.st-menu-btn {
+.st-menu-btn,
+.st-hero-gh-m {
     display: none;
 }
 @media (max-width: 960px) {
@@ -1516,11 +1517,12 @@
     .cs-nav b {
         display: none;
     }
+    /* two by two on phones so no tab is cut off */
     .cs-tabs {
-        flex-wrap: nowrap;
-        max-width: 100%;
-        overflow-x: auto;
-        scrollbar-width: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        border-radius: 18px;
 
         & button {
             white-space: nowrap;
@@ -1692,8 +1694,12 @@
             justify-content: center;
         }
     }
-    /* GitHub is already in the contact section, no need for its own row here */
-    .st-hero-gh {
+    /* phones: GitHub takes the CV button's place next to See the work */
+    .st-hero-gh,
+    .st-hero-cv {
         display: none;
+    }
+    .st-hero-foot .st-hero-gh-m {
+        display: inline-flex;
     }
 }

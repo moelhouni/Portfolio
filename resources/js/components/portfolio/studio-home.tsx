@@ -502,9 +502,18 @@ export default function StudioHome({
                             <a
                                 href="/cv.pdf"
                                 download
-                                className="st-btn st-btn-ghost"
+                                className="st-btn st-btn-ghost st-hero-cv"
                             >
                                 {t.cv}
+                            </a>
+                            <a
+                                href="https://github.com/moelhouni"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="st-btn st-btn-ghost st-hero-gh-m"
+                            >
+                                <ContactIcon d={siGithub.path} />
+                                GitHub
                             </a>
                         </div>
                     </div>
