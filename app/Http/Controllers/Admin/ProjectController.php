@@ -71,7 +71,7 @@ class ProjectController extends Controller
             'result' => ['nullable', 'string'],
             'stack' => ['nullable', 'string'],
             'color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
-            'link' => ['nullable', 'url'],
+            'link' => ['nullable', 'url:https,http'],
             'featured' => ['boolean'],
             'sort' => ['integer', 'min:0'],
             'image' => ['nullable', 'image', 'max:4096'],
