@@ -635,9 +635,52 @@
 }
 
 /* ---------- responsive ---------- */
+/* small screens: the links open from a menu button under the bar */
+.st-menu-btn {
+    display: none;
+}
 @media (max-width: 960px) {
+    .st-bar {
+        flex-wrap: wrap;
+    }
+    .st-bar.is-open {
+        border-radius: 26px;
+    }
     .st-links {
         display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        padding: 6px 0 4px;
+    }
+    .st-bar.is-open .st-links {
+        display: flex;
+    }
+    .st-links a {
+        font-size: 16px;
+    }
+    .st-menu-btn {
+        display: grid;
+        place-content: center;
+        gap: 6px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        color: inherit;
+    }
+    .st-menu-btn i {
+        display: block;
+        width: 16px;
+        height: 1.5px;
+        background: currentColor;
+        transition: transform 0.25s;
+    }
+    .st-bar.is-open .st-menu-btn i:first-child {
+        transform: translateY(3.75px) rotate(45deg);
+    }
+    .st-bar.is-open .st-menu-btn i:last-child {
+        transform: translateY(-3.75px) rotate(-45deg);
     }
     .st-services-pin {
         grid-template-columns: 1fr;
@@ -656,6 +699,9 @@
     }
 }
 @media (max-width: 560px) {
+    .st-logo-word {
+        display: none;
+    }
     .st-hero {
         padding: 140px 16px 0;
     }

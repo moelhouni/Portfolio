@@ -102,8 +102,11 @@ export default function StudioHome({
     const plain = (v: string) => v.replace(/\s*—\s*/g, ar ? '، ' : ', ');
     const name = (p: Project) => p.title.replace(/\s*—\s*/g, ' · ');
 
+    // the menu button on small screens, where the links are hidden
+    const [menu, setMenu] = useState(false);
     const go = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault();
+        setMenu(false);
         lenis()?.scrollTo(id, { offset: id === '#top' ? 0 : -80 });
     };
 
@@ -415,13 +418,13 @@ export default function StudioHome({
 
             {/* Floating bar */}
             <nav
-                className={`st-bar ${scrolled ? 'is-scrolled' : ''} ${light ? 'is-light' : ''}`}
+                className={`st-bar ${scrolled || menu ? 'is-scrolled' : ''} ${light ? 'is-light' : ''} ${menu ? 'is-open' : ''}`}
             >
                 <a href="#top" onClick={go('#top')} className="st-logo">
                     <Mark size={26} />
-                    DETCH
+                    <span className="st-logo-word">DETCH</span>
                 </a>
-                <div className="st-links">
+                <div className="st-links" id="st-menu">
                     <a href="#work" onClick={go('#work')}>
                         {s.nav.work}
                     </a>
@@ -443,6 +446,17 @@ export default function StudioHome({
                     >
                         {s.talk}
                     </a>
+                    <button
+                        type="button"
+                        className="st-menu-btn"
+                        aria-label="Menu"
+                        aria-expanded={menu}
+                        aria-controls="st-menu"
+                        onClick={() => setMenu((m) => !m)}
+                    >
+                        <i />
+                        <i />
+                    </button>
                 </div>
             </nav>
 
