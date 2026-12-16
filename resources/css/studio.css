@@ -1568,6 +1568,12 @@
         gap: 12px;
     }
 }
+/* short screens like a phone turned sideways: the text goes under the photo, not over the name */
+@media (max-height: 560px) and (orientation: landscape) {
+    .st-hero-foot {
+        margin-top: -12svh;
+    }
+}
 @media (max-width: 760px) {
     .st-hero {
         padding: 0 16px 80px;
