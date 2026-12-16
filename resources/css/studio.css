@@ -1061,11 +1061,6 @@
 .st-giant:hover {
     --glow: 1;
 }
-@media (hover: none) {
-    .st-giant {
-        --fill: 1.08;
-    }
-}
 .st-giant .c {
     background: none;
     color: transparent;
@@ -1083,6 +1078,21 @@
 @media (prefers-reduced-motion: reduce) {
     .st-giant,
     .st-giant .c {
+        animation: none;
+    }
+}
+/* touch screens: Safari loses a text-clipped gradient behind moving letters,
+   so each letter carries its own colour there and stays still */
+@media (hover: none) {
+    .st-giant {
+        background: none;
+        animation: none;
+    }
+    .st-giant .c {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
         animation: none;
     }
 }
@@ -1484,6 +1494,10 @@
         height: 190px;
     }
     /* screenshots keep their full size on phones instead of a short strip */
+    /* the mark would sit on the screenshot text */
+    .cs-mark {
+        display: none;
+    }
     .cs-shot.is-shot {
         height: auto;
         padding: 48px 12px 12px;
