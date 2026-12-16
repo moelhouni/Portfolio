@@ -47,7 +47,10 @@ export default defineConfig({
         {
             name: 'copy-public-assets',
             closeBundle() {
-                cpSync(path('./resources/static/_headers'), path('./dist/_headers'));
+                cpSync(
+                    path('./resources/static/_headers'),
+                    path('./dist/_headers'),
+                );
                 for (const a of assets) {
                     cpSync(path(`./public/${a}`), path(`./dist/${a}`), {
                         recursive: true,
