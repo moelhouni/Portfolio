@@ -45,3 +45,5 @@ yarn-error.log
 /opencode.jsonc
 
 /.impeccable
+/dist
+/resources/data/site.json

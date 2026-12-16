@@ -8,7 +8,9 @@
         "dev": "vp dev",
         "check": "vp check",
         "check:fix": "vp check --fix",
-        "types:check": "tsc --noEmit"
+        "types:check": "tsc --noEmit",
+        "build:static": "node scripts/static-data.mjs && vp build --config vite.static.config.ts",
+        "preview:static": "vp preview --config vite.static.config.ts"
     },
     "dependencies": {
         "@inertiajs/react": "^3.0.0",
