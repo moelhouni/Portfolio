@@ -728,6 +728,9 @@
     .st-foot > span[aria-hidden] {
         display: none;
     }
+    .st .st-foot > span {
+        justify-self: start;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
     .st-marquee-track {
