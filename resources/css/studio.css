@@ -1061,6 +1061,11 @@
 .st-giant:hover {
     --glow: 1;
 }
+@media (hover: none) {
+    .st-giant {
+        --fill: 1.08;
+    }
+}
 .st-giant .c {
     background: none;
     color: transparent;
@@ -1266,8 +1271,6 @@
 
         & img {
             height: 100svh;
-            object-fit: cover;
-            object-position: 50% 8%;
             max-height: 100%;
             object-fit: contain;
             border-radius: 12px;
@@ -1479,6 +1482,16 @@
     }
     .cs-shot {
         height: 190px;
+    }
+    /* screenshots keep their full size on phones instead of a short strip */
+    .cs-shot.is-shot {
+        height: auto;
+        padding: 48px 12px 12px;
+
+        & img {
+            width: 100%;
+            height: auto;
+        }
     }
     .cs-art {
         min-height: 190px;

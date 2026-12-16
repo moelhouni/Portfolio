@@ -321,6 +321,12 @@ export default function StudioHome({
                 }),
             );
 
+            // on touch screens the page often stops short of the very bottom,
+            // so the big name is shown filled there instead of tied to the scroll
+            if (matchMedia('(hover: none)').matches) {
+                return;
+            }
+
             // the big name at the bottom slides up letter by letter
             gsap.from('.st-giant .c', {
                 yPercent: 100,
