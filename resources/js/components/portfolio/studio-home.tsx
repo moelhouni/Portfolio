@@ -427,7 +427,7 @@ export default function StudioHome({
             >
                 <a href="#top" onClick={go('#top')} className="st-logo">
                     <Mark size={26} />
-                    DETCHH
+                    DETCH
                 </a>
                 <div className="st-links">
                     <a href="#work" onClick={go('#work')}>
@@ -787,7 +787,7 @@ export default function StudioHome({
                         );
                     }}
                 >
-                    {split('DETCHH')}
+                    {split('DETCH')}
                 </p>
                 <footer className="st-foot">
                     <span aria-hidden />

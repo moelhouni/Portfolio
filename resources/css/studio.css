@@ -970,7 +970,7 @@
     }
 }
 
-/* DETCHH fills like liquid: a wavy surface rises as you scroll down and drains as you scroll up.
+/* DETCH fills like liquid: a wavy surface rises as you scroll down and drains as you scroll up.
    --fill is set by the scroll; the two waves drift sideways so the surface keeps moving. */
 @property --glow {
     syntax: '<number>';
@@ -1475,7 +1475,7 @@
     }
 }
 
-/* skyline stats: big numbers in the DETCHH red, beats the inline colour */
+/* skyline stats: big numbers in the DETCH red, beats the inline colour */
 .st-activity .skyline-num {
     color: #c1121f !important;
 }
