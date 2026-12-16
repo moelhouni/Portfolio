@@ -920,6 +920,7 @@
 }
 .st-foot > a {
     justify-self: end;
+    white-space: nowrap;
 }
 
 /* buttons with a logo: one white logo before the label */
@@ -1574,8 +1575,9 @@
     .st-hero-art img {
         height: 70svh;
     }
+    /* starts where the photo fades out, so no empty gap under it */
     .st-hero-foot {
-        margin-top: 0;
+        margin-top: -16svh;
         flex-direction: column;
         align-items: start;
     }
